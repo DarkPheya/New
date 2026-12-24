@@ -1,0 +1,200 @@
+/* Корни: разделы под деревом. Тексты сразу на двух языках: L(рус, eng). [[id]] в тексте станет ссылкой на страницу.
+   Страница: [англ. имя, рус. имя, строка под именем, рисунок, блоки, связанные страницы]. Рисунок: SVG 100×100 или [вид, id] чужой картинки.
+   Блоки: строка = абзац, массив = список, { h } = заголовок, { t } = таблица (первая строка: шапка). */
+const ROOT_PAGES = {}, ROOTS = [];
+{
+  const L = (r, e) => LANG === 'en' ? e : r;
+  const TEST = L('Тестовая версия, в основной игре ещё нет', 'Test version, not in the main game yet');
+  const ink = 'stroke="#1b2a35" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+  const six = (x, y, r, f) => `<path d="M${[0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 6 + i * Math.PI / 3; return (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1); }).join('L')}Z" fill="${f}" ${ink}/>`;
+  const day = (d, m, c) => `<rect x="10" y="14" width="80" height="76" rx="12" fill="#fff" ${ink}/><path d="M10 40V26a12 12 0 0 1 12-12H78a12 12 0 0 1 12 12V40Z" fill="${c}" ${ink}/><text x="50" y="34" text-anchor="middle" style="font:650 17px Rubik,sans-serif;fill:#fff">${m}</text><text x="50" y="80" text-anchor="middle" style="font:400 36px 'Russo One',sans-serif;fill:#1b2a35">${d}</text>`;
+  const flower = Array.from({ length: 6 }, (_, i) => { const a = i * Math.PI / 3; return `<circle cx="${(50 + 26 * Math.sin(a)).toFixed(1)}" cy="${(50 - 26 * Math.cos(a)).toFixed(1)}" r="17" fill="${i & 1 ? '#f58fbd' : '#e76aa5'}" ${ink}/>`; }).join('') + `<circle cx="50" cy="50" r="15" fill="#ffd447" ${ink}/>`;
+  const FULL = (r, e, u) => `${r}: <a href="https://bssmeta.org/guides/${u}" target="_blank" rel="noopener">${e}</a>.`;
+
+  /* ---------- стикеры ---------- */
+  Object.assign(ROOT_PAGES, {
+    'st-guide': ['How stickers work', 'Как работают стикеры', L('Альбом, Sticker Stack, принтер', 'Sticker Book, Sticker Stack, Printer'), ['place', 'p-stack'], [
+      L('Стикеры (наклейки) можно клеить на улей, отдавать в [[p-stack]], менять с игроками и сдавать в квестах. На улье это просто украшение: бонус появляется только после Sticker Stack.', 'Stickers decorate your hive, go into the [[p-stack]], get traded and are used in quests. On the hive they are only decoration: the bonus comes from the Sticker Stack.'),
+      { h: 'Sticker Stack' }, [
+        L('Каждый стикер, скин или ваучер можно отдать один раз. Его бонус останется в стопке навсегда, а ты сразу получишь предмет.', 'Each sticker, skin or voucher can be stacked once. Its bonus stays in the stack forever, and you get an item right away.'),
+        L('Усиление длится 15 минут и ещё 10 секунд за каждый отданный стикер, самое большее 1 час.', 'The boost lasts 15 minutes plus 10 seconds for every sticker stacked, up to 1 hour.'),
+        L('Нового стикера нет? Запусти усиление за 25 [[i-ticket]].', 'No new sticker? Start the boost for 25 [[i-ticket]].'),
+        L('Все 12 знаков звёзд дают [[st-star-cub]], а 8 разных грибов дают [[st-prismatic-mushroom]].', 'All 12 Star Signs give the [[st-star-cub]], and 8 different mushrooms give the [[st-prismatic-mushroom]].')],
+      { h: L('Где искать', 'Where to look') }, [
+        L('Спрятанные стикеры: новые появляются на карте каждый день и лежат 7 дней. Нажми на стикер, получишь его и 1 билет. Чем больше у тебя пчёл, тем больше их лежит сразу: от 1 до 7.', 'Hidden stickers: new ones appear around the map daily and stay for 7 days. Click one to get it plus 1 ticket. The more bees you have, the more are out at once: from 1 to 7.'),
+        L('[[p-printer]]: одно яйцо в час. Нужны 25 пчёл, вступление в группу Bee Swarm Simulator Club и аккаунт Roblox старше 7 дней.', '[[p-printer]]: one egg per hour. You need 25 bees, the Bee Swarm Simulator Club group and a Roblox account at least 7 days old.'),
+        L('[[sticker-seeker]] и его квесты в Hive Hub.', 'The [[sticker-seeker]] and its quests in the Hive Hub.'),
+        L('[[pl-sticker]] и другие плантаторы, грибы, листья на полях и пчёлы, которые собирают пыльцу.', 'The [[pl-sticker]] and other planters, puffshrooms, leaves on fields and gathering bees.')],
+      { h: L('Альбом стикеров', 'Sticker Book') }, [
+        L('В начале 16 мест. Каждое расширение даёт ещё 8: первое стоит 20 билетов, дальше дороже, до 1000. Всего бывает 400 мест.', 'You start with 16 slots. Each upgrade adds 8: the first costs 20 tickets, the price rises to 1,000. The limit is 400 slots.'),
+        L('Если места нет, стикер ждёт во входящих 48 часов, а потом пропадает.', 'If the book is full, a sticker waits in the inbox for 48 hours, then disappears.'),
+        L('На улей помещается 50 стикеров.', 'Up to 50 stickers fit on a hive.')]],
+      ['p-stack', 'p-printer', 'sticker-seeker', 'pl-sticker', 's-sticker']],
+    'st-more': ['All other stickers', 'Все остальные стикеры', L(`${STICKER_GROUPS['sk-rest'].length} штук, по темам`, `${STICKER_GROUPS['sk-rest'].length} stickers by theme`), '', [], []],
+  });
+
+  /* ---------- механики ---------- */
+  Object.assign(ROOT_PAGES, {
+    'mx-blooms': ['Blooms', 'Blooms', L('Есть в игре с 25 декабря 2025 года', 'In the game since December 25, 2025'), flower, [
+      L('Большие цветы на полях. Собери пыльцу вокруг цветка, он лопнет и разбросает лепестки. Лепестки дают мёд и усиление.', 'Big flowers on fields. Collect pollen around one, it pops and scatters petals. Petals give honey and a boost.'),
+      { h: L('Как это работает', 'How it works') }, [
+        L('Blooms растут сами или от Bloom Shaker: он ставит 3 цветка, перезарядка 3 минуты.', 'Blooms grow by themselves or from a Bloom Shaker: it spawns 3 blooms, 3 minute cooldown.'),
+        L('На первый цветок даётся 20 секунд. После взрыва на его месте растёт новый, уровнем выше. Так продолжается минуту.', 'You have 20 seconds for the first bloom. When it pops, a new one of a higher level grows in its place. This goes on for one minute.'),
+        L('С уровнем растёт число лепестков: от 3 до 11 на 20 уровне.', 'Higher levels have more petals: from 3 up to 11 at level 20.'),
+        L('Лепестки надо поймать самому. За каждый дают мёд: половину здоровья цветка, но не меньше 50.', 'You have to catch the petals yourself. Each gives honey: half the bloom’s health, at least 50.'),
+        L('Petal Shuriken от [[petal-wand]] или [[petal-belt]] выбивает лишний лепесток и сразу снимает часть здоровья.', 'A Petal Shuriken from the [[petal-wand]] or [[petal-belt]] knocks out an extra petal and takes off some health.'),
+        L('На Sunflower Field первому цветку хватает 30 пыльцы, на Coconut Field и Pepper Patch нужно уже 25 тыс.', 'In the Sunflower Field the first bloom needs only 30 pollen, in the Coconut Field and Pepper Patch already 25,000.')],
+      { h: L('Что дают лепестки', 'What petals give') },
+      L('Каждый лепесток действует 10 секунд, вместе складывается до 100. Все, кроме Merigold, дают ещё 40–60% мгновенной конвертации.', 'Each petal lasts 10 seconds and stacks up to 100. All except Merigold also give 40–60% unique instant conversion.'),
+      { t: [[L('Лепесток', 'Petal'), L('Бонус', 'Boost'), L('Где чаще', 'Where')],
+        ['Red', L('×1,25–2 красной пыльцы', 'x1.25–2 Red Pollen'), 'Rose, Strawberry, Mushroom, Pepper'],
+        ['Blue', L('×1,25–2 синей пыльцы', 'x1.25–2 Blue Pollen'), 'Blue Flower, Bamboo, Stump, Pine Tree'],
+        ['White', L('×1,25–2 белой пыльцы', 'x1.25–2 White Pollen'), 'Dandelion, Clover, Spider, Coconut'],
+        ['Scarlet', L('×2–3 пыльцы огня', 'x2–3 Flame Pollen'), 'Pepper'],
+        ['Cyan', L('×2–3 пыльцы пузырей', 'x2–3 Bubble Pollen'), 'Bamboo, Stump, Pumpkin, Pineapple'],
+        ['Black', L('×2–3 пыльцы бомб', 'x2–3 Bomb Pollen'), 'Spider, Cactus'],
+        ['Yellow', L('×2–3 пыльцы с инструмента', 'x2–3 Tool Pollen'), 'Sunflower, Blue Flower, Pineapple, Pumpkin'],
+        ['Pink', L('×2–3 сбора пчёл', 'x2–3 Bee Gather Pollen'), 'Strawberry'],
+        ['Grey', L('×2–3 пыльцы меток', 'x2–3 Mark Pollen'), 'Coconut'],
+        ['Green', L('+1–10% шанса крита', '+1–10% Critical Chance'), 'Clover, Cactus, Pineapple, Pumpkin'],
+        ['Violet', L('+5–10% шанса супер-крита', '+5–10% Super-Crit Chance'), 'Rose'],
+        ['Merigold', L('+70–90% мгновенной конвертации', '+70–90% unique instant conversion'), L('Sunflower, редко', 'Sunflower, rare')],
+        ['Periwinkle', L('×1,25–1,5 пыльцы мифических пчёл', 'x1.25–1.5 Mythic Bee Pollen'), L('Stump, очень редко', 'Stump, very rare')]] }],
+      ['petal-wand', 'petal-belt', 'st-petal-cub', 'up-2512']],
+    'mx-combos': ['Hive Combos', 'Hive Combos', TEST, six(50, 28, 22, '#f5c518') + six(31, 61, 22, '#c98a3a') + six(69, 61, 22, '#f5c518'), [
+      L('Поставь нужных пчёл рядом в улье, повтори форму из рецепта, и весь улей получит бонус. В тестовой версии 204 таких рецепта. Всё ниже может поменяться к выходу.', 'Put the right bees next to each other in the hive in the shape of a recipe and you get a bonus. The test version has 204 recipes. Everything below may change before release.'),
+      { h: L('Правила', 'Rules') }, [
+        L('Важно, какая пчела где стоит. Уровень пчёл не важен.', 'It matters which bee stands where. Bee level does not matter.'),
+        L('Части рецептов нужны gifted-пчёлы или мутации. Ещё 104 рецепта собираются из обычных пчёл.', 'Some recipes need gifted bees or mutations. Another 104 work with regular bees.'),
+        L('Бонус работает, пока пчёлы стоят на местах. Одновременно могут работать несколько комбо.', 'The bonus works while the bees stay in place. Several combos can be active at once.'),
+        L('Одна пчела, похоже, считается только в одном комбо.', 'One bee seems to count toward only one combo.'),
+        L('За каждое новое комбо один раз дают награду: чаще всего [[i-stinger]], бывают [[star-jelly]] и [[i-atomic]].', 'Each new combo gives a one-time reward: most often [[i-stinger]], sometimes [[star-jelly]] or [[i-atomic]].'),
+        L('Открытые комбо растят значок Hive Combo. Он нужен для [[mx-runes]].', 'Discovered combos level up the Hive Combo badge. You need it for [[mx-runes]].')],
+      { h: L('Что хвалят игроки', 'What players recommend') },
+      { t: [[L('Комбо', 'Combo'), L('Что даёт', 'Bonus')],
+        ['The Three Kings', L('3 Lion Bee: +10% пыльцы и +10% вместимости', '3 Lion Bees: +10% Pollen and +10% Capacity')],
+        ['Microboosters', L('+5% пыльцы, подходит новичкам', '+5% Pollen, good for new players')],
+        ['Fertile Fields', L('Поле можно усилить до ×5 вместо ×4', 'A field can be boosted to x5 instead of x4')],
+        ['Flames of Fury', L('Красный улей: +10% пыльцы огня, Inferno бросает Rage', 'Red hive: +10% Flame Pollen, Inferno lobs Rage')],
+        ['Red Faction', L('Красный улей: Red Boost до 11 раз вместо 10', 'Red hive: Red Boost up to 11 stacks instead of 10')],
+        ['Emboldening Song', L('Синий улей: Melody даёт ещё 25% вместимости', 'Blue hive: Melody also gives 25% Capacity')],
+        ['True Blue', L('Синий улей: +10% синей пыльцы, синих бомб и вместимости на синих полях', 'Blue hive: +10% Blue Pollen, Blue Bomb Pollen and Blue Field Capacity')],
+        ['Safari', L('Белый улей: +10% пыльцы', 'White hive: +10% Pollen')],
+        ['The Undyed', L('Белый улей: +10% белой пыльцы', 'White hive: +10% White Pollen')],
+        ['Ray Of Light', L('2 Fuzzy Bee и gifted Photon Bee между ними: Beamstorm опыляет цветы полностью', '2 Fuzzy Bees with a gifted Photon Bee between them: Beamstorm fully pollinates flowers')]] },
+      L('Слово lob в описаниях значит, что бонус летит вторым токеном, и его надо поймать, пока он не упал.', 'The word lob in the descriptions means the bonus flies out as a second token, and you must catch it before it lands.'),
+      FULL(L('Полный список с формами и наградами', 'Full list with shapes and rewards'), 'BSSMeta', 'hive-combos')],
+      ['mx-runes', 'mx-anomalies', 'mutations', 'gifted', 'up-2612']],
+    'mx-anomalies': ['Anomalies', 'Аномалии', TEST, `<path d="M50 6 92 82H8Z" fill="#7a5cd6" ${ink}/><path d="M50 34V56" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="70" r="6" fill="#fff"/>`, [
+      L('Мини-игры, которые на пару минут занимают целое поле. Запускаются через [[mx-runes]]. Пока их три, ещё обещают добавить во время Beesmas.', 'Minigames that take over a field for a few minutes. You start them with [[mx-runes]]. There are three so far, and more are promised during Beesmas.'),
+      { h: 'Bamboo Shoots' }, L('[[bamboo]]. Собирай пыльцу, пока побеги не станут твёрдыми, и прыгай по ним вверх. На первом уровне дают [[royal-jelly]], выше может попасться [[mythic-egg]].', '[[bamboo]]. Collect pollen until the shoots turn solid, then jump up them. Level 1 gives [[royal-jelly]], higher levels can give a [[mythic-egg]].'),
+      { h: 'Sunflower Beams' }, L('[[sunflower]]. Около 3 минут стой в белом луче и не заходи в красный: он бьёт. Награды: [[i-seed]], [[i-oil]], [[i-enzymes]], [[i-glitter]], воск и Slot Swapper.', '[[sunflower]]. For about 3 minutes stay in the white beam and avoid the red one: it hurts. Rewards: [[i-seed]], [[i-oil]], [[i-enzymes]], [[i-glitter]], wax and Slot Swappers.'),
+      { h: 'Rose Bud Brambles' }, L('[[rose]]. Около 3 минут защищай бутон в середине: собирай пыльцу с колючек, чтобы они не дошли до него. Награды: [[i-stinger]], мёд и Slot Swapper. [[vicious-bee]] даёт больше жал. Вместе с другими игроками намного легче.', '[[rose]]. For about 3 minutes defend the bud in the middle: collect pollen from the brambles so they don’t reach it. Rewards: [[i-stinger]], honey and Slot Swappers. The [[vicious-bee]] gives more Stingers. It is much easier with other players.'),
+      { h: 'Slot Swapper' }, L('Новый предмет: меняет двух пчёл в улье местами. Уровень, мутация и экипировка остаются. Его дают за аномалии и продают за билеты.', 'A new item: it swaps two bees in the hive. Level, mutation and beequips stay. You get it from anomalies or buy it for tickets.'),
+      FULL(L('Подробный гайд на английском', 'Detailed guide'), 'BSSMeta', 'anomalies')],
+      ['mx-runes', 'mx-combos', 'up-2612']],
+    'mx-runes': ['Runes', 'Руны', TEST, `<path d="M50 4 86 50 50 96 14 50Z" fill="#7a5cd6" ${ink}/><path d="M36 64 50 30 64 64M42 52H58" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`, [
+      L('Руна висит на стене рядом с полем и показывает форму. Поставь в улей любое комбо такой же формы, и руна запустит аномалию.', 'A rune is on a wall near a field and shows a shape. Put any combo of the same shape in your hive, and the rune starts an anomaly.'),
+      [L('Форма меняется примерно раз в 2 часа. После запуска руна отдыхает около 30 минут.', 'The shape changes about every 2 hours. After use the rune rests for about 30 minutes.'),
+        L('Когда форма подходит, игра издаёт звук.', 'The game plays a sound when the shape matches.'),
+        L('Новый предмет Rune Shards запускает аномалию без формы. Где его брать, пока неизвестно.', 'A new item, Rune Shards, starts an anomaly without a shape. How to get it is not known yet.')],
+      { h: L('Какой значок нужен', 'Which badge you need') }, { t: [[L('Поле', 'Field'), L('Значок Hive Combo', 'Hive Combo badge')], ['Bamboo Field', 'Cadet'], ['Sunflower Field', 'Hotshot'], ['Rose Field', 'Ace']] }],
+      ['mx-anomalies', 'mx-combos', 'bamboo', 'sunflower', 'rose']],
+    'mx-golf': ['Mini Golf', 'Мини-гольф', TEST, `<ellipse cx="50" cy="84" rx="40" ry="11" fill="#6cc04a" ${ink}/><path d="M44 82V10" ${ink}/><path d="M46 11 84 26 46 41Z" fill="#d8453a" ${ink}/><circle cx="68" cy="77" r="8" fill="#fff" ${ink}/>`, [
+      L('Поле для гольфа уже стоит в тестовой версии, но сыграть пока нельзя. Что дадут за игру, неизвестно.', 'The golf course is already in the test version, but you can’t play yet. The rewards are not known.'),
+      L('Похожая игра уже была на Beesmas зимой 2024 года у [[sun-bear]]. Допишем страницу, когда гольф откроют.', 'A similar game was run by [[sun-bear]] at Beesmas in winter 2024. We will fill in this page when golf opens.')],
+      ['sun-bear', 'beesmas', 'up-2612']],
+    'up-2612': ['Beesmas 2026', 'Beesmas 2026', L('Ждём 25 декабря 2026 года', 'Expected December 25, 2026'), day(25, L('дек', 'Dec'), '#d8453a'), [
+      L('Большое зимнее обновление. Всё это игроки уже видели в тестовой версии, но в основной игре оно может отличаться.', 'The big winter update. Players have already seen this in the test version, but the main game may differ.'),
+      [L('[[mx-combos]]: бонусы за форму, в которой стоят пчёлы.', '[[mx-combos]]: bonuses for the shape your bees stand in.'), L('[[mx-anomalies]] на трёх полях и [[mx-runes]], которые их запускают.', '[[mx-anomalies]] in three fields and the [[mx-runes]] that start them.'), L('Slot Swapper: меняет двух пчёл местами.', 'Slot Swapper: swaps two bees.'), '[[mx-golf]].',
+        L('Always Pin: квесты сами закрепляются на экране.', 'Always Pin: quests pin themselves on the screen.'), L('Таблицы лидеров для каждой аномалии.', 'A leaderboard for each anomaly.')],
+      { h: L('Что сделать заранее', 'What to do before it') }, [
+        L('Не перестраивай улей под комбо: их ещё меняют.', 'Don’t rebuild your hive for a combo: they are still being changed.'), L('Копи [[i-bitterberry]] и [[i-neonberry]] на мутации.', 'Save [[i-bitterberry]] and [[i-neonberry]] for mutations.'),
+        L('Не трать много билетов на [[i-stinger]]: жала начнут давать за аномалии.', 'Don’t spend many tickets on [[i-stinger]]: anomalies will give them.'), L('Доделай старые квесты.', 'Finish your old quests.')]],
+      ['beesmas', 'bee-bear', 'mx-combos', 'mx-anomalies']],
+    'up-2611': ['November 21, 2026', '21 ноября 2026', L('Мелкие удобства', 'Quality of life'), day(21, L('ноя', 'Nov'), '#3f86e0'), [[
+      L('В [[s-treat]], [[s-jelly]], [[p-blender]] и [[p-wind-shrine]] можно вписать число самому.', 'You can type an amount in the [[s-treat]], [[s-jelly]], [[p-blender]] and [[p-wind-shrine]].'),
+      L('В Blender кнопку можно держать, и число растёт само.', 'You can hold the Blender’s button and the amount goes up by itself.'),
+      L('Авто-[[royal-jelly]] умеет крутить до нужной пчелы: настройка Until Bee Type.', 'Auto [[royal-jelly]] can roll until the bee you want: the Until Bee Type setting.'),
+      L('У яиц и желе в магазине за Robux видно шанс каждой пчелы.', 'Eggs and jelly in the Robux Shop show the chance of every bee.')]], ['p-blender', 'p-wind-shrine', 'royal-jelly']],
+    'up-2606': ['June 8, 2026', '8 июня 2026', L('Beesmas 2025 закончился', 'Beesmas 2025 ended'), day(8, L('июн', 'Jun'), '#3f86e0'), [[
+      L('Убрали Beesmas 2025.', 'Beesmas 2025 was removed.'), L('Кто прошёл все квесты [[bee-bear]] 2025 года, получил BBM’s Apology.', 'Players who finished all of [[bee-bear]]’s 2025 quests received BBM’s Apology.'),
+      L('Платформу под зоной 30 пчёл, которая вела к подаркам, оставили.', 'The platform under the 30 Bee Zone that led to the gift boxes was left in place.')]], ['beesmas', 'bee-bear']],
+    'up-2604': ['April 23, 2026', '23 апреля 2026', L('Последние квесты Bee Bear', 'The last Bee Bear quests'), day(23, L('апр', 'Apr'), '#3f86e0'), [[
+      L('Добавили последние 5 квестов [[bee-bear]]. Награда за них [[st-petal-cub]].', 'The last 5 [[bee-bear]] quests were added. They reward the [[st-petal-cub]].'), L('Beesmas продлили до конца мая.', 'Beesmas was extended to the end of May.'), L('14-й квест Bee Bear стал легче.', 'Bee Bear’s 14th quest got easier.')]], ['bee-bear', 'st-petal-cub']],
+    'up-2601': ['January 2026', 'Январь 2026', L('16, 29 и 30 января', 'January 16, 29 and 30'), day('16', L('янв', 'Jan'), '#3f86e0'), [
+      { h: L('16 января', 'January 16') }, [L('Ещё 5 квестов [[bee-bear]], 16-й квест [[dapper-bear]] и квесты на лепестки.', '5 more [[bee-bear]] quests, the 16th [[dapper-bear]] quest and petal quests.'),
+        L('Petal Shuriken теперь выбивает лепесток из [[mx-blooms]].', 'A Petal Shuriken now knocks a petal out of [[mx-blooms]].'), L('Gifted-бонус [[carpenter-bee]] стал ×1,25 пыльцы с инструмента, раньше было +25%.', 'The gifted bonus of [[carpenter-bee]] became x1.25 Pollen From Tools, it was +25%.'),
+        L('В каталоге Bee Bear появились стикеры со звёздами по 10 000 [[i-snowflake]].', 'Star stickers appeared in Bee Bear’s Catalog for 10,000 [[i-snowflake]] each.')],
+      { h: L('29 и 30 января', 'January 29 and 30') }, [L('[[p-printer]] закрыли от ботов: нужны группа Bee Swarm Simulator Club, аккаунт старше 7 дней и значки.', '[[p-printer]] was closed to bots: it needs the Bee Swarm Simulator Club group, an account at least 7 days old and badges.'), L('Починили застывших лягушек и вылеты из игры.', 'Frozen frogs and kicks from the game were fixed.')]], ['mx-blooms', 'p-printer', 'carpenter-bee', 'st-black-star']],
+    'up-2712': ['December 27, 2025', '27 декабря 2025', L('Квесты Bee Bear', 'Bee Bear quests'), day(27, L('дек', 'Dec'), '#3f86e0'), [[
+      L('Открылись квесты [[bee-bear]] 2025 года.', '[[bee-bear]]’s 2025 quests opened.'), L('48 часов ×2 пыльцы и ×2 конвертации каждому, кто зашёл в игру.', '48 hours of x2 Pollen and x2 Convert Rate for everyone who joined.'), L('По карте спрятали праздничные токены.', 'Festive tokens were hidden around the map.')]], ['bee-bear', 'beesmas']],
+    'up-2512': ['December 25, 2025', '25 декабря 2025', L('Beesmas 2025 и Blooms', 'Beesmas 2025 and Blooms'), day(25, L('дек', 'Dec'), '#3f86e0'), [[
+      L('Начался Beesmas 2025.', 'Beesmas 2025 started.'), L('Появились [[mx-blooms]] и предмет Bloom Shaker.', '[[mx-blooms]] and the Bloom Shaker item were added.'), L('Новые ваучеры: [[st-offline-voucher]] и [[st-ticket-voucher]].', 'New vouchers: [[st-offline-voucher]] and [[st-ticket-voucher]].'),
+      L('В меню пчёл видно, каких gifted ты уже открывал.', 'The bee menu shows which gifted bees you have discovered.')]], ['mx-blooms', 'st-offline-voucher', 'st-ticket-voucher', 'beesmas']],
+  });
+
+  /* ---------- хелпер-акки ---------- */
+  Object.assign(ROOT_PAGES, {
+    'alt-why': ['Why use helper accounts', 'Зачем нужны хелперы', L('Второй аккаунт в помощь основе', 'A second account that helps your main'), ['bee', 'fuzzy-bee'], [
+      L('Хелпер это твой второй аккаунт на том же сервере. Мёд ему почти не важен: он усиливает поле, на котором собирает основа.', 'A helper is your second account on the same server. Its own honey hardly matters: it boosts the field where your main collects.'),
+      { h: L('Какие бывают', 'Types') }, [
+        L('Fuzzy: много [[fuzzy-bee]]. Они опыляют поле, и цветы дают больше пыльцы. Для красного и белого улья.', 'Fuzzy: many [[fuzzy-bee]]. They pollinate the field, so flowers give more pollen. For red and white hives.'),
+        L('Tadpole: много [[tadpole-bee]]. Лягушки пускают пузыри, основа их лопает и растит Pop Star. Для синего улья.', 'Tadpole: many [[tadpole-bee]]. Frogs blow bubbles, your main pops them and grows Pop Star. For a blue hive.'),
+        L('Guiding: нужен амулет [[star-amulet]] с Guiding Star. Он зажигает звезду, и всем на поле дают ×1,25 пыльцы и вместимости.', 'Guiding: needs a [[star-amulet]] with Guiding Star. It lights a star that gives everyone in the field x1.25 pollen and capacity.'),
+        L('Gumdrops: кидает [[i-gumdrops]], чтобы поле было в слизи. Для белого улья.', 'Gumdrops: throws [[i-gumdrops]] to cover the field in goo. For a white hive.')],
+      { h: L('Сколько брать', 'How many') }, { t: [[L('Улей основы', 'Main hive'), L('Хелперы', 'Helpers')], [L('Синий', 'Blue'), L('1–2 Tadpole, потом Guiding', '1–2 Tadpole, then a Guiding')], [L('Красный', 'Red'), L('1–3 Fuzzy с Guiding Star', '1–3 Fuzzy with Guiding Star')], [L('Белый', 'White'), L('2 Fuzzy с Guiding Star и 1–2 на Gumdrops', '2 Fuzzy with Guiding Star and 1–2 for Gumdrops')]] },
+      { h: L('Когда начинать', 'When to start') }, L('Когда у основы уже 50 пчёл и хорошие вещи. Раньше выгоднее качать саму основу. И помни: много аккаунтов сразу грузят компьютер и сервер.', 'When your main already has 50 bees and good gear. Before that it pays more to grow the main itself. And remember: many accounts at once load your computer and the server.')],
+      ['fuzzy-bee', 'tadpole-bee', 'star-amulet', 'i-gumdrops', 'hives']],
+    'alt-hive': ['Helper hive', 'Какой улей хелперу', L('Состав для Tadpole, Fuzzy и Guiding', 'Bees for Tadpole, Fuzzy and Guiding'), ['bee', 'tadpole-bee'], [
+      L('Это примеры, которые советуют игроки. Начни с того, что есть, и меняй пчёл постепенно.', 'These are examples that players recommend. Start with what you have and swap bees over time.'),
+      { h: 'Tadpole' }, { t: [[L('Пчела', 'Bee'), L('Сколько', 'Count')], ['Tadpole Bee', L('всё, что осталось', 'the rest of the hive')], ['Fuzzy Bee', '6'], ['Buoyant Bee', '4'], ['Shocked Bee', '4'], ['Bucko Bee', '2'], ['Hasty, Stubborn, Rage, Ninja', L('по 1', '1 each')], ['Festive, Bear, Digital', L('по 1, если есть', '1 each, if you have them')]] },
+      { h: 'Fuzzy' }, [L('Около 15 [[fuzzy-bee]], лучше gifted.', 'About 15 [[fuzzy-bee]], gifted if possible.'), L('8–10 [[buoyant-bee]] и 5–8 [[tadpole-bee]].', '8–10 [[buoyant-bee]] and 5–8 [[tadpole-bee]].'), L('По одной gifted [[hasty-bee]] и [[stubborn-bee]] ради бонуса улья, остальные места для [[shocked-bee]].', 'One gifted [[hasty-bee]] and [[stubborn-bee]] for the hive bonus, the rest [[shocked-bee]].')],
+      { h: 'Guiding' }, [L('Хватит примерно 40 пчёл.', 'About 40 bees are enough.'), L('Бери пчёл с токенами Boost и быстрых: звезда копится с токенов.', 'Take fast bees and bees with Boost tokens: the star charges from tokens.')],
+      { h: L('Что ещё важно', 'Also important') }, [L('Мутации: сначала скорость и частота способностей, потом энергия.', 'Mutations: movespeed and ability rate first, then energy.'), L('Уровень 15 уже хорош. Fuzzy и Tadpole лучше довести до 20.', 'Level 15 is already good. Take Fuzzy and Tadpole to 20 if you can.'), L('Слишком много пыльцы хелперу вредит: рюкзак быстро полный, и он уходит с поля.', 'Too much pollen hurts a helper: the bag fills up fast and it leaves the field.')]],
+      ['tadpole-bee', 'fuzzy-bee', 'buoyant-bee', 'shocked-bee', 'mutations']],
+    'alt-gear': ['Helper gear', 'Что надеть хелперу', L('Вещи и амулеты', 'Gear and amulets'), ['wear', 'hasty-guard'], [
+      { t: [[L('Хелпер', 'Helper'), L('Маска', 'Mask'), L('Наплечники', 'Guards'), L('Инструмент', 'Tool')], ['Tadpole', 'Diamond Mask', 'Hasty, Bomber', 'Bubble Wand'], ['Fuzzy', 'Gummy Mask', 'Hasty, Looker', L('Petal Wand или Bubble Wand', 'Petal Wand or Bubble Wand')], ['Guiding', L('дорогая, с Ability Rate', 'late game, with Ability Rate'), 'Hasty, Bomber', L('любой', 'any')]] },
+      { h: L('Пассивка на Star Amulet', 'Star Amulet passive') }, [L('Tadpole: Pop Star, вторая Scorching Star.', 'Tadpole: Pop Star, second Scorching Star.'), L('Fuzzy: Scorching Star или Guiding Star.', 'Fuzzy: Scorching Star or Guiding Star.'), L('Guiding: только Guiding Star, без неё он бесполезен.', 'Guiding: Guiding Star only, it is useless without it.')],
+      { h: L('Чего избегать', 'What to avoid') }, L('Tadpole не давай [[petal-wand]]: её лепестки лопают пузыри, которые нужны основе.', 'Don’t give a Tadpole helper the [[petal-wand]]: its petals pop the bubbles your main needs.')],
+      ['hasty-guard', 'bomber-guard', 'looker-guard', 'diamond-mask', 'gummy-mask', 'bubble-wand', 'petal-wand', 'star-amulet']],
+    'alt-where': ['Where to put helpers', 'Где ставить хелперов', L('Поля и разбрызгиватели', 'Fields and sprinklers'), ['wear', 'supreme-saturator'], [
+      [L('Tadpole и Fuzzy стоят на том же поле, что и основа. Чаще всего это [[pine]] для синего, [[pepper]] или [[rose]] для красного, [[coconut]] для белого.', 'Tadpole and Fuzzy helpers stand in the same field as your main. Most often [[pine]] for blue, [[pepper]] or [[rose]] for red, [[coconut]] for white.'),
+        L('Если хелперов несколько, расставь их по разным углам поля, чтобы они накрыли его целиком. Разбрызгиватели ставь так же.', 'If you have several, spread them over different corners so they cover the whole field. Do the same with sprinklers.'),
+        L('Хелпер должен ходить и собирать токены. Если стоит на месте, пользы мало.', 'A helper has to move and collect tokens. Standing still does little.')],
+      { h: 'Guiding Star' }, L('Звезда падает на одно из 5 полей, где у этого аккаунта меньше всего пыльцы. Поэтому Guiding собирает на другом поле, а на поле основы не ходит.', 'The star falls on one of the 5 fields where that account has the least pollen. So a Guiding helper collects somewhere else and stays out of the main’s field.'),
+      { h: L('Перед бустом', 'Before a boost') }, L('Заведи хелперов на сервер заранее и дай каждому улей. На сервере всего 6 мест.', 'Bring helpers to the server early and claim a hive for each. A server holds only 6 players.')],
+      ['pine', 'pepper', 'coconut', 'supreme-saturator', 'star-amulet']],
+    'alt-grow': ['How to grow a helper', 'Как качать хелпера', L('Быстрый путь до 50 пчёл', 'A fast way to 50 bees'), ['egg', 'star-egg'], [
+      { h: L('По шагам', 'Step by step') }, [
+        L('Введи все [[codes]]: мёд и билеты дадут хороший старт.', 'Enter all [[codes]]: honey and tickets give a good start.'),
+        L('До 25 пчёл делай квесты [[black-bear]], [[mother-bear]] и [[panda-bear]]. За них дают [[star-egg]], прибереги их на потом.', 'Up to 25 bees do the quests of [[black-bear]], [[mother-bear]] and [[panda-bear]]. They give [[star-egg]], save those for later.'),
+        L('После 25 пчёл купи [[porcelain-dipper]], рюкзак Porcelain Port-O-Hive, потом [[bubble-mask]] и [[bucko-guard]].', 'After 25 bees buy the [[porcelain-dipper]], the Porcelain Port-O-Hive bag, then the [[bubble-mask]] and [[bucko-guard]].'),
+        L('С 25 до 35 пчёл бери синих: они дают больше всего мёда. Все gifted оставляй.', 'From 25 to 35 bees go blue: it makes the most honey. Keep every gifted bee.'),
+        L('К 45 пчёлам собери по одной gifted каждого вида до легендарных. Тогда Star Egg точно даст gifted мифическую.', 'By 45 bees have one gifted of every type up to legendary. Then a Star Egg is sure to give a gifted mythic.'),
+        L('Дальше [[star-amulet]] с нужной пассивкой и перестройка улья в хелпера.', 'Then a [[star-amulet]] with the right passive and rebuilding the hive into a helper.')],
+      { h: L('Как основа может помочь', 'How your main can help') }, [L('Сажать ростки из [[i-magic-bean]] и вызывать [[meteor]], пока хелпер на поле.', 'Plant sprouts from [[i-magic-bean]] and call a [[meteor]] while the helper is in the field.'), L('Убивать вместе [[commando-chick]] и других боссов.', 'Fight the [[commando-chick]] and other bosses together.')],
+      { h: L('На чём не тратиться', 'What to skip') }, L('Дорогие пояса и последние инструменты хелперу не нужны: он помогает и без них.', 'A helper doesn’t need expensive belts or the last tools: it helps without them.')],
+      ['codes', 'star-egg', 'panda-bear', 'commando-chick', 'meteor']],
+  });
+
+  /* ---------- ветки корней ---------- */
+  const soon = (r, e) => L(`${r} ещё пишется: пустые соты заполним позже.`, `${e} is being written: the empty cells will be filled in later.`);
+  const c = { red: ['#ffc9c0', '#b3261e', '#d8453a'], white: ['#ffffff', '#9aa7b0', '#e9eef1'], blue: ['#c9e3ff', '#1f56b0', '#3f86e0'] };
+  ROOTS.push(
+    { id: 'hive-guides', ru: L('Гайды по ульям', 'Hive guides'), text: L('Красный, белый и синий улей от начала до топа. Пока тут пустые места под будущие статьи.', 'Red, white and blue hives from start to top. For now these are empty places for future articles.'), c: ['#ffd447', '#b98305'], steps: [L('Начало', 'Start'), L('Середина', 'Mid game'), L('Поздняя игра', 'Late game'), L('Топ улей', 'Top hive')], groups: [
+      { id: 'hg-red', ru: L('Красный улей', 'Red hive'), text: soon('Гайд', 'The guide'), c: c.red, items: [] }, { id: 'hg-white', ru: L('Белый улей', 'White hive'), text: soon('Гайд', 'The guide'), c: c.white, items: [] }, { id: 'hg-blue', ru: L('Синий улей', 'Blue hive'), text: soon('Гайд', 'The guide'), c: c.blue, items: [] }] },
+    { id: 'stickers', ru: L('Стикеры', 'Stickers'), alias: 'наклейки стикер наклейка', text: L('Все стикеры, скины и ваучеры: бонус и где взять.', 'All stickers, skins and vouchers: the bonus and where to get them.'), c: ['#f3a6c8', '#a8326c', '#fde3ee'], groups: [
+      { id: 'sk-hive', ru: L('Скины улья', 'Hive skins'), kind: 'sticker' }, { id: 'sk-stamp', ru: L('Марки полей', 'Field stamps'), kind: 'sticker' }, { id: 'sk-cub', ru: L('Скины медвежат', 'Cub skins'), kind: 'sticker' },
+      { id: 'sk-vouch', ru: L('Ваучеры', 'Vouchers'), kind: 'sticker' }, { id: 'sk-star', ru: L('Знаки звёзд', 'Star signs'), kind: 'sticker' }, { id: 'sk-rest', ru: L('Остальные', 'Others'), kind: 'sticker', text: L('Самые заметные. Остальные открываются сотой с плюсом.', 'The most notable ones. The cell with a plus opens the rest.'),
+        show: ['st-guide', 'st-glowing-smile', 'st-simple-sun', 'st-shining-star', 'st-round-basic-bee', 'st-chef-hat-polar-bear', 'st-menacing-mantis', 'st-tadpole', 'st-green-check-mark', 'st-rubber-duck', 'st-royal-symbol', 'st-pearl-girl', 'st-nessie', 'st-moai', 'st-prismatic-mushroom', 'st-blowing-leaf', 'st-gummyballer', 'st-flying-bee-bear', 'st-more'] }] },
+    { id: 'mechanics', ru: L('Механики', 'Mechanics'), alias: 'обновление обнова новое', text: L('Новое в игре и история обновлений.', 'What is new in the game and the update history.'), c: ['#5fcdb3', '#1f7f6c', '#d3f3ea'], groups: [
+      { id: 'mx-new', ru: L('Новое в игре', 'New in the game'), kind: 'root', items: ['mx-blooms', 'mx-combos', 'mx-anomalies', 'mx-runes', 'mx-golf'] }, { id: 'mx-log', ru: L('Обновления', 'Updates'), kind: 'root', items: ['up-2612', 'up-2611', 'up-2606', 'up-2604', 'up-2601', 'up-2712', 'up-2512'] }] },
+    { id: 'helpers', ru: L('Хелпер-акки', 'Helper accounts'), alias: 'альт твинк хелпер помощник alt', text: L('Второй аккаунт, который помогает основе.', 'A second account that helps your main.'), c: ['#ffd447', '#b98305', '#ffeeb0'], groups: [
+      { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-gear', 'alt-where', 'alt-grow'] }] });
+  for (const g of ROOTS[1].groups) g.items = STICKER_GROUPS[g.id];
+  const rest = ROOTS[1].groups[5]; rest.items = ['st-guide', ...rest.items, 'st-more'];
+  ROOT_PAGES['st-more'][3] = `<text x="50" y="66" text-anchor="middle" style="font:400 38px 'Russo One',sans-serif;fill:#1b2a35">+${rest.items.length - rest.show.length}</text>`;
+}
+const ROOT_ZONE = { id: 'roots', ru: LANG === 'en' ? 'Roots' : 'Корни', branches: ROOTS.map(b => b.id), text: LANG === 'en' ? 'Under the tree: hive guides, stickers, new mechanics and helper accounts.' : 'Под деревом: гайды по ульям, стикеры, новые механики и хелпер-акки.' };
+for (const b of ROOTS) b.zone = ROOT_ZONE;

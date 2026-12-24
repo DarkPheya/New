@@ -45,6 +45,13 @@ a{color:var(--link)}
 }
 @media (prefers-reduced-motion:reduce){.leaf .in{transition:none}.flyer{display:none}}
 
+.rs text{fill:var(--ink)}
+.rs:hover rect{stroke-width:7}
+.empty{stroke:var(--ink);stroke-width:3.5}
+.dash{fill:#fff;fill-opacity:.2;stroke:#fff;stroke-dasharray:9 7}
+.vfar .under .gl{display:block;font-size:calc(11.5px*var(--k))}
+.step{font-size:42px;fill:#e9c9a4;pointer-events:none}
+
 /* ---- поверх неба ---- */
 header{position:fixed;z-index:1;top:0;left:0;right:0;display:flex;align-items:flex-start;gap:10px;padding:18px 22px;pointer-events:none}
 header>*{pointer-events:auto}
@@ -66,7 +73,7 @@ header>*{pointer-events:auto}
 .seg :focus-visible{outline-offset:-5px;outline-color:var(--honey)}
 .zoom{position:fixed;left:22px;bottom:52px;display:flex;gap:6px}
 .zoom button{min-width:46px;height:46px;border:3px solid var(--ink);border-radius:12px;background:#fff;font:400 22px/1 var(--head)}
-.zoom #z-fit{font-size:15px;padding:0 14px}
+.zoom #z-fit,.zoom #z-root{font-size:15px;padding:0 14px}
 .zoom button:hover{background:#fff6cf}
 footer{position:fixed;left:0;right:0;bottom:0;padding:9px 22px;font-size:13px;color:#fff;background:#2f6b2a}
 footer a{color:#fff}
@@ -76,6 +83,9 @@ footer a{color:#fff}
 #cap b{font-weight:650}
 #cap a{display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--ink);text-decoration:none;font-size:22px;border-radius:8px}
 #cap a:hover{background:#fff6cf}
+#cap .down{display:inline;font-size:inherit;color:var(--link);font-weight:650;white-space:nowrap;text-decoration:underline;padding:10px 4px}
+@media (min-width:1101px){#cap .down{display:none}#cap{max-width:min(620px,calc(100% - 720px))}}
+@media (max-width:1100px){#z-root{display:none}}
 #tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:500;opacity:0;white-space:nowrap}
 #tip.show{opacity:1}
 

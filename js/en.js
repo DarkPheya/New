@@ -1810,5 +1810,13 @@ const EN = {
 "Robo Bear Challenge, с 5 раунда": "Robo Bear Challenge, from round 5",
 "Список сверен с английской вики в редакции от 14 сентября 2026 года. Коды FOURtunate, ThreeBeeVee, 15MMembers и GumdropsForScience проверены в игре в декабре 2026 года. Остальные мы не проверяли.": "The list was checked against the English wiki, revision of September 14, 2026. The codes FOURtunate, ThreeBeeVee, 15MMembers and GumdropsForScience were tested in the game in December 2026. We have not tested the rest.",
 "вход": "entrance",
-"Так выглядит вход:": "The entrance looks like this:"
+"Так выглядит вход:": "The entrance looks like this:",
+"Корни": "Roots",
+"Под землёй: корни": "Underground: the roots",
+"Внизу стикеры, новые механики, обновления и хелпер-акки. Там же растут гайды на красный, белый и синий улей. Сюда ведёт кнопка «Корни».": "Down here are stickers, new mechanics, updates and helper accounts. Guides for red, white and blue hives grow here too. The “Roots” button takes you here.",
+"Бонус в Sticker Stack": "Sticker Stack bonus",
+"Предмет за стикер": "Item for stacking",
+"шт.": "pcs",
+"Как пользоваться": "How to use it",
+"Другие темы": "Other themes"
 };
