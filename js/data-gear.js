@@ -52,9 +52,9 @@ const WEAR = {
 /* материалы для инструментов и рюкзаков из data-world.js */
 const COST = {
   'petal-wand': 'i-spirit-petal:1 star-jelly:10 i-glitter:25 i-enzymes:75',
-  'tide-popper': 'i-blue-extract:1500 i-stinger:200 i-tropical:150 i-swirled-wax:75 i-super-smoothie:50 i-vial-comforting:3',
-  'dark-scythe': 'i-red-extract:1500 i-stinger:200 i-hard-wax:100 i-caustic-wax:50 i-super-smoothie:50 i-vial-invigorating:3',
-  gummyballer: 'i-glue:1500 i-gumdrops:2500 i-caustic-wax:50 i-super-smoothie:50 i-turpentine:5 i-vial-satisfying:3',
+  'tide-popper': 'i-blue-extract:1500 i-stinger:150 i-tropical:150 i-swirled-wax:75 i-super-smoothie:50 i-vial-comforting:3',
+  'dark-scythe': 'i-red-extract:1500 i-stinger:150 i-hard-wax:100 i-caustic-wax:50 i-super-smoothie:50 i-vial-invigorating:3',
+  gummyballer: 'i-glue:1500 i-gumdrops:2000 i-caustic-wax:50 i-super-smoothie:50 i-turpentine:5 i-vial-satisfying:3',
   'sticker-seeker': 'i-glue:1 i-oil:1 i-soft-wax:5 i-neonberry:5 i-micro:10',
   'blue-port': 'i-blue-extract:2 i-soft-wax:2', 'red-port': 'i-red-extract:2 i-soft-wax:2', 'porcelain-port': 'i-glitter:3 i-soft-wax:3 i-moon:10',
   'coconut-canister': 'i-coconut:250 i-tropical:150 i-red-extract:150 i-blue-extract:150 i-vial-refreshing:2',
