@@ -178,4 +178,4 @@ const ZONES = [
 }
 
 /* SHOTS: страницы мест, у которых есть скрин из игры. Файл: img/places/<id>.webp */
-const SHOTS = [];
+const SHOTS = ['p-meteor', 'p-mm-night', 'p-wealth', 'p-white-boost', 's-badge', 's-bean', 's-gumdrop', 's-ticketshop', 's-treat'];
