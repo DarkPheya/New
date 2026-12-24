@@ -20,11 +20,11 @@ for (const b of TREE) {
   }
 }
 const colorOf = p => ({
-  bee: () => RARITIES[p.d[2]].color, field: () => FCOL[p.d[2]], mob: () => '#46606f', bear: () => '#e3c296',
+  bee: () => RARITIES[p.d[2]].color, field: () => FCOL[p.d[2]], mob: () => '#b4c6cf', bear: () => '#e3c296',
   tool: () => '#f7cf52', bag: () => '#f7cf52', egg: () => '#fff3c4', guide: () => '#ffffff',
   wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => '#cabdf0' })[p.kind]();
-const isDark = p => p.kind === 'mob';
 const href = p => `#/${p.kind}/${p.id}`;
+const iconOf = (kind, id) => `<image href="img/icons/${id}.webp" width="100" height="100"/>`; // картинки из игры, имя файла = id страницы
 const icon = p => `<svg viewBox="0 0 100 100" aria-hidden="true">${iconOf(p.kind, p.id)}</svg>`;
 
 /* ---------- раскладка кроны ---------- */
@@ -129,7 +129,7 @@ function build() {
       cells.forEach((c, i) => {
         const p = PAGES[g.items[i]]; p.x = gx + c.x; p.y = gy + c.y;
         x0 = Math.min(x0, c.x); x1 = Math.max(x1, c.x); y0 = Math.min(y0, c.y); y1 = Math.max(y1, c.y);
-        leaves += `<a class="leaf${isDark(p) ? ' lt' : ''}" href="${href(p)}" data-id="${p.id}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})" aria-label="${p.en}${p.kind === 'guide' ? '' : ', ' + p.ru}"><g class="in"><path class="cell" d="${hex(0, 0, 45)}" fill="${colorOf(p)}"/><g class="pic"><svg ${label(p).split('<text').length > 2 ? 'x="-21" y="-38" width="42" height="42"' : 'x="-24" y="-38" width="48" height="48"'} viewBox="0 0 100 100" overflow="visible">${iconOf(p.kind, p.id)}</svg></g>${label(p)}</g></a>`;
+        leaves += `<a class="leaf" href="${href(p)}" data-id="${p.id}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})" aria-label="${p.en}${p.kind === 'guide' ? '' : ', ' + p.ru}"><g class="in"><path class="cell" d="${hex(0, 0, 45)}" fill="${colorOf(p)}"/><g class="pic"><svg ${label(p).split('<text').length > 2 ? 'x="-21" y="-38" width="42" height="42"' : 'x="-24" y="-38" width="48" height="48"'} viewBox="0 0 100 100" overflow="visible">${iconOf(p.kind, p.id)}</svg></g>${label(p)}</g></a>`;
       });
       g.box = { x0: gx + x0 - 62, x1: gx + x1 + 62, y0: gy + y0 - 108, y1: gy + y1 + 66 };
       for (const k of ['x0', 'y0']) box[k] = Math.min(box[k], g.box[k]);
@@ -150,7 +150,7 @@ function build() {
   const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".85"><rect width="260" height="60" rx="14"/><rect x="50" y="-42" width="130" height="70" rx="14"/></g>`;
   const cw = tall ? [[-1150, -3950, 1.3], [780, -3560, 1.4], [-1240, -2950, 1], [960, -1480, 1.2]] : [[-2050, -1080, 1.1], [-950, -2030, 1], [1500, -1900, 1.3], [1980, -1330, 1.1], [-2060, -330, .9], [-700, -330, .7]];
   const grass = Array.from({ length: 70 }, () => { const x = (rnd() - .5) * 5200; return `<path d="M${x.toFixed()} 6l9 -${(18 + rnd() * 20).toFixed()}l9 ${20}z"/>`; }).join('');
-  const flyer = (id, d, s) => `<g class="flyer" aria-hidden="true"><g transform="scale(.55) translate(-50 -50)">${iconOf('bee', id).replace(/bc-/g, 'fc-')}</g><animateMotion dur="${s}s" repeatCount="indefinite" path="${d}"/></g>`;
+  const flyer = (id, d, s) => `<g class="flyer" aria-hidden="true"><g transform="scale(.55) translate(-50 -50)">${iconOf('bee', id)}</g><animateMotion dur="${s}s" repeatCount="indefinite" path="${d}"/></g>`;
   const X = tall ? 560 : 1500, T = LAY.groups['r-common'][1];
   world.innerHTML = cw.map(c => cloud(...c)).join('') +
     `<rect x="-9000" y="0" width="18000" height="6000" fill="#4f9d3a"/><g fill="#4f9d3a">${grass}</g>` + trunk + limbs +
@@ -388,7 +388,7 @@ const ONE = { common: 'Обычная', rare: 'Редкая', epic: 'Эпиче�
 const SUB = p => p.kind === 'guide' ? p.ru : p.kind === 'bee' ? `${p.ru}. ${ONE[p.d[2]]} редкость` : p.ru;
 function article(p) {
   const g = p.group, prev = g.items[p.i - 1], next = g.items[p.i + 1];
-  panel.innerHTML = `<div class="top${isDark(p) ? ' lt' : ''}" style="--c:${colorOf(p)}">
+  panel.innerHTML = `<div class="top" style="--c:${colorOf(p)}">
       <nav class="crumbs" aria-label="Путь"><a href="#/">Дерево</a><a href="#/b/${g.branch.id}">${g.branch.ru}</a>${g.branch.groups.length > 1 ? `<a href="#/g/${g.id}">${g.ru}</a>` : ''}</nav>
       <button class="x" type="button" aria-label="Закрыть статью"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button>
       <div class="id">${icon(p)}<div><h2>${p.en}</h2><p>${SUB(p)}</p></div></div></div>

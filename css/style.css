@@ -27,9 +27,8 @@ a{color:var(--link)}
 .leaf:hover .in{transform:scale(1.09)}
 .leaf:focus-visible .cell,.leaf.on .cell{stroke:#fff;stroke-width:7}
 .leaf .nm{font-family:var(--body)!important;font-weight:650;font-size:10.5px;text-anchor:middle;fill:var(--ink)}
-.leaf.lt .nm{fill:#fff}
 .far .nm{display:none}
-.far .leaf .pic{transform:translateY(7px) scale(1.16)}
+.far .leaf .pic{transform:translateY(11px) scale(1.36)}
 .leaf .pic{transform-box:fill-box;transform-origin:center}
 .gl{fill:var(--ink);text-anchor:middle;font-size:max(27px,calc(12.5px*var(--k)));paint-order:stroke;stroke:#a7dcf5;stroke-width:.32em;stroke-linejoin:round;cursor:pointer}
 .vfar .gl{display:none}
@@ -81,8 +80,6 @@ footer a{color:#fff}
 .id svg{width:116px;height:116px;flex:none;overflow:visible}
 .id h2{font:400 30px/1.08 var(--head);margin:0;overflow-wrap:anywhere}
 .id p{margin:7px 0 0;font-weight:500}
-.top.lt{color:#fff}
-.top.lt .x{color:var(--ink)}
 .body{padding:20px 24px 40px}
 .body>p:first-child{margin-top:0;font-size:17px}
 .body h3{font:400 18px/1.2 var(--head);margin:28px 0 10px}
