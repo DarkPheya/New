@@ -1808,5 +1808,7 @@ const EN = {
 "Список сверен с английской вики в редакции от 14 сентября 2026 года. В самой игре мы коды не проверяли, часть могла закончиться.": "The list was checked against the English wiki, revision of September 14, 2026. We have not tested the codes in the game, so some may have expired.",
 "скрин из игры": "in-game screenshot",
 "Robo Bear Challenge, с 5 раунда": "Robo Bear Challenge, from round 5",
-"Список сверен с английской вики в редакции от 14 сентября 2026 года. Коды FOURtunate, ThreeBeeVee, 15MMembers и GumdropsForScience проверены в игре в декабре 2026 года. Остальные мы не проверяли.": "The list was checked against the English wiki, revision of September 14, 2026. The codes FOURtunate, ThreeBeeVee, 15MMembers and GumdropsForScience were tested in the game in December 2026. We have not tested the rest."
+"Список сверен с английской вики в редакции от 14 сентября 2026 года. Коды FOURtunate, ThreeBeeVee, 15MMembers и GumdropsForScience проверены в игре в декабре 2026 года. Остальные мы не проверяли.": "The list was checked against the English wiki, revision of September 14, 2026. The codes FOURtunate, ThreeBeeVee, 15MMembers and GumdropsForScience were tested in the game in December 2026. We have not tested the rest.",
+"вход": "entrance",
+"Так выглядит вход:": "The entrance looks like this:"
 };

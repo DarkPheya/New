@@ -430,7 +430,11 @@ const VIEW = {
   event(p) { return `${stats(p.d[2])}${blocks(p.d[3])}${secChips(t('Связанные страницы'), p.d[4])}`; },
   guide(p) { return blocks(p.d[2]) + secChips(t('Куда дальше'), p.d[3]); },
 };
-const shot = p => SHOTS.includes(p.id) ? `<a class="shot" href="img/places/${p.id}.webp" target="_blank" rel="noopener"><img src="img/places/${p.id}.webp" alt="${p.name}: ${t('скрин из игры')}"></a>` : '';
+const pic = (id, alt) => SHOTS.includes(id) ? `<a class="shot" href="img/places/${id}.webp" target="_blank" rel="noopener"><img src="img/places/${id}.webp" alt="${alt}"></a>` : '';
+const shot = p => {
+  const door = pic(p.id + '-in', `${p.name}: ${t('вход')}`);
+  return pic(p.id, `${p.name}: ${t('скрин из игры')}`) + (door && `<p class="door">${t('Так выглядит вход:')}</p>${door}`);
+};
 const ONE = { common: 'Обычная (Common) редкость', rare: 'Редкая (Rare) редкость', epic: 'Эпическая (Epic) редкость', legendary: 'Легендарная (Legendary) редкость', mythic: 'Мифическая (Mythic) редкость', event: 'Ивентовая (Event) пчела' };
 const SUB = p => [p.kind === 'guide' ? p.ru : p.name === p.en ? '' : p.en, p.kind === 'bee' && t(ONE[p.d[2]])].filter(Boolean).join('. ');
 function article(p) {

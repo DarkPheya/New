@@ -177,5 +177,5 @@ const ZONES = [
   TREE.splice(0, TREE.length, ...ZONES.flatMap(z => z.branches.map(id => Object.assign(by[id], { zone: z }))));
 }
 
-/* SHOTS: страницы мест, у которых есть скрин из игры. Файл: img/places/<id>.webp */
-const SHOTS = ['p-condenser', 'p-meteor', 'p-mm-night', 'p-moon-gen', 'p-nectar-pot', 'p-sprout', 'p-stack', 'p-wealth', 'p-white-boost', 's-badge', 's-bean', 's-blue', 's-gumdrop', 's-jelly', 's-lava', 's-red', 's-robo', 's-stinger', 's-ticketshop', 's-treat'];
+/* SHOTS: страницы мест, у которых есть скрин из игры. Файл: img/places/<id>.webp. С припиской -in: вход в это место */
+const SHOTS = ['p-condenser', 'p-meteor', 'p-mm-night', 'p-moon-gen', 'p-nectar-pot', 'p-sprout', 'p-stack', 'p-wealth', 'p-white-boost', 's-badge', 's-bean', 's-blue', 's-gumdrop', 's-jelly', 's-lava', 's-lava-in', 's-red', 's-robo', 's-stinger', 's-ticketshop', 's-treat'];
