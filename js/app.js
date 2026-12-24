@@ -373,7 +373,7 @@ const VIEW = {
   },
   bear(p) {
     const [, , need, where, q, rew] = p.d;
-    return `<p>${q}</p>${stats([[t('Нужно пчёл'), need || t('с самого начала')]])}${where ? sec(t('Где стоит'), `<p>${where}.</p>`) : ''}${rew ? sec(t('Награды'), `<p>${rew}.</p>`) : ''}`;
+    return `<p>${q}</p>${stats([[t('Нужно пчёл'), need || t('с самого начала')]])}${where ? sec(t('Где стоит'), `<p>${where}.</p>${shot(p)}`) : ''}${rew ? sec(t('Награды'), `<p>${rew}.</p>`) : ''}`;
   },
   tool(p) {
     const [, , price, shop, pat, n, time, base, mul, d] = p.d, r2 = { 9: 2, 13: 4, 29: 9, 37: 10, 49: 16 }[n], cells = [];
@@ -425,11 +425,12 @@ const VIEW = {
   },
   place(p) {
     const [, , where, need, price, cd, text, lists, ids] = p.d, facts = [need && [t('Что нужно'), need], price && [t('Цена запуска'), price], cd && [t('Перезарядка'), cd]].filter(Boolean);
-    return `<p>${text}</p>${facts.length ? stats(facts) : ''}${where ? sec(t('Где стоит'), `<p>${where}.</p>`) : ''}${secChips(t('Что продают'), GOODS[p.id] || [])}${lists.map(l => sec(l[0], list(l[1]))).join('')}${secChips(t('Связанные страницы'), ids)}`;
+    return `<p>${text}</p>${facts.length ? stats(facts) : ''}${where ? sec(t('Где стоит'), `<p>${where}.</p>${shot(p)}`) : ''}${secChips(t('Что продают'), GOODS[p.id] || [])}${lists.map(l => sec(l[0], list(l[1]))).join('')}${secChips(t('Связанные страницы'), ids)}`;
   },
   event(p) { return `${stats(p.d[2])}${blocks(p.d[3])}${secChips(t('Связанные страницы'), p.d[4])}`; },
   guide(p) { return blocks(p.d[2]) + secChips(t('Куда дальше'), p.d[3]); },
 };
+const shot = p => SHOTS.includes(p.id) ? `<a class="shot" href="img/places/${p.id}.webp" target="_blank" rel="noopener"><img src="img/places/${p.id}.webp" alt="${p.name}: ${t('скрин из игры')}"></a>` : '';
 const ONE = { common: 'Обычная (Common) редкость', rare: 'Редкая (Rare) редкость', epic: 'Эпическая (Epic) редкость', legendary: 'Легендарная (Legendary) редкость', mythic: 'Мифическая (Mythic) редкость', event: 'Ивентовая (Event) пчела' };
 const SUB = p => [p.kind === 'guide' ? p.ru : p.name === p.en ? '' : p.en, p.kind === 'bee' && t(ONE[p.d[2]])].filter(Boolean).join('. ');
 function article(p) {

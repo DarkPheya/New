@@ -1805,5 +1805,8 @@ const EN = {
 "Между Spider Field и Bamboo Field, на площадке после паркура": "Between the Spider Field and Bamboo Field, on a platform after the obby",
 "Presents и праздничные предметы": "Presents and holiday items",
 "Экипировку (Beequip) надевают на пчелу. Она усиливает саму пчелу, а иногда и весь улей. Сначала нужна сумка Beequip Case: её даёт Dapper Bear при первом разговоре. В ней 5 мест, а за квесты станет до 15. Ещё 10 вещей хранит склад рядом с Dandelion Field.": "You put a Beequip on a bee. It boosts that bee and sometimes the whole hive. First you need a Beequip Case: Dapper Bear gives it when you first talk to him. It has 5 slots, and quests raise that to 15. Another 10 items fit in the storage next to the Dandelion Field.",
-"Список сверен с английской вики в редакции от 14 сентября 2026 года. В самой игре мы коды не проверяли, часть могла закончиться.": "The list was checked against the English wiki, revision of September 14, 2026. We have not tested the codes in the game, so some may have expired."
+"Список сверен с английской вики в редакции от 14 сентября 2026 года. В самой игре мы коды не проверяли, часть могла закончиться.": "The list was checked against the English wiki, revision of September 14, 2026. We have not tested the codes in the game, so some may have expired.",
+"скрин из игры": "in-game screenshot",
+"Robo Bear Challenge, с 5 раунда": "Robo Bear Challenge, from round 5",
+"Список сверен с английской вики в редакции от 14 сентября 2026 года. Коды FOURtunate, ThreeBeeVee, 15MMembers и GumdropsForScience проверены в игре в декабре 2026 года. Остальные мы не проверяли.": "The list was checked against the English wiki, revision of September 14, 2026. The codes FOURtunate, ThreeBeeVee, 15MMembers and GumdropsForScience were tested in the game in December 2026. We have not tested the rest."
 };

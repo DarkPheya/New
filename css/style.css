@@ -208,3 +208,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
 }
 @media (max-height:500px) and (min-width:761px){.home #cap{display:none}.logo span{display:none}.zoom{bottom:44px}}
 @media (max-width:385px){.seg button{padding:0 7px;font-size:14px}}
+
+/* скрин места в статье */
+.shot{display:block;margin-top:12px;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}

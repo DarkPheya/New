@@ -83,7 +83,7 @@ Object.assign(MOBS, {
   'cave-monster': ['Cave Monster', 'Пещерный монстр', '11', '1 час', '400', [], 'Пещера оборотня', 'Охраняет Gold Egg. Бьёт на 10 000 урона, так что одного удара хватит.'],
   'stick-nymph': ['Stick Nymph', 'Палочник-нимфа', 'растёт с боссом', '', '50–2 770', [], 'Stick Bug Challenge', 'Маленькие помощники Stick Bug. Медленные и слабые, но с каждым уровнем босса их больше.'],
   mechsquito: ['Mechsquito', 'Мехомоскит', '', '', '60', [], 'Robo Bear Challenge', 'Мешает выполнять квест раунда. В пятом раунде нужно победить 25 штук.'],
-  cogmower: ['Cogmower', 'Зубчатая косилка', '5–22', '', '5 400', [], 'Robo Bear Challenge, с 3 раунда', 'Появляется на том поле, где стоишь. От критов получает только половину урона. Бывает и золотая: она за тобой не гонится.'],
+  cogmower: ['Cogmower', 'Зубчатая косилка', '5–22', '', '5 400', [], 'Robo Bear Challenge, с 5 раунда', 'Появляется на том поле, где стоишь. От критов получает только половину урона. Бывает и золотая: она за тобой не гонится.'],
   cogturret: ['Cogturret', 'Зубчатая турель', '11–22', '', '5 700', [], 'Robo Bear Challenge, с 11 раунда', 'Турель: стреляет с места.'],
   'mega-mechsquito': ['Mega Mechsquito', 'Мега-мехомоскит', '13–22', '', '7 150', [], 'Robo Bear Challenge, с 15 раунда', 'Большой мехомоскит: за одну атаку делает 6 выстрелов.'],
 });
@@ -97,7 +97,7 @@ Object.assign(GUIDES, {
   codes: ['Промокоды', 'Бесплатные награды', [
     'Код вводят в настройках игры. Каждый срабатывает один раз, большие и маленькие буквы не важны. Некоторые коды работают только у участников группы Bee Swarm Simulator Club.',
     { t: [['Код', 'Награда'], ['38217', '5 билетов'], ['Bopmaster', '5 билетов'], ['Connoisseur', '5 билетов'], ['Crawlers', '5 билетов'], ['Roof', '5 билетов'], ['Wax', '5 билетов и 5 000 мёда'], ['Nectar', '5 000 мёда'], ['GumdropsForScience', '15 Gumdrops'], ['ClubBean', 'Magic Bean и усиление Pineapple Patch ×2'], ['BeesBuzz123', 'Cloud Vial, 5 Bitterberry, 10 Gumdrops'], ['15MMembers', 'Красный шарик, Marshmallow Bee, по 15 угощений и Gumdrops, усиление Bamboo, Rose и Coconut'], ['ThreeBeeVee', 'Marshmallow Bee, Loaded Dice, усиление Mountain Top и бонус на 30 минут'], ['FOURtunate', 'Медовый день на 48 часов, Marshmallow Bee, по 4 угощения, Micro-Converter, Field Dice, Gumdrops, Jelly Beans, Stinger']] },
-    'Список сверен с английской вики в редакции от 14 сентября 2026 года. В самой игре мы коды не проверяли, часть могла закончиться.'], ['i-ticket', 'i-marshmallow', 'i-magic-bean', 'i-cloud', 'i-loaded-dice']],
+    'Список сверен с английской вики в редакции от 14 сентября 2026 года. Коды FOURtunate, ThreeBeeVee, 15MMembers и GumdropsForScience проверены в игре в декабре 2026 года. Остальные мы не проверяли.'], ['i-ticket', 'i-marshmallow', 'i-magic-bean', 'i-cloud', 'i-loaded-dice']],
   badges: ['Значки', 'Достижения и бонусы за них', [
     'В игре 115 значков. У каждого пять рангов: Cadet, Hotshot, Ace, Master и Grandmaster. За ранг дают билеты: 5, 10, 15, 25 и 40. Бонус нового ранга заменяет старый.',
     { t: [['Значок', 'За что', 'Cadet', 'Grandmaster'], ['Honey', 'Мёд', '1 млн', '20 млрд'], ['Quest', 'Квесты', '10', '5 000'], ['Battle', 'Боевые очки', '100', '500 000'], ['Ability', 'Токены способностей', '2 500', '5 млн'], ['Goo', 'Липкая конфета', '500 тыс.', '10 млрд'], ['Playtime', 'Время в игре', '8 часов', '100 дней'], ['Sticker Stack', 'Наклейки в стопку', '25', '500']] },
@@ -176,3 +176,6 @@ const ZONES = [
   by.bees.ru = 'Виды пчёл'; by.gear.ru = 'Инструменты'; by.items.ru = 'Инвентарь'; // «Пчёлы», «Снаряжение» и «Предметы» теперь названия крон
   TREE.splice(0, TREE.length, ...ZONES.flatMap(z => z.branches.map(id => Object.assign(by[id], { zone: z }))));
 }
+
+/* SHOTS: страницы мест, у которых есть скрин из игры. Файл: img/places/<id>.webp */
+const SHOTS = [];
