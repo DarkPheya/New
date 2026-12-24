@@ -161,3 +161,18 @@ TREE.push(
 
 /* прежние названия, по которым тоже можно искать */
 const ALIAS = { 'looker-bee': 'Наблюдатель', 'rad-bee': 'Клёвая', 'rascal-bee': 'Хулиган', 'bumble-bee': 'Шмель', 'frosty-bee': 'Морозная', 'crimson-bee': 'Кримсон', 'tabby-bee': 'Котёнок', 'buoyant-bee': 'Воздушная', 'precise-bee': 'Меткая', 'exhausted-bee': 'Уставшая', 'royal-jelly': 'Маточное молочко', 'star-jelly': 'Звёздное молочко', 'star-treat': 'Звёздное лакомство', 'dapper-bear': 'Щеголеватый', 'sticker-seeker': 'Искатель стикеров', 'i-treat': 'Лакомство', 'i-drives': 'Драйвы', beequips: 'Бикипы beequip', codes: 'коды codes', badges: 'badges достижения', crafting: 'рецепты blender', trading: 'трейд trade', mutations: 'mutation' };
+
+/* пять крон: какая ветка в какой угол дерева растёт. c: светлая, средняя и тёмная листва */
+const ZONES = [
+  { id: 'start', ru: 'Новичку', branches: ['guides'], c: ['#7cc65a', '#5cb044', '#479a36'], text: 'Растёт у самых корней: с этих гайдов удобно начать.' },
+  { id: 'bees-all', ru: 'Пчёлы', branches: ['bees', 'eggs'], c: ['#ffd84d', '#eebb2a', '#d39c14'], text: 'Все пчёлы по редкостям и яйца, из которых они вылупляются.' },
+  { id: 'beings', ru: 'Мобы и медведи', branches: ['mobs', 'bears'], c: ['#8fd16a', '#66b84a', '#4b9c38'], text: 'С кем драться и у кого брать квесты.' },
+  { id: 'world', ru: 'Локации', branches: ['fields', 'places', 'events'], c: ['#5fcdb4', '#38ae94', '#258f79'], text: 'Поля, магазины, машины и всё, что случается на карте.' },
+  { id: 'outfit', ru: 'Снаряжение', branches: ['gear', 'wear', 'beequip'], c: ['#ff9d6b', '#ec7a45', '#cf5f2c'], text: 'Инструменты, рюкзаки, одежда, амулеты и экипировка пчёл.' },
+  { id: 'stuff', ru: 'Предметы', branches: ['items', 'planters'], c: ['#f7a8cb', '#e681b0', '#cc6296'], text: 'Что лежит в инвентаре, как это сделать и что вырастить в горшке.' },
+];
+{
+  const by = Object.fromEntries(TREE.map(b => [b.id, b]));
+  by.bees.ru = 'Виды пчёл'; by.gear.ru = 'Инструменты'; by.items.ru = 'Инвентарь'; // «Пчёлы», «Снаряжение» и «Предметы» теперь названия крон
+  TREE.splice(0, TREE.length, ...ZONES.flatMap(z => z.branches.map(id => Object.assign(by[id], { zone: z }))));
+}

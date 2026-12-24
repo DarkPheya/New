@@ -3,19 +3,42 @@ const $ = (s, r = document) => r.querySelector(s);
 const tree = $('#tree'), world = $('#world'), panel = $('#panel'), tip = $('#tip'), cap = $('#cap');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const DATA = { bee: BEES, field: FIELDS, mob: MOBS, bear: BEARS, tool: TOOLS, bag: BAGS, egg: EGGS, guide: GUIDES, wear: WEAR, amulet: AMULETS, beequip: BEEQUIPS, item: ITEMS, planter: PLANTERS, nectar: NECTARS, place: PLACES, event: EVENTS };
-const TREAT = { 'Sunflower Seed': 'Семечко подсолнуха (Sunflower Seed)', Blueberry: 'Черника (Blueberry)', Strawberry: 'Клубника (Strawberry)', Pineapple: 'Ананас (Pineapple)' };
 const PLOT = { w: '#f4f4ef', r: '#ef4a36', b: '#3b8ed1' };
-const FCOL = { 'Белое': '#f4f4ef', 'Красное': '#f58a78', 'Синее': '#86bdec', 'Смешанное': '#ffe08a', 'Красно-синее': '#c5a8ee' };
+
+/* ---------- язык ---------- */
+const en = LANG === 'en';
+const t = s => en ? EN[s] ?? s : s;
+const FCOL = Object.fromEntries([['Белое', '#f4f4ef'], ['Красное', '#f58a78'], ['Синее', '#86bdec'], ['Смешанное', '#ffe08a'], ['Красно-синее', '#c5a8ee']].map(([k, c]) => [t(k), c]));
+if (en) { // тексты данных меняются прямо на месте, поэтому дальше код о языке не думает
+  const seen = new Set(), num = s => s.replace(/(\d) (?=\d{3}(\D|$))/g, '$1,').replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2');
+  const walk = o => {
+    if (seen.has(o)) return; seen.add(o);
+    for (const k of Object.keys(o)) {
+      const v = o[k];
+      if (typeof v === 'string') { if (k !== 'zone') o[k] = v in EN ? EN[v] : /[а-яё]/i.test(v) ? v : num(v); } else if (v && typeof v === 'object') walk(v);
+    }
+  };
+  [...Object.values(DATA), TREE, ZONES, ABILITIES, RARITIES, COLORS].forEach(walk);
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.textContent.trim()); });
+  for (const a of ['aria-label', 'placeholder', 'title', 'content']) document.querySelectorAll(`body [${a}], meta[name=description]`).forEach(e => { if (e.hasAttribute(a)) e.setAttribute(a, t(e.getAttribute(a))); });
+}
+/* в русской версии рядом с названием стоит английское, как в игре */
+const WORDS = { Бронзовый: 'Bronze', Серебряный: 'Silver', Золотой: 'Gold', Алмазный: 'Diamond', Верховный: 'Supreme', Обычный: 'Common', Базовый: 'Basic', Редкий: 'Rare', Эпический: 'Epic', Легендарный: 'Legendary', Мифический: 'Mythic', Лунный: 'Moon', Мармеладный: 'Gummy', Праздничный: 'Festive',
+  Обычные: 'Common', Редкие: 'Rare', Эпические: 'Epic', Легендарные: 'Legendary', Мифические: 'Mythic', Ивентовые: 'Event', 'Сбор пыльцы': 'Gather Amount', Сбор: 'Gather Amount', Конвертация: 'Convert Amount', Энергия: 'Energy', Скорость: 'Movespeed', Атака: 'Attack', 'Частота способностей': 'Ability Rate', 'Шанс крита': 'Critical Chance', 'Мгновенная конвертация': 'Instant Conversion',
+  'Скорость конвертации': 'Convert Rate', 'Сила крита': 'Critical Power', Вместимость: 'Capacity', 'Шанс супер-крита': 'Super-Crit Chance', 'Удача добычи': 'Loot Luck', 'Атака пчёл': 'Bee Attack', 'Скорость пчёл': 'Bee Movespeed', 'Скорость игрока': 'Player Movespeed', 'Мёд с токенов': 'Honey From Tokens', 'Связь от угощений': 'Bond From Treats', 'Шанс билета': 'Ticket Chance', Пыльца: 'Pollen',
+  Нектар: 'Nectar', Снежинки: 'Snowflakes', Маски: 'Masks', Наплечники: 'Guards', Амулеты: 'Amulets', Флаконы: 'Vials', Плантаторы: 'Planters', Угощения: 'Treats', Мини_боссы: 'Mini-bosses' };
+const dual = s => en || !WORDS[s] ? s : `${s} <span class="en">(${WORDS[s]})</span>`;
+const lead = s => en ? s : s.replace(/^([А-ЯЁ][а-яё]+)(?=[:,])/, w => dual(w)); // «Редкий: …» в списках
 
 /* ---------- индекс страниц ---------- */
-const PAGES = {}, GROUPS = {}, BRANCH = {};
+const PAGES = {}, GROUPS = {}, BRANCH = {}, ZONE = Object.fromEntries(ZONES.map(z => [z.id, z]));
 for (const b of TREE) {
   BRANCH[b.id] = b;
   for (const g of b.groups) {
     GROUPS[g.id] = Object.assign(g, { branch: b });
     g.items.forEach((id, i) => {
       const d = DATA[g.kind][id];
-      PAGES[id] = { id, kind: g.kind, group: g, i, en: d[0], ru: d[1], d };
+      PAGES[id] = { id, kind: g.kind, group: g, i, en: d[0], ru: d[1], d, name: en || g.kind === 'guide' ? d[0] : d[1] };
     });
   }
 }
@@ -24,7 +47,9 @@ const colorOf = p => ({
   tool: () => '#f7cf52', bag: () => '#f7cf52', egg: () => '#fff3c4', guide: () => '#ffffff',
   wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => '#cabdf0' })[p.kind]();
 const href = p => `#/${p.kind}/${p.id}`;
-const iconOf = (kind, id) => `<image href="img/icons/${id}.webp" width="100" height="100"/>`; // картинки из игры, имя файла = id страницы
+let pics = mem.get('pics') === 'multi' ? 'multi' : 'game';
+const iconOf = (kind, id) => pics === 'multi' ? drawnIcon(kind, id) : `<image href="img/icons/${id}.webp" width="100" height="100"/>`; // имя файла = id страницы
+const both = p => p.name === p.en ? p.en : `${p.name} <span class="en">(${p.en})</span>`; // «Головастик (Tadpole Bee)»
 const icon = p => `<svg viewBox="0 0 100 100" aria-hidden="true">${iconOf(p.kind, p.id)}</svg>`;
 
 /* ---------- раскладка кроны ---------- */
@@ -49,27 +74,29 @@ const hex = (x, y, r) => { let s = ''; for (let i = 0; i < 6; i++) { const a = M
 
 /* где растёт каждая ветка: узел (табличка) и центры куп. y вверх отрицательный, земля = 0 */
 const WIDE = {
-  nodes: { guides: [-615, -268], fields: [-770, -785], bees: [-10, -1695], mobs: [-1193, -598], gear: [857, -1288], eggs: [177, -676], bears: [292, -444], wear: [454, -1288], beequip: [861, -1882], items: [-785, -1302], planters: [-447, -785], places: [789, -593], events: [-292, -268] },
+  zones: { 'bees-all': [-1106, -2069], beings: [-2, -1196], world: [1310, -1846], outfit: [-1293, -1212], stuff: [769, -654] },
+  nodes: { guides: [281, -519], bees: [-1591, -1792], eggs: [-913, -1849], mobs: [-25, -1581], bears: [-28, -732], fields: [1662, -1647], places: [868, -1285], events: [1935, -1573], gear: [-1230, -835], wear: [-1867, -657], beequip: [-648, -372], items: [1514, -514], planters: [1065, -516] },
   groups: {
-    'g-guides': [-326, -506], z0: [-1125, -1002], z5: [-1383, -918], z10: [-1383, -1382], z15: [-1405, -1169], z20: [-1685, -1015],
-    'r-common': [-41, -1203], 'r-rare': [-4, -1894], 'r-epic': [327, -1525], 'r-legendary': [-42, -1454], 'r-mythic': [-351, -1756], 'r-event': [-411, -1427],
-    'm-reg': [-1601, -416], 'm-mini': [-1579, -164], 'm-boss': [-1456, -667], 'm-extra': [-1255, -358], 't-noob': [1524, -657], 't-pro': [1679, -1236],
-    't-top': [1723, -1526], 't-bags': [1893, -908], 'e-eggs': [373, -970], 'b-bears': [303, -203], 'b-guests': [583, -336], 'w-mask': [741, -1525],
-    'w-guard': [1155, -977], 'w-belt': [742, -1009], 'w-tech': [483, -642], 'w-amulet': [1524, -946], 'q-main': [1243, -1564], 'q-bees': [409, -1969],
-    'i-treats': [-780, -1500], 'i-craft': [-1629, -1710], 'i-use': [-1171, -1671], 'i-keys': [-756, -1022], 'i-vials': [-1125, -1266], 'pl-all': [-18, -913],
-    'n-all': [-387, -945], 'p-shops': [1321, -282], 'p-mach': [1868, -328], 'p-mem': [1107, -649], 'p-disp': [863, -352], 'ev-map': [-930, -544],
-    'ev-ch': [-650, -582] } };
+    'g-guides': [314, -241], 'r-common': [-1489, -1914], 'r-rare': [-1955, -1474], 'r-epic': [-1202, -1519], 'r-legendary': [-1760, -1989], 'r-mythic': [-1219, -1844],
+    'r-event': [-1590, -1517], 'e-eggs': [-835, -1610], 'm-reg': [42, -1988], 'm-mini': [-62, -1740], 'm-boss': [-62, -1380], 'm-extra': [258, -1575],
+    'b-bears': [118, -931], 'b-guests': [-158, -969], z0: [1966, -1046], z5: [1704, -1315], z10: [1446, -1658], z15: [1473, -1447],
+    z20: [1716, -1807], 'p-shops': [772, -1887], 'p-mach': [736, -1008], 'p-mem': [806, -1446], 'p-disp': [1169, -1484], 'ev-map': [1966, -1334],
+    'ev-ch': [1690, -1065], 't-noob': [-1279, -991], 't-pro': [-1142, -568], 't-top': [-1491, -199], 't-bags': [-1075, -241], 'w-mask': [-1507, -559],
+    'w-guard': [-2028, -894], 'w-belt': [-2215, -491], 'w-tech': [-1635, -923], 'w-amulet': [-1872, -418], 'q-main': [-710, -682], 'q-bees': [-725, -1162],
+    'i-treats': [1818, -713], 'i-craft': [1280, -1039], 'i-use': [1924, -299], 'i-keys': [1493, -239], 'i-vials': [1497, -675], 'pl-all': [1060, -240],
+    'n-all': [1198, -677] } };
 const TALL = {
-  nodes: { guides: [-410, -290], fields: [-204, -2858], bees: [-181, -3348], mobs: [-229, -501], gear: [694, -2085], eggs: [498, -336], bears: [333, -141], wear: [157, -1429], beequip: [281, -2806], items: [-284, -2214], planters: [-637, -1635], places: [870, -1182], events: [-153, -663] },
+  zones: { 'bees-all': [-492, -2782], beings: [499, -4023], world: [342, -2205], outfit: [-615, -2512], stuff: [724, -411] },
+  nodes: { guides: [-346, -137], bees: [-490, -3487], eggs: [-314, -2967], mobs: [725, -3236], bears: [117, -3838], fields: [945, -2405], places: [445, -2022], events: [156, -2902], gear: [-400, -1443], wear: [-515, -1963], beequip: [-802, -715], items: [357, -1014], planters: [377, -136] },
   groups: {
-    'g-guides': [-826, -475], z0: [-681, -2516], z5: [-477, -2882], z10: [-637, -2226], z15: [35, -2463], z20: [-242, -3082],
-    'r-common': [-51, -3005], 'r-rare': [-328, -3649], 'r-epic': [254, -3551], 'r-legendary': [-735, -2883], 'r-mythic': [-48, -3572], 'r-event': [-653, -3288],
-    'm-reg': [-660, -842], 'm-mini': [-524, -514], 'm-boss': [-402, -887], 'm-extra': [-940, -930], 't-noob': [620, -3043], 't-pro': [729, -2715],
-    't-top': [706, -2348], 't-bags': [337, -2502], 'e-eggs': [757, -280], 'b-bears': [241, -442], 'b-guests': [499, -540], 'w-mask': [179, -2097],
-    'w-guard': [179, -1691], 'w-belt': [851, -1772], 'w-tech': [526, -1491], 'w-amulet': [526, -1819], 'q-main': [709, -3487], 'q-bees': [251, -3107],
-    'i-treats': [-559, -1898], 'i-craft': [-312, -2515], 'i-use': [-905, -1898], 'i-keys': [-212, -1910], 'i-vials': [-190, -1543], 'pl-all': [-558, -1292],
-    'n-all': [-883, -1307], 'p-shops': [895, -801], 'p-mach': [460, -1086], 'p-mem': [784, -1406], 'p-disp': [91, -1046], 'ev-map': [-212, -1215],
-    'ev-ch': [-167, -887] } };
+    'g-guides': [-408, -397], 'r-common': [-212, -3631], 'r-rare': [-422, -3785], 'r-epic': [-996, -3684], 'r-legendary': [-325, -3227], 'r-mythic': [-697, -3708],
+    'r-event': [-944, -3321], 'e-eggs': [-624, -3177], 'm-reg': [477, -3672], 'm-mini': [1029, -3548], 'm-boss': [1029, -3262], 'm-extra': [753, -3495],
+    'b-bears': [184, -3540], 'b-guests': [438, -3424], z0: [657, -2665], z5: [889, -2588], z10: [607, -2417], z15: [1048, -2184],
+    z20: [816, -2184], 'p-shops': [309, -2567], 'p-mach': [470, -1726], 'p-mem': [150, -1816], 'p-disp': [836, -1821], 'ev-map': [161, -3123],
+    'ev-ch': [-12, -2602], 't-noob': [-565, -936], 't-pro': [-566, -1222], 't-top': [-267, -1128], 't-bags': [-926, -1492], 'w-mask': [-262, -2223],
+    'w-guard': [-924, -1855], 'w-belt': [-559, -1703], 'w-tech': [-605, -2184], 'w-amulet': [-238, -1666], 'q-main': [-908, -1051], 'q-bees': [-873, -416],
+    'i-treats': [884, -726], 'i-craft': [878, -1128], 'i-use': [541, -701], 'i-keys': [191, -1271], 'i-vials': [512, -1233], 'pl-all': [153, -718],
+    'n-all': [198, -357] } };
 let LAY, box;
 
 const at = (p, t) => { const u = 1 - t; return [u * u * p[0] + 2 * u * t * p[2] + t * t * p[4], u * u * p[1] + 2 * u * t * p[3] + t * t * p[5]]; };
@@ -82,20 +109,22 @@ function taper(p, w0, w1) { // сужающаяся ветвь вдоль кри
   }
   return 'M' + a.concat(b).map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z';
 }
+const CUT = { bee: / ?(пчела|Bee)$/i, field: /^Поле (?=в |на )| ?(поле|Field)$/i, bear: / ?(медведь|Bear)$/i, planter: /^The |^Плантатор (из )?| ?(Planter|плантатор)$/i, nectar: / ?(Nectar|нектар)$/i, amulet: /^Амулет | ?(Amulet|Амулет)$/i, wear: /[ -]?(наплечник|маска|пояс|ботинки|разбрызгиватель)$/i, place: /^(Магазин|Автомат|Призыватель) / };
+const TIGHT = { 'p-meteor': ['Meteor Summoner', 'Метеоры'], 's-pro': [0, 'Проф. магазин'], 's-gummy': [0, 'Логово мишки'], 'p-moon-gen': [0, 'Лунный амулет'], 'p-mm-extreme': [0, 'Экстрим память'], 'p-mm': [0, 'Обычная память'], 'p-mm-mega': [0, 'Мега память'], 'p-mm-night': [0, 'Ночная память'], meteor: [0, 'Метеорный дождь'], 'stick-bug-challenge': [0, 'Жук-Палочник'], 'robo-challenge': [0, 'Робо-Медведь'], 'ant-challenge': [0, 'Муравьи'], 'retro-challenge': [0, 'Ретро Рой'], 'bomber-guard': [0, 'Бомбарди- ровочный'], 'camphor-lip-balm': [0, 'Бальзам для губ'], 'i-seed': [0, 'Семечка'],
+  'i-field-dice': [0, 'Полевые кости'], 'i-smooth-dice': [0, 'Гладкие кости'], 'i-loaded-dice': [0, 'Заряжен. кости'], 'i-beequip-case': [0, 'Сумка пчёл'], 'pl-heat': [0, 'Термообра- ботанный'], 'n-satisfying': [0, 'Удовлет- воряющий'], 'i-vial-refreshing': [0, 'Освежающий'], 'i-vial-comforting': [0, 'Успокаи- вающий'], 'i-vial-satisfying': [0, 'Удовлет- воряющий'], 'i-vial-motivating': [0, 'Мотиви- рующий'], 'i-vial-invigorating': [0, 'Бодрящий'] }; // полное имя не влезает в соту
 function label(p) {
-  let s = p.id === 'p-meteor' ? 'Meteor Summoner' : p.en; // полное имя не влезает в соту
-  if (p.kind === 'bee') s = s.replace(/ Bee$/, '');
-  if (p.kind === 'field') s = s.replace(/ Field$/, '');
-  if (p.kind === 'bear') s = s.replace(/ Bear$/, '');
-  if (/^(planter|nectar|amulet)$/.test(p.kind)) s = s.replace(/^The /, '').replace(/ (Planter|Nectar|Amulet)$/, '');
-  const w = s.includes(' ') ? s.split(' ') : s.split(/(?<=-)/), j = s.includes(' ') ? ' ' : '';
-  let lines = [s];
-  if (s.length > 9 && w.length > 1) { const m = Math.ceil(w.length / 2); lines = [w.slice(0, m).join(j), w.slice(m).join(j)]; }
-  // Ширина строки в долях кегля; внизу сота сужается, поэтому второй строке места меньше.
-  const em = l => [...l].reduce((n, c) => n + (/[mwMWшщжмю]/.test(c) ? .87 : /[iljtfr\-' ]/.test(c) ? .34 : .6), 0);
-  const size = Math.min(13, 68 / em(lines[0]), lines[1] ? 52 / em(lines[1]) : 13);
-  const y = lines.length > 1 ? 14 : 22;
-  return lines.map((l, i) => `<text class="nm" y="${y + i * 11.5}" style="font-size:${size.toFixed(1)}px">${l}</text>`).join('');
+  const cap1 = s => s && s[0].toUpperCase() + s.slice(1);
+  const full = TIGHT[p.id]?.[en ? 0 : 1] || p.name, s = cap1(CUT[p.kind] ? full.replace(CUT[p.kind], '') : full) || full;
+  const j = s.includes(' ') ? ' ' : '', w = j ? s.split(' ') : s.split(/(?<=-)/);
+  // Ширина строки в долях кегля; внизу сота сужается, поэтому нижней строке места меньше.
+  const em = l => [...l].reduce((n, c) => n + (/[mwMWшщжмюыфШЩЖМЮФД]/.test(c) ? .87 : /[iljtfr\-' ]/.test(c) ? .34 : .62), 0);
+  let best = { size: Math.min(13, 68 / em(s)), lines: [s] };
+  if (s.length > 9) for (let i = 1; i < w.length; i++) {
+    const two = [w.slice(0, i).join(j), w.slice(i).join(j)], size = Math.min(13, 70 / em(two[0]), 54 / em(two[1]));
+    if (size > best.size + .4) best = { size, lines: two };
+  }
+  const y = best.lines.length > 1 ? 14 : 22;
+  return best.lines.map((l, i) => `<text class="nm" y="${y + i * 11.5}" style="font-size:${best.size.toFixed(1)}px">${l}</text>`).join('');
 }
 
 function build() {
@@ -103,16 +132,14 @@ function build() {
   LAY = tall ? TALL : WIDE;
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const bark = '#8a5629', barkD = '#6f431e';
-  let limbs = '', backs = '', clumps = '', names = '', signs = '', n = 0;
-  box = { x0: 1e9, y0: 1e9, x1: -1e9, y1: 0 };
-  const top = LAY.nodes.bees, spine = [0, 30, tall ? 40 : 60, top[1] / 2, ...top];
+  let limbs = '', crowns = '', heads = '', backs = '', clumps = '', names = '', signs = '', n = 0;
+  box = { x0: 1e9, y0: 1e9, x1: -1e9, y1: 0 }; for (const z of ZONES) z.cells = null;
+  const top = LAY.zones.beings, spine = [0, 30, tall ? 40 : 60, top[1] / 2, ...top];
   const trunkX = y => { let t = 0; while (t < 1 && at(spine, t)[1] > y) t += .01; return at(spine, t)[0]; };
   for (const b of TREE) {
     const [nx, ny] = LAY.nodes[b.id];
-    if (b.id !== 'bees') {
-      const y0 = Math.min(-60, ny + Math.abs(nx) * .5 + 40), x0 = trunkX(y0);
-      limbs += `<path d="${taper([x0, y0, (x0 + nx) / 2, y0 - 10, nx, ny], tall ? 54 : 76, 40)}" fill="${bark}"/>`;
-    }
+    const z = b.zone, hub = LAY.zones[z.id], [light, , dark] = z.c;
+    if (hub) limbs += `<path d="${taper([...hub, (hub[0] + nx) / 2, (hub[1] + ny) / 2 + 40, nx, ny], 52, 36)}" fill="${bark}"/>`;
     for (const g of b.groups) {
       const [gx, gy] = LAY.groups[g.id];
       limbs += `<path d="${taper([nx, ny, (nx + gx) / 2 + (gy - ny) * .12, (ny + gy) / 2 + Math.abs(gx - nx) * .12, gx, gy], 36, 14)}" fill="${bark}"/>`;
@@ -123,13 +150,14 @@ function build() {
         const q = { x: c.x + dx, y: c.y + dy };
         if (!own.has(key(q)) && !ring.has(key(q)) ) ring.set(key(q), q);
       }
-      for (const q of ring.values()) { const v = rnd(); if (q.y > -SY || Math.abs(q.x) > SX * 1.2) if (v < .62) back += `<path d="${hex(q.x * .86, q.y * .86, 34 + v * 24)}" fill="${v < .3 ? '#3f8f33' : '#4fa03b'}"/>`; }
-      for (const c of cells) back += `<path d="${hex(c.x, c.y, 60)}" fill="#5cb044"/>`;
+      for (const q of ring.values()) { const v = rnd(); if (q.y > -SY || Math.abs(q.x) > SX * 1.2) if (v < .62) back += `<path d="${hex(q.x * .86, q.y * .86, 34 + v * 24)}" fill="${v < .3 ? dark : z.c[1]}"/>`; }
+      for (const c of cells) back += `<path d="${hex(c.x, c.y, 60)}" fill="${dark}"/>`;
       let y0 = 1e9, x0 = 1e9, x1 = -1e9, y1 = -1e9;
       cells.forEach((c, i) => {
         const p = PAGES[g.items[i]]; p.x = gx + c.x; p.y = gy + c.y;
+        (z.cells ??= []).push([p.x, p.y]);
         x0 = Math.min(x0, c.x); x1 = Math.max(x1, c.x); y0 = Math.min(y0, c.y); y1 = Math.max(y1, c.y);
-        leaves += `<a class="leaf" href="${href(p)}" data-id="${p.id}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})" aria-label="${p.en}${p.kind === 'guide' ? '' : ', ' + p.ru}"><g class="in"><path class="cell" d="${hex(0, 0, 45)}" fill="${colorOf(p)}"/><g class="pic"><svg ${label(p).split('<text').length > 2 ? 'x="-21" y="-38" width="42" height="42"' : 'x="-24" y="-38" width="48" height="48"'} viewBox="0 0 100 100" overflow="visible">${iconOf(p.kind, p.id)}</svg></g>${label(p)}</g></a>`;
+        leaves += `<a class="leaf" href="${href(p)}" data-id="${p.id}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})" aria-label="${p.name}${p.name === p.en ? '' : ', ' + p.en}"><g class="in"><path class="cell" d="${hex(0, 0, 45)}" fill="${colorOf(p)}"/><g class="pic"><svg ${label(p).split('<text').length > 2 ? 'x="-21" y="-38" width="42" height="42"' : 'x="-24" y="-38" width="48" height="48"'} viewBox="0 0 100 100" overflow="visible">${iconOf(p.kind, p.id)}</svg></g>${label(p)}</g></a>`;
       });
       g.box = { x0: gx + x0 - 62, x1: gx + x1 + 62, y0: gy + y0 - 108, y1: gy + y1 + 66 };
       for (const k of ['x0', 'y0']) box[k] = Math.min(box[k], g.box[k]);
@@ -138,11 +166,26 @@ function build() {
       backs += wrap(back); clumps += wrap(leaves); if (b.groups.length > 1) names += wrap(`<text class="gl" data-go="#/g/${g.id}" y="${y0 - 64}">${g.ru}</text>`); n++;
     }
     const w = b.ru.length * 19.5 + 44;
-    signs += `<g class="sign" role="link" tabindex="0" data-go="#/b/${b.id}" transform="translate(${nx} ${ny})" aria-label="Ветка: ${b.ru}"><g class="sg"><rect x="${-w / 2}" y="-28" width="${w}" height="56" rx="10"/><text>${b.ru}</text></g></g>`;
+    signs += `<g class="sign" role="link" tabindex="0" data-go="#/b/${b.id}" transform="translate(${nx} ${ny})" aria-label="${t('Ветка')}: ${b.ru}"><g class="sg"><rect x="${-w / 2}" y="-28" width="${w}" height="56" rx="10"/><text>${b.ru}</text></g></g>`;
   }
   for (const b of TREE) {
     const [nx, ny] = LAY.nodes[b.id]; b.box = { x0: nx - 130, x1: nx + 130, y0: ny - 40, y1: ny + 40 };
     for (const g of b.groups) { b.box.x0 = Math.min(b.box.x0, g.box.x0); b.box.x1 = Math.max(b.box.x1, g.box.x1); b.box.y0 = Math.min(b.box.y0, g.box.y0); b.box.y1 = Math.max(b.box.y1, g.box.y1); }
+  }
+  /* кроны: крупная листва одного цвета заполняет промежутки между купами своей темы и не заходит в чужие */
+  const near = (z, x, y) => Math.min(...z.cells.map(c => Math.hypot(c[0] - x, c[1] - y)));
+  for (const z of ZONES) {
+    const hub = LAY.zones[z.id] || LAY.nodes[z.branches[0]], bs = z.branches.map(id => BRANCH[id].box), others = ZONES.filter(q => q !== z);
+    z.box = { x0: Math.min(...bs.map(b => b.x0)), x1: Math.max(...bs.map(b => b.x1)), y0: Math.min(...bs.map(b => b.y0), hub[1] - 90), y1: Math.max(...bs.map(b => b.y1), hub[1] + 90) };
+    z.leafage = ['', '', '']; const pts = [...z.branches.map(id => LAY.nodes[id]), hub];
+    for (let r = 0, y = z.box.y0 - 60; y < z.box.y1 + 60; y += 84, r++) for (let x = z.box.x0 - 100 + (r & 1 ? 48 : 0); x < z.box.x1 + 100; x += 97) {
+      const d = Math.min(near(z, x, y), ...pts.map(c => Math.hypot((c[0] - x) * .6, c[1] - y) + 45)), v = rnd();
+      if (d < 150 && y < -40 && others.every(q => near(q, x, y) > Math.max(d, 118) + 24)) z.leafage[v < .2 ? 0 : 1] += hex(x, y, 58);
+    }
+    crowns += `<g data-crown="${z.id}"><path d="${z.leafage[1]}" fill="${z.c[1]}"/><path d="${z.leafage[0]}" fill="${z.c[0]}"/></g>`;
+    const y0 = Math.min(-60, hub[1] + Math.abs(hub[0]) * .5 + 40), x0 = trunkX(y0), w = z.ru.length * 20.5 + 60;
+    if (z.id !== 'beings') limbs = `<path d="${taper([x0, y0, (x0 + hub[0]) / 2, y0 - 10, ...hub], tall ? 74 : 104, 60)}" fill="${bark}"/>` + limbs;
+    if (LAY.zones[z.id]) heads += `<g class="sign zs" role="link" tabindex="0" data-go="#/z/${z.id}" transform="translate(${hub})" aria-label="${t('Крона')}: ${z.ru}"><g class="sg"><rect x="${-w / 2}" y="-32" width="${w}" height="64" rx="12" style="fill:${z.c[0]}"/><text>${z.ru}</text></g></g>`;
   }
   const tw = tall ? 120 : 190;
   const trunk = `<path d="${taper(spine, tw, 60)}" fill="${bark}"/><path d="${taper([-tw * .5, 40, -tw * .25, -60, -tw * .18, -230], 90, 30)}${taper([tw * .55, 40, tw * .3, -60, tw * .2, -230], 90, 30)}" fill="${bark}"/>` +
@@ -150,14 +193,15 @@ function build() {
   const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".85"><rect width="260" height="60" rx="14"/><rect x="50" y="-42" width="130" height="70" rx="14"/></g>`;
   const cw = tall ? [[-1150, -3950, 1.3], [780, -3560, 1.4], [-1240, -2950, 1], [960, -1480, 1.2]] : [[-2050, -1080, 1.1], [-950, -2030, 1], [1500, -1900, 1.3], [1980, -1330, 1.1], [-2060, -330, .9], [-700, -330, .7]];
   const grass = Array.from({ length: 70 }, () => { const x = (rnd() - .5) * 5200; return `<path d="M${x.toFixed()} 6l9 -${(18 + rnd() * 20).toFixed()}l9 ${20}z"/>`; }).join('');
-  const flyer = (id, d, s) => `<g class="flyer" aria-hidden="true"><g transform="scale(.55) translate(-50 -50)">${iconOf('bee', id)}</g><animateMotion dur="${s}s" repeatCount="indefinite" path="${d}"/></g>`;
-  const X = tall ? 560 : 1500, T = LAY.groups['r-common'][1];
+  const flyer = (id, d, s) => `<g class="flyer" aria-hidden="true"><g transform="scale(.55) translate(-50 -50)">${iconOf('bee', id).replace(/bc-/g, 'fc-')}</g><animateMotion dur="${s}s" repeatCount="indefinite" path="${d}"/></g>`;
+  const X = tall ? 560 : 1500, T = LAY.zones.beings[1] * .8;
   world.innerHTML = cw.map(c => cloud(...c)).join('') +
-    `<rect x="-9000" y="0" width="18000" height="6000" fill="#4f9d3a"/><g fill="#4f9d3a">${grass}</g>` + trunk + limbs +
+    `<rect x="-9000" y="0" width="18000" height="6000" fill="#4f9d3a"/><g fill="#4f9d3a">${grass}</g>` + trunk + crowns + limbs +
     `<rect x="-9000" y="26" width="18000" height="6000" fill="#4f9d3a"/>` +
     flyer('basic-bee', `M${-X} -120C${-X / 2} -420 ${X / 3} -60 ${X} -240S${-X / 3} -40 ${-X} -120`, 38) +
-    flyer('bumble-bee', `M0 ${T}C${X} ${T - 200} ${X} ${T / 2} 60 ${T / 2}S${-X} ${T} 0 ${T}`, 60) + backs + clumps + names + signs;
-  box.x0 -= 20; box.x1 += 20; box.y0 -= 10; box.y1 = 25;
+    flyer('bumble-bee', `M0 ${T}C${X} ${T - 200} ${X} ${T / 2} 60 ${T / 2}S${-X} ${T} 0 ${T}`, 60) + backs + clumps + names + signs + heads;
+  for (const z of ZONES) { box.y0 = Math.min(box.y0, z.box.y0 - 40); box.x0 = Math.min(box.x0, z.box.x0 - 50); box.x1 = Math.max(box.x1, z.box.x1 + 50); }
+  box.x0 -= 20; box.x1 += 20; box.y1 = 25;
 }
 
 /* ---------- камера ---------- */
@@ -165,7 +209,7 @@ let cam = { x: 0, y: -700, k: .5 }, raf = 0;
 const wideP = () => innerWidth > 760;
 function view() { // свободная часть экрана
   const open = !panel.hidden, w = innerWidth, h = innerHeight;
-  if (!open) { const top = !wideP() ? 78 : LAY === TALL ? 96 : 16, low = Math.max(innerHeight - (cap.getBoundingClientRect().top || innerHeight), 60) + 6; return { x: 0, y: top, w, h: h - top - low }; }
+  if (!open) { const top = !wideP() ? 118 : 72, low = Math.max(innerHeight - (cap.getBoundingClientRect().top || innerHeight), 60) + 6; return { x: 0, y: top, w, h: h - top - low }; }
   return wideP() ? { x: 0, y: 80, w: w - panel.offsetWidth, h: h - 130 } : { x: 0, y: 54, w, h: h * .27 - 54 };
 }
 function draw() {
@@ -174,7 +218,7 @@ function draw() {
   world.classList.toggle('far', cam.k < (LAY === TALL ? .74 : .92));
   world.classList.toggle('vfar', cam.k < .24);
   const s = LAY === TALL ? Math.min(2.6, Math.max(.62, .42 / cam.k)) : Math.min(1.7, Math.max(.62, .5 / cam.k));
-  for (const g of world.querySelectorAll('.sg')) g.setAttribute('transform', `scale(${s.toFixed(3)})`);
+  for (const g of world.querySelectorAll('.sg')) g.setAttribute('transform', `scale(${(g.parentNode.classList.contains('zs') ? s * (LAY === TALL ? 1.3 : 1.4) : s).toFixed(3)})`);
 }
 const kMin = () => fit(box).k * .8;
 function clamp(c) {
@@ -239,7 +283,7 @@ tree.addEventListener('focusin', e => {
 tree.addEventListener('pointermove', e => {
   if (e.pointerType === 'touch' || ptr.size) return;
   const l = e.target.closest('.leaf'); tip.classList.toggle('show', !!l); if (!l) return;
-  const p = PAGES[l.dataset.id]; tip.textContent = p.kind === 'guide' ? p.en : `${p.en} · ${p.ru}`;
+  const p = PAGES[l.dataset.id]; tip.textContent = p.name === p.en ? p.en : `${p.name} (${p.en})`;
   tip.style.transform = `translate(${Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 8)}px,${e.clientY + 18}px)`;
 });
 tree.addEventListener('pointerleave', () => tip.classList.remove('show'));
@@ -247,7 +291,7 @@ $('#z-in').onclick = () => fly(clamp({ ...cam, k: cam.k * 1.5 }));
 $('#z-out').onclick = () => fly(clamp({ ...cam, k: cam.k / 1.5 }));
 $('#z-fit').onclick = () => location.hash === '#/' || !location.hash ? route() : location.hash = '#/';
 addEventListener('keydown', e => {
-  if ($('#search').open || (e.key !== 'Escape' && e.target.matches('input'))) return;
+  if ($('#search').open || tour.open || (e.key !== 'Escape' && e.target.matches('input'))) return;
   if (e.key === '/') { e.preventDefault(); openSearch(); }
   if (e.key === 'Escape' && !panel.hidden) closePanel();
   if (e.key === '+' || e.key === '=') zoom(1.25); if (e.key === '-') zoom(.8);
@@ -256,19 +300,20 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- статьи ---------- */
-const chips = ids => `<div class="chips">${ids.map(id => `<a href="${href(PAGES[id])}">${icon(PAGES[id])}${PAGES[id].en}</a>`).join('')}</div>`;
-const stats = rows => `<dl class="stats">${rows.filter(Boolean).map(r => `<div><dt>${r[0]}</dt><dd${r[2] ? ` id="${r[2]}"` : ''}>${r[1]}</dd></div>`).join('')}</dl>`;
-const num = n => Number(n).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
-const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const loc = en ? 'en-US' : 'ru-RU';
+const chips = ids => `<div class="chips">${ids.map(id => `<a href="${href(PAGES[id])}">${icon(PAGES[id])}<span>${both(PAGES[id])}</span></a>`).join('')}</div>`;
+const stats = rows => `<dl class="stats">${rows.filter(Boolean).map(r => `<div><dt>${dual(r[0])}</dt><dd${r[2] ? ` id="${r[2]}"` : ''}>${r[1]}</dd></div>`).join('')}</dl>`;
+const num = n => Number(n).toLocaleString(loc, { maximumFractionDigits: 1 });
+const list = a => `<ul>${a.map(x => `<li>${lead(x)}</li>`).join('')}</ul>`;
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.2 6.8 7.3.9-5.4 5 1.4 7.3L12 18.2l-6.5 3.6 1.4-7.3-5.4-5 7.3-.9z" fill="#fff" stroke="#1b2a35" stroke-width="2" stroke-linejoin="round"/></svg>';
 
 const SHORT = [[1e15, 'квадрлн'], [1e12, 'трлн'], [1e9, 'млрд'], [1e6, 'млн']];
-const money = n => { const u = SHORT.find(x => n >= x[0]); return u ? (n / u[0]).toLocaleString('ru-RU', { maximumFractionDigits: 3 }) + ' ' + u[1] : num(n); };
-const link = id => `<a href="${href(PAGES[id])}">${PAGES[id].en}</a>`;
+const money = n => { const u = SHORT.find(x => n >= x[0]); return u ? (n / u[0]).toLocaleString(loc, { maximumFractionDigits: 3 }) + ' ' + t(u[1]) : num(n); };
+const link = id => `<a href="${href(PAGES[id])}">${both(PAGES[id])}</a>`;
 const mats = s => s.split(' ').map(x => x.split(':'));
-const parts = s => `<div class="chips">${mats(s).map(([id, n]) => `<a href="${href(PAGES[id])}">${icon(PAGES[id])}${PAGES[id].en}${n ? ` <b>${num(n)}</b>` : ''}</a>`).join('')}</div>`;
+const parts = s => `<div class="chips">${mats(s).map(([id, n]) => `<a href="${href(PAGES[id])}">${icon(PAGES[id])}<span>${both(PAGES[id])}</span>${n ? ` <b>${num(n)}</b>` : ''}</a>`).join('')}</div>`;
 const glue = c => String(c).replace(/(\d) (?=тыс|млн|млрд|трлн|\d{3})/g, '$1\u00a0'); // число не отрывается от единицы
-const table = rows => `<div class="tbl"><table><thead><tr>${rows[0].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${glue(c)}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = rows => `<div class="tbl"><table><thead><tr>${rows[0].map(c => `<th>${dual(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${glue(c)}</td>` : `<th>${dual(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const sec = (h, html) => html ? `<h3>${h}</h3>${html}` : '';
 const secChips = (h, ids) => sec(h, ids.length ? chips(ids) : '');
 const shopOf = s => PAGES[s] ? link(s) : SHOP_ID[s] ? link(SHOP_ID[s]) : s;
@@ -286,21 +331,23 @@ for (const [i, d] of Object.entries(PLANTERS)) { use(i, d[7]); sell(i, d[6]); }
 for (const X of [TOOLS, BAGS]) for (const [i, d] of Object.entries(X)) sell(i, d[3]);
 const growers = id => Object.keys(PLANTERS).filter(k => PLANTERS[k][10].split(' ').includes(id));
 
+const LIKES = { 'Sunflower Seed': 'i-seed', Blueberry: 'i-blueberry', Strawberry: 'i-strawberry', Pineapple: 'i-pineapple' };
+const FROM = { common: ['silver-egg', 'basic-egg', 'royal-jelly'], rare: ['silver-egg', 'basic-egg', 'royal-jelly'], epic: ['gold-egg', 'silver-egg', 'royal-jelly'], legendary: ['diamond-egg', 'gold-egg', 'royal-jelly'], mythic: ['mythic-egg', 'diamond-egg', 'gold-egg', 'royal-jelly'] };
 const VIEW = {
   bee(p) {
-    const [, , rar, col, treat, , en, sp, at, g, h, gift, likes, hates, abs, desc, how] = p.d;
+    const [, , rar, col, treat, , , , , , , gift, likes, hates, abs, desc, how] = p.d;
     return `<p>${desc}</p>
-      <div class="bonus">${STAR}<div><b>Gifted-бонус улья</b>${gift}</div></div>
-      <h3>Характеристики</h3>
-      ${stats([['Сбор пыльцы', '', 's-g'], ['Конвертация', '', 's-h'], ['Энергия', '', 's-e'], ['Скорость', '', 's-s'], ['Атака', '', 's-a'], ['Цвет', COLORS[col][0]]])}
-      <div class="lvl"><label class="r">Уровень <input type="range" id="lv" min="1" max="25" value="1"><output id="lo" for="lv">1</output></label><label><input type="checkbox" id="gf"> Gifted</label></div>
-      <h3>Способности</h3>
-      ${abs.length ? `<dl class="ab">${abs.map(a => { const x = ABILITIES[a]; return `<dt>${x[0]}${x[2] ? ` <i>${x[2] === 'p' ? 'пассивная' : 'только у gifted'}</i>` : ''}</dt><dd>${x[1]}</dd>`; }).join('')}</dl>` : '<p>Способностей нет.</p>'}
-      ${treat ? `<h3>Любимое угощение</h3><p>${TREAT[treat]}. Даёт вдвое больше связи.</p>` : ''}
-      <h3>Любимые поля</h3>${chips(likes)}
-      ${hates.length ? `<h3>Нелюбимые поля</h3>${chips(hates)}` : ''}
-      <h3>Как получить</h3><p>${how || `Из яиц и Royal Jelly. Это ${RARITIES[rar].ru.toLowerCase()} пчёлы, шансы указаны на страницах яиц.`}</p>
-      ${how ? '' : chips(rar === 'mythic' ? ['mythic-egg', 'diamond-egg', 'gold-egg', 'royal-jelly'] : rar === 'legendary' ? ['diamond-egg', 'gold-egg', 'royal-jelly'] : rar === 'epic' ? ['gold-egg', 'silver-egg', 'royal-jelly'] : ['silver-egg', 'basic-egg', 'royal-jelly'])}`;
+      <div class="bonus">${STAR}<div><b>${t('Gifted-бонус улья')}</b>${gift}</div></div>
+      <h3>${t('Характеристики')}</h3>
+      ${stats([[t('Сбор пыльцы'), '', 's-g'], [t('Конвертация'), '', 's-h'], [t('Энергия'), '', 's-e'], [t('Скорость'), '', 's-s'], [t('Атака'), '', 's-a'], [t('Цвет'), COLORS[col][0]]])}
+      <div class="lvl"><label class="r">${t('Уровень')} <input type="range" id="lv" min="1" max="25" value="1"><output id="lo" for="lv">1</output></label><label><input type="checkbox" id="gf"> Gifted</label></div>
+      <h3>${t('Способности')}</h3>
+      ${abs.length ? `<dl class="ab">${abs.map(a => { const x = ABILITIES[a]; return `<dt>${x[0]}${x[2] ? ` <i>${t(x[2] === 'p' ? 'пассивная' : 'только у gifted')}</i>` : ''}</dt><dd>${x[1]}</dd>`; }).join('')}</dl>` : `<p>${t('Способностей нет.')}</p>`}
+      ${treat ? `<h3>${t('Любимое угощение')}</h3>${chips([LIKES[treat]])}<p>${t('Даёт вдвое больше связи.')}</p>` : ''}
+      <h3>${t('Любимые поля')}</h3>${chips(likes)}
+      ${secChips(t('Нелюбимые поля'), hates)}
+      <h3>${t('Как получить')}</h3><p>${how || t('Из яиц и Royal Jelly. Шансы указаны на страницах яиц.')}</p>
+      ${how ? '' : chips(FROM[rar])}`;
   },
   field(p) {
     const [, , col, need, nect, size, n, mix, where, drop] = p.d;
@@ -310,96 +357,96 @@ const VIEW = {
       const N = 78, seq = []; const c = [Math.round(mix[0] * N), Math.round(mix[1] * N)];
       for (let i = 0; i < N; i++) seq.push(i < c[0] ? 'w' : i < c[0] + c[1] ? 'r' : 'b');
       let s = 11; for (let i = N - 1; i; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [seq[i], seq[j]] = [seq[j], seq[i]]; }
-      plot = `<h3>Цвет цветков</h3><svg class="plot" viewBox="0 0 264 126" aria-hidden="true">${seq.map((k, i) => `<circle cx="${22 + (i % 13) * 18.3}" cy="${18 + (i / 13 | 0) * 18}" r="6.8" fill="${PLOT[k]}" stroke="#1b2a35" stroke-width="1.4"/>`).join('')}</svg>
-        <ul class="key">${[['w', 'белые'], ['r', 'красные'], ['b', 'синие']].map((k, i) => mix[i] ? `<li style="--d:${PLOT[k[0]]}">${k[1]} ${num(mix[i] * 100)}%</li>` : '').join('')}</ul>`;
+      plot = `<h3>${t('Цвет цветков')}</h3><svg class="plot" viewBox="0 0 264 126" aria-hidden="true">${seq.map((k, i) => `<circle cx="${22 + (i % 13) * 18.3}" cy="${18 + (i / 13 | 0) * 18}" r="6.8" fill="${PLOT[k]}" stroke="#1b2a35" stroke-width="1.4"/>`).join('')}</svg>
+        <ul class="key">${[['w', 'белые'], ['r', 'красные'], ['b', 'синие']].map((k, i) => mix[i] ? `<li style="--d:${PLOT[k[0]]}">${t(k[1])} ${num(mix[i] * 100)}%</li>` : '').join('')}</ul>`;
     }
-    return `<p>${where}</p>${stats([['Нужно пчёл', need || 'с самого начала'], ['Цвет поля', col], ['Нектар', NECTARS['n-' + nect.toLowerCase()] ? `<a href="#/nectar/n-${nect.toLowerCase()}">${nect}</a>` : nect], ['Размер', size], ['Цветков', n]])}${plot}
-      <h3>Что выпадает</h3><p>${drop}.</p>
-      ${mobs.length ? `<h3>Кто здесь появляется</h3>${chips(mobs)}` : ''}
-      ${like.length ? `<h3>Кому нравится</h3>${chips(like)}` : ''}${hate.length ? `<h3>Кому не нравится</h3>${chips(hate)}` : ''}
-      ${secChips('Плантаторы, которые растут здесь быстрее', Object.keys(PLANTERS).filter(k => PLANTERS[k][8].includes(p.id)))}`;
+    return `<p>${where}</p>${stats([[t('Нужно пчёл'), need || t('с самого начала')], [t('Цвет поля'), col], [t('Нектар'), NECTARS['n-' + nect.toLowerCase()] ? link('n-' + nect.toLowerCase()) : nect], [t('Размер'), size], [t('Цветков'), n]])}${plot}
+      <h3>${t('Что выпадает')}</h3><p>${drop}.</p>
+      ${secChips(t('Кто здесь появляется'), mobs)}${secChips(t('Кому нравится'), like)}${secChips(t('Кому не нравится'), hate)}
+      ${secChips(t('Плантаторы, которые растут здесь быстрее'), Object.keys(PLANTERS).filter(k => PLANTERS[k][8].includes(p.id)))}`;
   },
   mob(p) {
     const [, , lv, re, hp, fs, wh, d] = p.d;
-    return `<p>${d}</p>${stats([lv && ['Уровень', lv], re && ['Возрождение', re], hp && ['Здоровье', hp]])}
-      ${wh ? `<h3>Где найти</h3><p>${wh}.</p>` : ''}${fs.length ? `<h3>Поля</h3>${chips(fs)}` : ''}
-      <h3>Советы для боя</h3><p>Если пчела ниже моба на 1 уровень, она попадает в половине случаев, на 2 уровня: в четверти. Gifted <a href="#/bee/vicious-bee">Vicious Bee</a> сокращает возрождение большинства мобов на 15%.</p>`;
+    return `<p>${d}</p>${stats([lv && [t('Уровень'), lv], re && [t('Возрождение'), re], hp && [t('Здоровье'), hp]])}
+      ${wh ? sec(t('Где найти'), `<p>${wh}.</p>`) : ''}${secChips(t('Поля'), fs)}
+      ${sec(t('Советы для боя'), `<p>${t('Если пчела ниже моба на 1 уровень, она попадает в половине случаев, на 2 уровня: в четверти. Gifted Vicious Bee сокращает возрождение большинства мобов на 15%.')}</p>${chips(['vicious-bee', 'bond'])}`)}`;
   },
   bear(p) {
     const [, , need, where, q, rew] = p.d;
-    return `<p>${q}</p>${stats([['Нужно пчёл', need || 'с самого начала']])}${where ? `<h3>Где стоит</h3><p>${where}.</p>` : ''}${rew ? `<h3>Награды</h3><p>${rew}.</p>` : ''}`;
+    return `<p>${q}</p>${stats([[t('Нужно пчёл'), need || t('с самого начала')]])}${where ? sec(t('Где стоит'), `<p>${where}.</p>`) : ''}${rew ? sec(t('Награды'), `<p>${rew}.</p>`) : ''}`;
   },
   tool(p) {
-    const [, , price, shop, pat, n, t, base, mul, d] = p.d, r2 = { 9: 2, 13: 4, 29: 9, 37: 10, 49: 16 }[n], cells = [];
+    const [, , price, shop, pat, n, time, base, mul, d] = p.d, r2 = { 9: 2, 13: 4, 29: 9, 37: 10, 49: 16 }[n], cells = [];
     if (pat === 'around') for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) cells.push([x, y, x * x + y * y <= r2]);
-    return `<p>${d}</p>${stats([['Цена, мёд', price], ['Где купить', shopOf(shop)], ['Сбор с цветка', base === 'вся' ? 'вся пыльца' : base], ['Цветков за взмах', p.id === 'dark-scythe' ? '30–36' : n], ['Один взмах', t]])}
-      ${mul ? `<h3>Множители</h3>${list(['белую', 'красную', 'синюю'].map((c, i) => mul[i] > 1 ? `×${num(mul[i])} на ${c} пыльцу` : '').filter(Boolean))}` : ''}
-      ${COST[p.id] ? sec('Материалы', parts(COST[p.id])) : ''}
-      ${cells.length ? `<h3>Какие цветы собирает</h3><svg class="reach" viewBox="0 0 172 172" role="img" aria-label="Круг из ${n} цветков вокруг игрока">${cells.map(c => `<circle cx="${86 + c[0] * 18}" cy="${86 + c[1] * 18}" r="6.8" fill="${c[2] ? '#ffe45c' : '#4f9d3a'}" ${c[2] ? 'stroke="#1b2a35" stroke-width="1.6"' : ''}/>`).join('')}<circle cx="86" cy="86" r="3.4" fill="#1b2a35"/></svg>` : ''}`;
+    return `<p>${d}</p>${stats([[t('Цена, мёд'), price], [t('Где купить'), shopOf(shop)], [t('Сбор с цветка'), base === t('вся') ? t('вся пыльца') : base], [t('Цветков за взмах'), p.id === 'dark-scythe' ? '30–36' : n], [t('Один взмах'), time]])}
+      ${mul ? sec(t('Множители'), list(['× на белую пыльцу', '× на красную пыльцу', '× на синюю пыльцу'].map((c, i) => mul[i] > 1 ? t(c).replace('×', '×' + num(mul[i])) : '').filter(Boolean))) : ''}
+      ${COST[p.id] ? sec(t('Материалы'), parts(COST[p.id])) : ''}
+      ${cells.length ? `<h3>${t('Какие цветы собирает')}</h3><svg class="reach" viewBox="0 0 172 172" role="img" aria-label="${t('Цветков за взмах')}: ${n}">${cells.map(c => `<circle cx="${86 + c[0] * 18}" cy="${86 + c[1] * 18}" r="6.8" fill="${c[2] ? '#ffe45c' : '#4f9d3a'}" ${c[2] ? 'stroke="#1b2a35" stroke-width="1.6"' : ''}/>`).join('')}<circle cx="86" cy="86" r="3.4" fill="#1b2a35"/></svg>` : ''}`;
   },
   bag(p) {
-    const [, , price, shop, capa, bon] = p.d;
-    return `${stats([['Вместимость', num(capa)], ['Где купить', shopOf(shop)]])}<h3>Цена</h3><p>${price}${/мёд|бесп/.test(price) ? '' : price.includes(',') ? '. Первое число в мёде' : ' мёда'}.</p>${COST[p.id] ? sec('Материалы', parts(COST[p.id])) : ''}${bon.length ? `<h3>Бонусы</h3>${list(bon)}` : ''}`;
+    const [, , price, shop, capa, bon] = p.d, first = price.split(/, (?=\d)/)[0]; // материалы ниже показаны картинками
+    return `${stats([[t('Вместимость'), num(capa)], [t('Где купить'), shopOf(shop)], [t('Цена, мёд'), first]])}${COST[p.id] ? sec(t('Материалы'), parts(COST[p.id])) : ''}${bon.length ? sec(t('Бонусы'), list(bon)) : ''}`;
   },
   egg(p) {
     const [, , odds, d, how] = p.d;
-    return `<p>${d}</p>${odds ? `<h3>Кто выпадет</h3><ul class="odds">${odds.map(o => `<li style="--d:${RARITIES[o[0]].color}"><a href="#/g/r-${o[0]}">${RARITIES[o[0]].ru}</a><span class="bar"><i style="width:${o[1]}%"></i></span><b>${String(o[1]).replace('.', ',')}%</b></li>`).join('')}</ul>` : ''}<h3>Где взять</h3>${list(how)}${secChips('Для чего нужно', USED[p.id] || [])}`;
+    return `<p>${d}</p>${odds ? `<h3>${t('Кто выпадет')}</h3><ul class="odds">${odds.map(o => `<li style="--d:${RARITIES[o[0]].color}"><a href="#/g/r-${o[0]}">${RARITIES[o[0]].ru}</a><span class="bar"><i style="width:${o[1]}%"></i></span><b>${num(o[1])}%</b></li>`).join('')}</ul>` : ''}${sec(t('Где взять'), list(how))}${secChips(t('Для чего нужно'), USED[p.id] || [])}`;
   },
   wear(p) {
     const [, , price, from, m, text, bon, pas] = p.d, shop = PAGES[from];
-    return `<p>${text}</p>${price || shop ? stats([price && ['Цена, мёд', money(price)], shop && ['Где купить', link(from)]]) : ''}${shop || !from ? '' : sec('Где взять', `<p>${from}.</p>`)}
-      ${m ? sec('Материалы', parts(m)) : ''}${bon.length ? sec('Бонусы', list(bon)) : ''}${pas?.length ? sec('Пассивные способности', list([].concat(pas))) : ''}`;
+    return `<p>${text}</p>${price || shop ? stats([price && [t('Цена, мёд'), money(price)], shop && [t('Где купить'), link(from)]]) : ''}${shop || !from ? '' : sec(t('Где взять'), `<p>${from}.</p>`)}
+      ${m ? sec(t('Материалы'), parts(m)) : ''}${bon.length ? sec(t('Бонусы'), list(bon)) : ''}${pas?.length ? sec(t('Пассивные способности'), list([].concat(pas))) : ''}`;
   },
   amulet(p) {
     const [, , text, tiers, notes, ids] = p.d;
-    return `<p>${text}</p>${tiers.map(t => `<h3>${t[0]}</h3><p class="need">${t[1]}</p>${list(t[2])}`).join('')}${notes.length ? sec('Подробнее', notes.map(x => `<p>${x}</p>`).join('')) : ''}${secChips('Связанные страницы', ids)}`;
+    return `<p>${text}</p>${tiers.map(x => `<h3>${dual(x[0])}</h3><p class="need">${x[1]}</p>${list(x[2])}`).join('')}${notes.length ? sec(t('Подробнее'), notes.map(x => `<p>${x}</p>`).join('')) : ''}${secChips(t('Связанные страницы'), ids)}`;
   },
   beequip(p) {
     const [, , lv, col, lim, need, bees, sure, maybe] = p.d; let caustic = 0;
-    const rows = s => table([['Бонус', 'Сразу', 'С воском до'], ...s.split(';').map(x => { const [w, a, b = ''] = x.split('|'), c = b.endsWith('!'); caustic |= c; return [w.startsWith('^') ? `${w.slice(1)} <small>всему улью</small>` : w, a || '—', b ? b.replace(/!$/, '') + (c ? '*' : '') : '—']; })]);
-    const html = sec('Есть всегда', sure && rows(sure)) + sec('Могут выпасть', maybe && rows(maybe));
-    return `${stats([['Уровень пчелы', `от ${lv}`], ['Цвет пчелы', { any: 'любой', red: 'красный', blue: 'синий' }[col]], ['Сколько в улье', `до ${lim}`]])}
-      ${need ? sec('Кому подходит', `<p>${need}.</p>`) : ''}${bees.length ? chips(bees) : ''}${html}${caustic ? '<p class="note">* Появляется только после Caustic Wax.</p>' : ''}
-      <h3>Как улучшить</h3>${chips(['beequips', 'i-soft-wax', 'i-hard-wax', 'i-caustic-wax'])}`;
+    const rows = s => table([['Бонус', 'Сразу', 'С воском до'].map(t), ...s.split(';').map(x => { const [w, a, b = ''] = x.split('|'), c = b.endsWith('!'); caustic |= c; return [w.startsWith('^') ? `${dual(w.slice(1))} <small>${t('всему улью')}</small>` : w, a || '—', b ? b.replace(/!$/, '') + (c ? '*' : '') : '—']; })]);
+    const html = sec(t('Есть всегда'), sure && rows(sure)) + sec(t('Могут выпасть'), maybe && rows(maybe));
+    return `${stats([[t('Уровень пчелы'), `${t('от')} ${lv}`], [t('Цвет пчелы'), t({ any: 'любой', red: 'красный', blue: 'синий' }[col])], [t('Сколько в улье'), `${t('до')} ${lim}`]])}
+      ${need ? sec(t('Кому подходит'), `<p>${need}.</p>`) : ''}${bees.length ? chips(bees) : ''}${html}${caustic ? `<p class="note">${t('* Появляется только после Caustic Wax.')}</p>` : ''}
+      ${secChips(t('Как улучшить'), ['beequips', 'i-soft-wax', 'i-hard-wax', 'i-caustic-wax'])}`;
   },
   item(p) {
     const [, , text, rec, how] = p.d;
-    return `<p>${text}</p>${rec ? sec('Рецепт для Blender', parts(rec)) : ''}${how.length ? sec('Где взять', list(how)) : ''}
-      ${secChips('Какие плантаторы дают', growers(p.id))}${secChips('Для чего нужно', USED[p.id] || [])}`;
+    return `<p>${text}</p>${rec ? sec(t('Рецепт для Blender'), parts(rec)) : ''}${how.length ? sec(t('Где взять'), list(how)) : ''}
+      ${secChips(t('Какие плантаторы дают'), growers(p.id))}${secChips(t('Для чего нужно'), USED[p.id] || [])}`;
   },
   planter(p) {
     const [, , h, pol, puff, price, from, m, fast, nect, bonus, notes] = p.d, shop = PAGES[from];
-    return `${stats([['Растёт', `${h} ч`], ['Пыльца', money(pol)], ['Шанс гриба', puff], price && ['Цена, мёд', money(price)], shop && ['Где купить', link(from)]])}${shop || !from ? '' : sec('Где взять', `<p>${from}.</p>`)}
-      ${sec('Особенности', list(notes))}${m ? sec('Материалы', parts(m)) : ''}${secChips('Где растёт быстрее', fast)}${secChips('Больше нектара', nect.map(n => 'n-' + n))}${secChips('Бонусные предметы', bonus ? bonus.split(' ') : [])}`;
+    return `${stats([[t('Растёт'), `${h} ${t('ч')}`], [t('Пыльца'), money(pol)], [t('Шанс гриба'), puff], price && [t('Цена, мёд'), money(price)], shop && [t('Где купить'), link(from)]])}${shop || !from ? '' : sec(t('Где взять'), `<p>${from}.</p>`)}
+      ${sec(t('Особенности'), list(notes))}${m ? sec(t('Материалы'), parts(m)) : ''}${secChips(t('Где растёт быстрее'), fast)}${secChips(t('Больше нектара'), nect.map(n => 'n-' + n))}${secChips(t('Бонусные предметы'), bonus ? bonus.split(' ') : [])}`;
   },
   nectar(p) {
     const key = p.id.slice(2), fs = Object.keys(FIELDS).filter(f => FIELDS[f][4].toLowerCase() === key);
-    return `<p>Нектар дают плантаторы: вид зависит от поля. Он копится до 24 часов, и чем его больше, тем сильнее бонусы.</p>${sec('Бонусы', list(p.d[3]))}
-      ${secChips('На каких полях', fs)}${secChips('Плантаторы с прибавкой', Object.keys(PLANTERS).filter(k => PLANTERS[k][9].includes(key)))}${secChips('Готовый флакон', ['i-vial-' + key])}`;
+    return `<p>${t('Нектар дают плантаторы: вид зависит от поля. Он копится до 24 часов, и чем его больше, тем сильнее бонусы.')}</p>${sec(t('Бонусы'), list(p.d[3]))}
+      ${secChips(t('На каких полях'), fs)}${secChips(t('Плантаторы с прибавкой'), Object.keys(PLANTERS).filter(k => PLANTERS[k][9].includes(key)))}${secChips(t('Готовый флакон'), ['i-vial-' + key])}`;
   },
   place(p) {
-    const [, , where, need, price, cd, text, lists, ids] = p.d, facts = [need && ['Что нужно', need], price && ['Цена запуска', price], cd && ['Перезарядка', cd]].filter(Boolean);
-    return `<p>${text}</p>${facts.length ? stats(facts) : ''}${where ? sec('Где стоит', `<p>${where}.</p>`) : ''}${secChips('Что продают', GOODS[p.id] || [])}${lists.map(l => sec(l[0], list(l[1]))).join('')}${secChips('Связанные страницы', ids)}`;
+    const [, , where, need, price, cd, text, lists, ids] = p.d, facts = [need && [t('Что нужно'), need], price && [t('Цена запуска'), price], cd && [t('Перезарядка'), cd]].filter(Boolean);
+    return `<p>${text}</p>${facts.length ? stats(facts) : ''}${where ? sec(t('Где стоит'), `<p>${where}.</p>`) : ''}${secChips(t('Что продают'), GOODS[p.id] || [])}${lists.map(l => sec(l[0], list(l[1]))).join('')}${secChips(t('Связанные страницы'), ids)}`;
   },
-  event(p) { return `${stats(p.d[2])}${blocks(p.d[3])}${secChips('Связанные страницы', p.d[4])}`; },
-  guide(p) { return blocks(p.d[2]) + `<h3>Куда дальше</h3>${chips(p.d[3])}`; },
+  event(p) { return `${stats(p.d[2])}${blocks(p.d[3])}${secChips(t('Связанные страницы'), p.d[4])}`; },
+  guide(p) { return blocks(p.d[2]) + secChips(t('Куда дальше'), p.d[3]); },
 };
-const ONE = { common: 'Обычная', rare: 'Редкая', epic: 'Эпическая', legendary: 'Легендарная', mythic: 'Мифическая', event: 'Ивентовая' };
-const SUB = p => p.kind === 'guide' ? p.ru : p.kind === 'bee' ? `${p.ru}. ${ONE[p.d[2]]} редкость` : p.ru;
+const ONE = { common: 'Обычная (Common) редкость', rare: 'Редкая (Rare) редкость', epic: 'Эпическая (Epic) редкость', legendary: 'Легендарная (Legendary) редкость', mythic: 'Мифическая (Mythic) редкость', event: 'Ивентовая (Event) пчела' };
+const SUB = p => [p.kind === 'guide' ? p.ru : p.name === p.en ? '' : p.en, p.kind === 'bee' && t(ONE[p.d[2]])].filter(Boolean).join('. ');
 function article(p) {
-  const g = p.group, prev = g.items[p.i - 1], next = g.items[p.i + 1];
+  const g = p.group, b = g.branch, z = b.zone, prev = PAGES[g.items[p.i - 1]], next = PAGES[g.items[p.i + 1]];
   panel.innerHTML = `<div class="top" style="--c:${colorOf(p)}">
-      <nav class="crumbs" aria-label="Путь"><a href="#/">Дерево</a><a href="#/b/${g.branch.id}">${g.branch.ru}</a>${g.branch.groups.length > 1 ? `<a href="#/g/${g.id}">${g.ru}</a>` : ''}</nav>
-      <button class="x" type="button" aria-label="Закрыть статью"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button>
-      <div class="id">${icon(p)}<div><h2>${p.en}</h2><p>${SUB(p)}</p></div></div></div>
-    <div class="body">${VIEW[p.kind](p)}<div class="next">${prev ? `<a href="${href(PAGES[prev])}">← ${PAGES[prev].en}</a>` : ''}${next ? `<a class="fw" href="${href(PAGES[next])}">${PAGES[next].en} →</a>` : ''}</div></div>`;
+      <nav class="crumbs" aria-label="${t('Путь')}"><a href="#/">${t('Дерево')}</a>${z.branches.length > 1 ? `<a href="#/z/${z.id}">${z.ru}</a>` : ''}<a href="#/b/${b.id}">${b.ru}</a>${b.groups.length > 1 ? `<a href="#/g/${g.id}">${g.ru}</a>` : ''}</nav>
+      <button class="x" type="button" aria-label="${t('Закрыть статью')}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button>
+      <div class="id">${icon(p)}<div><h2>${p.name}</h2><p>${SUB(p)}</p></div></div></div>
+    <div class="body">${VIEW[p.kind](p)}<div class="next">${prev ? `<a href="${href(prev)}">← ${prev.name}</a>` : ''}${next ? `<a class="fw" href="${href(next)}">${next.name} →</a>` : ''}</div></div>`;
   $('.x', panel).onclick = closePanel;
   if (p.kind === 'bee') {
     const lv = $('#lv'), gf = $('#gf'), upd = () => {
-      const l = lv.value - 1, q = gf.checked ? 1.5 : 1, [, , , , , , en, sp, at, g, h] = p.d, put = (id, v, s = '') => $('#' + id).innerHTML = v + (s && ` <small>${s}</small>`);
+      const l = lv.value - 1, q = gf.checked ? 1.5 : 1, [, , , , , , nrg, sp, at, g, h] = p.d, put = (id, v, s = '') => $('#' + id).innerHTML = v + (s && ` <small>${s}</small>`);
+      const per = n => t('за % с').replace('%', num(n));
       $('#lo').value = lv.value;
-      put('s-g', num(g[0] * (1 + .05 * l) * q), `за ${num(g[1])} с`); put('s-h', num(h[0] * (1 + .1 * l) * q), `за ${num(h[1])} с`);
-      put('s-e', en === '∞' ? 'не спит' : num(en * (1 + .05 * l))); put('s-s', num(sp * (1 + .03 * l))); put('s-a', num(at * q));
+      put('s-g', num(g[0] * (1 + .05 * l) * q), per(g[1])); put('s-h', num(h[0] * (1 + .1 * l) * q), per(h[1]));
+      put('s-e', nrg === '∞' ? t('не спит') : num(nrg * (1 + .05 * l))); put('s-s', num(sp * (1 + .03 * l))); put('s-a', num(at * q));
     };
     lv.oninput = gf.onchange = upd; upd();
   }
@@ -408,54 +455,50 @@ const closePanel = () => { const id = location.hash.split('/')[2], p = PAGES[id]
 const leafCam = p => { const v = view(), k = wideP() ? Math.min(1.7, Math.max(1.25, cam.k)) : 1.1; return { k, x: p.x - (v.x + v.w / 2 - innerWidth / 2) / k, y: p.y - (v.y + v.h / 2 - innerHeight / 2) / k }; };
 
 /* ---------- адреса ---------- */
-function caption(t, text, prev, next) {
-  cap.innerHTML = `${prev ? `<a href="${prev[0]}" aria-label="Назад: ${prev[1]}">←</a>` : ''}<p><b>${t}</b> ${text || ''}</p>${next ? `<a href="${next[0]}" aria-label="Дальше: ${next[1]}">→</a>` : ''}`;
+function caption(head, text, prev, next) {
+  cap.innerHTML = `${prev ? `<a href="${prev[0]}" aria-label="${t('Назад')}: ${prev[1]}">←</a>` : ''}<p><b>${head}</b> ${text || ''}</p>${next ? `<a href="${next[0]}" aria-label="${t('Дальше')}: ${next[1]}">→</a>` : ''}`;
 }
+const SITE = t('Пчелодерево');
 function route(first) {
-  const [, kind, id] = location.hash.split('/'), p = PAGES[id];
+  const [, kind, id] = location.hash.split('/'), p = PAGES[id], spot = { g: GROUPS, b: BRANCH, z: ZONE }[kind]?.[id];
   tip.classList.remove('show');
   document.body.classList.toggle('read', !!p);
-  document.body.classList.toggle('home', !(p || GROUPS[id] || BRANCH[id]));
+  document.body.classList.toggle('home', !(p || spot));
   world.querySelectorAll('.on').forEach(e => { e.classList.remove('on'); e.removeAttribute('aria-current'); });
   const now = first === true;
   if (p && p.kind === kind) {
     const was = !panel.hidden; article(p); panel.hidden = false; panel.scrollTop = 0; cap.hidden = true;
     if (!was) { panel.style.animation = 'none'; panel.offsetWidth; panel.style.animation = ''; }
     const l = world.querySelector(`[data-id="${p.id}"]`); l.classList.add('on'); l.setAttribute('aria-current', 'page');
-    document.title = `${p.en}: Пчелодерево`; if (!now) panel.focus({ preventScroll: true });
+    document.title = `${p.name}: ${SITE}`; if (!now) panel.focus({ preventScroll: true });
     return fly(leafCam(p), now);
   }
   const back = !panel.hidden && document.activeElement && panel.contains(document.activeElement);
   panel.hidden = true; cap.hidden = false; if (back) tree.focus?.();
-  const seq = (arr, x, pre) => [arr[arr.indexOf(x) - 1], arr[arr.indexOf(x) + 1]].map(q => q && [pre + q.id, q.ru]);
-  if (kind === 'g' && GROUPS[id]) {
-    const g = GROUPS[id]; document.title = `${g.ru}: Пчелодерево`;
-    caption(g.ru + '.', g.text || g.branch.text, ...seq(TREE.flatMap(b => b.groups), g, '#/g/'));
-    return fly(fit(g.box, wideP() ? 1.75 : 1.5), now);
+  if (spot) {
+    const all = kind === 'g' ? TREE.flatMap(b => b.groups) : kind === 'b' ? TREE : ZONES, i = all.indexOf(spot), to = q => q && [`#/${kind}/${q.id}`, q.ru];
+    document.title = `${spot.ru}: ${SITE}`;
+    caption(dual(spot.ru) + '.', spot.text || spot.branch.text, to(all[i - 1]), to(all[i + 1]));
+    return fly(fit(spot.box, kind === 'g' && wideP() ? 1.75 : 1.5), now);
   }
-  if (kind === 'b' && BRANCH[id]) {
-    const b = BRANCH[id]; document.title = `${b.ru}: Пчелодерево`;
-    caption(b.ru + '.', b.text, ...seq(TREE, b, '#/b/'));
-    return fly(fit(b.box, 1.5), now);
-  }
-  document.title = 'Пчелодерево: вики по Bee Swarm Simulator';
-  caption(`${Object.keys(PAGES).length} страниц на одном дереве.`, wideP() ? 'Нажми на соту, чтобы открыть статью, или на табличку, чтобы приблизить ветку.' : 'Нажми на ветку, чтобы приблизить.');
+  document.title = t('Пчелодерево: вики по Bee Swarm Simulator');
+  caption(`${t('Страниц на дереве')}: ${Object.keys(PAGES).length}.`, t(wideP() ? 'Нажми на соту, чтобы открыть статью, или на табличку, чтобы приблизить ветку.' : 'Нажми на табличку, чтобы приблизить.'));
   fly(fit(box), now);
 }
 addEventListener('hashchange', route);
 let rs, wasTall;
-addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { const t = innerWidth / innerHeight < .85; if (t !== wasTall) { build(); wasTall = t; } route(true); }, 120); });
+addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { const tall = innerWidth / innerHeight < .85; if (tall !== wasTall) { build(); wasTall = tall; } route(true); if (tour.open) lesson(); }, 120); });
 
 /* ---------- поиск ---------- */
 const dlg = $('#search'), q = $('#q'), res = $('#results');
 const norm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[’']/g, '');
-const INDEX = Object.values(PAGES).map(p => ({ p, a: norm(p.en), b: norm(p.ru + (ALIAS[p.id] ? ' ' + ALIAS[p.id] : '')), c: norm(p.kind === 'bee' ? p.d[14].map(a => ABILITIES[a][0]).join(' ') + ' ' + RARITIES[p.d[2]].ru : p.group.ru + ' ' + p.group.branch.ru) }));
-const chip = (p, cur) => `<a href="${href(p)}"${cur ? ' class="cur"' : ''}>${icon(p)}<span>${p.en}<small>${p.kind === 'guide' ? 'Гайд' : p.ru}</small></span></a>`;
+const INDEX = Object.values(PAGES).map(p => ({ p, a: norm(p.en), b: norm(p.ru + (ALIAS[p.id] ? ' ' + ALIAS[p.id] : '')), c: norm((p.kind === 'bee' ? p.d[14].map(a => ABILITIES[a][0]).join(' ') + ' ' : '') + p.group.ru + ' ' + p.group.branch.ru + ' ' + p.group.branch.zone.ru) }));
+const chip = (p, cur) => { const sub = p.kind === 'guide' ? t('Гайд') : p.name === p.en ? '' : p.en; return `<a href="${href(p)}"${cur ? ' class="cur"' : ''}>${icon(p)}<span>${p.name}${sub ? `<small>${sub}</small>` : ''}</span></a>`; };
 function search() {
   const s = norm(q.value.trim());
   if (!s) { res.innerHTML = TREE.map(b => `<h3>${b.ru}</h3><div class="chips">${b.groups.flatMap(g => g.items).map(i => chip(PAGES[i])).join('')}</div>`).join(''); return; }
   const hit = INDEX.map(x => ({ p: x.p, r: x.a.startsWith(s) || x.b.startsWith(s) ? 0 : x.a.includes(s) || x.b.includes(s) ? 1 : x.c.includes(s) ? 2 : 9 })).filter(x => x.r < 9).sort((a, b) => a.r - b.r);
-  res.innerHTML = hit.length ? `<h3>Нашлось: ${hit.length}</h3><div class="chips">${hit.map((x, i) => chip(x.p, !i)).join('')}</div>` : '<p class="none">Ничего не нашлось. Попробуй английское название из игры или часть слова.</p>';
+  res.innerHTML = hit.length ? `<h3>${t('Нашлось')}: ${hit.length}</h3><div class="chips">${hit.map((x, i) => chip(x.p, !i)).join('')}</div>` : `<p class="none">${t('Ничего не нашлось. Попробуй английское название из игры или часть слова.')}</p>`;
   res.scrollTop = 0;
 }
 function openSearch() { q.value = ''; search(); dlg.showModal(); q.focus(); }
@@ -465,7 +508,82 @@ q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const a = $('.
 res.onclick = e => { const a = e.target.closest('a'); if (a) { dlg.close(); if (a.getAttribute('href') === location.hash) route(); } };
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 
+/* ---------- переключатели ---------- */
+const press = () => document.querySelectorAll('[data-lang],[data-pics]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang ? b.dataset.lang === LANG : b.dataset.pics === pics));
+document.querySelectorAll('[data-pics]').forEach(b => b.onclick = () => {
+  if (b.dataset.pics === pics) return;
+  pics = b.dataset.pics; mem.set('pics', pics); press();
+  const top = panel.scrollTop, lv = $('#lv')?.value, gf = $('#gf')?.checked; build(); draw();
+  const p = PAGES[location.hash.split('/')[2]];
+  if (p && !panel.hidden) { article(p); panel.scrollTop = top; if (lv) { $('#lv').value = lv; $('#gf').checked = gf; $('#lv').oninput(); } world.querySelector(`[data-id="${p.id}"]`).classList.add('on'); }
+});
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+  if (b.dataset.lang === LANG) return;
+  mem.set('lang', b.dataset.lang); mem.set('back', JSON.stringify(cam)); location.reload(); // адрес страницы остаётся прежним
+});
+
+/* ---------- обучение ---------- */
+const tour = $('#tour'), card = $('#card'), hole = $('#hole');
+const LESSON = [
+  { h: 'Привет! Это Пчелодерево', p: 'Здесь собрано всё по Bee Swarm Simulator, и каждая тема растёт в своём углу дерева. Покажу, где что искать. Это займёт минуту.' },
+  { zone: 'start', h: 'Новичку', p: 'Первый раз в игре? Начни отсюда: первые шаги, ворота, промокоды, крафт и обмен.' },
+  { zone: 'bees-all', h: 'Жёлтый угол: пчёлы', p: 'Все 46 пчёл по редкостям: способности, любимые поля и бонусы. Рядом яйца, из которых они вылупляются.' },
+  { zone: 'beings', h: 'Макушка: мобы и медведи', p: 'Мобы и боссы: где живут, сколько у них здоровья и когда возвращаются. Медведи дают квесты.' },
+  { zone: 'world', h: 'Бирюзовый угол: локации', p: 'Поля, магазины, машины и события. На каждой странице написано, где это и что нужно для входа.' },
+  { zone: 'outfit', h: 'Оранжевый угол: снаряжение', p: 'Инструменты, рюкзаки, маски, амулеты и экипировка пчёл: цены, материалы и бонусы.' },
+  { zone: 'stuff', h: 'Розовый угол: предметы', p: 'Угощения, крафт, билеты и плантаторы. Видно, где взять предмет и на что он пойдёт.' },
+  { leaf: 'tadpole-bee', h: 'Сота это страница', p: 'Нажми на соту, и откроется статья. Дерево можно тянуть и приближать, а табличка сразу переносит к своей ветке.' },
+  { el: '#search-btn', h: 'Поиск', p: 'Знаешь, что ищешь? Пиши название на русском или английском.' },
+  { el: '#modes', h: 'Картинки и язык', p: '«Мульти» показывает рисованные картинки, «Как в игре» настоящие. Рядом кнопка языка: русский или английский.' },
+  { el: '#tour-btn', h: 'Готово!', p: 'Захочешь повторить обучение, нажми эту кнопку. А теперь можно открыть первый гайд.' },
+];
+let step = 0;
+function lesson() {
+  const s = LESSON[step], last = step === LESSON.length - 1, W = innerWidth, H = innerHeight;
+  const to = s.leaf ? { ...leafCam(PAGES[s.leaf]), k: 1.4 } : fit(box);
+  if (s.leaf) { to.x = PAGES[s.leaf].x; to.y = PAGES[s.leaf].y + (wideP() ? 0 : 90); }
+  fly(to, true);
+  const scr = (x, y) => [(x - cam.x) * cam.k + W / 2, (y - cam.y) * cam.k + H / 2];
+  let r = null; // что подсвечено, в пикселях экрана
+  if (s.zone) { const b = ZONE[s.zone].box, a = scr(b.x0, b.y0), c = scr(b.x1, b.y1); r = { l: a[0], t: a[1], r: c[0], b: c[1] }; }
+  if (s.leaf) { const c = scr(PAGES[s.leaf].x, PAGES[s.leaf].y), d = 62 * cam.k; r = { l: c[0] - d, t: c[1] - d, r: c[0] + d, b: c[1] + d }; }
+  if (s.el) { const q = $(s.el).getBoundingClientRect(); r = { l: q.left - 7, t: q.top - 7, r: q.right + 7, b: q.bottom + 7 }; }
+  const plates = s.zone ? [s.zone, ...ZONE[s.zone].branches].map(id => { const e = world.querySelector(`[data-go$="/${id}"] rect`); if (!e) return ''; const q = e.getBoundingClientRect(); return `<rect x="${q.left - 1}" y="${q.top - 1}" width="${q.width + 2}" height="${q.height + 2}" rx="7"/>`; }).join('') : '';
+  hole.innerHTML = s.zone ? `<g transform="${world.getAttribute('transform')}">${world.querySelector(`[data-crown="${s.zone}"]`).innerHTML.replace(/fill="[^"]*"|opacity="[^"]*"/g, '')}</g>${plates}`
+    : s.leaf ? `<path d="${hex((r.l + r.r) / 2, (r.t + r.b) / 2, 60 * cam.k)}"/>` : r ? `<rect x="${r.l}" y="${r.t}" width="${r.r - r.l}" height="${r.b - r.t}" rx="16"/>` : '';
+  hole.style.animation = 'none'; hole.getBoundingClientRect(); hole.style.animation = '';
+  $('#card h2').textContent = t(s.h); $('#card p').textContent = t(s.p);
+  $('#t-count').textContent = `${step + 1} / ${LESSON.length}`;
+  $('#t-back').hidden = !step; $('#t-skip').hidden = last; $('#t-guide').hidden = !last;
+  $('#t-next').textContent = t(last ? 'Смотреть дерево' : step ? 'Дальше' : 'Поехали');
+  // карточка встаёт туда, где больше свободного места, и не закрывает подсвеченное
+  const w = card.offsetWidth, h = card.offsetHeight, g = 16, fitX = x => Math.min(W - w - 12, Math.max(12, x)), fitY = y => Math.min(H - h - 12, Math.max(12, y));
+  let x = (W - w) / 2, y = (H - h) / 2;
+  if (r) {
+    const mx = (r.l + r.r) / 2, my = (r.t + r.b) / 2;
+    const spots = [[r.r + g, fitY(my - h / 2), W - r.r - w - g], [r.l - w - g, fitY(my - h / 2), r.l - w - g], [fitX(mx - w / 2), r.b + g, H - r.b - h - g], [fitX(mx - w / 2), r.t - h - g, r.t - h - g]].sort((a, b) => b[2] - a[2]);
+    [x, y] = spots[0]; x = fitX(x); y = fitY(y);
+  }
+  card.style.transform = `translate(${x.toFixed()}px,${y.toFixed()}px)`;
+  $('#t-next').focus({ preventScroll: true });
+}
+function startTour() {
+  step = 0;
+  if (location.hash && location.hash !== '#/') { history.replaceState(null, '', '#/'); route(true); }
+  world.classList.remove('grow'); tour.showModal(); lesson();
+}
+const go = d => { step += d; step >= LESSON.length ? tour.close() : lesson(); };
+$('#t-next').onclick = () => go(1); $('#t-back').onclick = () => go(-1);
+$('#t-skip').onclick = () => tour.close();
+$('#t-guide').onclick = () => { tour.close(); location.hash = '#/guide/start'; };
+tour.onclose = () => { mem.set('tour', 'done'); fly(fit(box)); $('#tour-btn').focus({ preventScroll: true }); };
+tour.onkeydown = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft' && step) go(-1); };
+$('#tour-btn').onclick = startTour;
+
 /* ---------- старт ---------- */
 wasTall = innerWidth / innerHeight < .85;
-build(); route(true);
-if (!location.hash || location.hash === '#/') { world.classList.add('grow'); setTimeout(() => world.classList.remove('grow'), 2600); }
+build(); press(); route(true);
+const back = mem.get('back'), home = !location.hash || location.hash === '#/'; mem.set('back', '');
+if (back) { cam = clamp(JSON.parse(back)); draw(); } // вернулись после смены языка: то же место на дереве
+else if (home) { world.classList.add('grow'); setTimeout(() => world.classList.remove('grow'), 2600); }
+if (home && !mem.get('tour')) setTimeout(() => { if (!dlg.open && !tour.open && (!location.hash || location.hash === '#/')) startTour(); }, back ? 200 : 1500);

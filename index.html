@@ -9,22 +9,28 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 90 27v46L50 96 10 73V27z' fill='%23f5c518' stroke='%231b2a35' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/russo-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/lang.js"></script>
 </head>
 <body>
 <svg id="tree" role="group" aria-label="Дерево вики. Листья открывают статьи."><g id="world"></g></svg>
 
 <header>
-  <a class="logo" href="#/"><h1>Пчелодерево</h1><span>вики по Bee Swarm Simulator</span></a>
-  <button id="search-btn" type="button">
+  <a class="logo" href="#/"><h1 data-t>Пчелодерево</h1><span data-t>вики по Bee Swarm Simulator</span></a>
+  <div id="modes">
+    <div class="seg" role="group" aria-label="Язык"><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en" data-t>Англ</button></div>
+    <div class="seg" role="group" aria-label="Картинки"><button type="button" data-pics="multi" data-t>Мульти</button><button type="button" data-pics="game" data-t>Как в игре</button></div>
+  </div>
+  <button id="tour-btn" class="btn" type="button"><b aria-hidden="true">?</b><span data-t>Обучение</span></button>
+  <button id="search-btn" class="btn" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-    <span>Найти пчелу, предмет, магазин</span>
+    <span data-t>Поиск</span>
   </button>
 </header>
 
 <div class="zoom" role="group" aria-label="Масштаб">
   <button type="button" id="z-in" aria-label="Приблизить">+</button>
   <button type="button" id="z-out" aria-label="Отдалить">−</button>
-  <button type="button" id="z-fit">Всё дерево</button>
+  <button type="button" id="z-fit" data-t>Всё дерево</button>
 </div>
 
 <div id="cap" role="status"></div>
@@ -36,18 +42,30 @@
 <dialog id="search" aria-label="Поиск по вики">
   <form method="dialog">
     <input id="q" type="search" placeholder="Например, головастик или Glue" autocomplete="off" aria-label="Поиск">
-    <button aria-label="Закрыть поиск">Закрыть</button>
+    <button aria-label="Закрыть поиск" data-t>Закрыть</button>
   </form>
   <div id="results"></div>
 </dialog>
 
-<footer>Фан-сайт, не связан с Onett и Roblox. Данные: <a href="https://bee-swarm-simulator.fandom.com" target="_blank" rel="noopener">Bee Swarm Simulator Wiki</a> и её <a href="https://bee-swarm-simulator.fandom.com/ru" target="_blank" rel="noopener">русская версия</a>, CC BY-SA. Картинки из игры, права у Onett.</footer>
+<dialog id="tour" aria-labelledby="t-head">
+  <svg aria-hidden="true"><mask id="dark"><rect width="100%" height="100%" fill="#fff"/><g id="hole" fill="#000"></g></mask><rect width="100%" height="100%" fill="#0d1820" opacity=".8" mask="url(#dark)"/></svg>
+  <div id="card">
+    <div class="t-top"><span id="t-count"></span><button type="button" id="t-skip" data-t>Пропустить обучение</button></div>
+    <h2 id="t-head"></h2>
+    <p aria-live="polite"></p>
+    <div class="t-row"><button type="button" id="t-back" data-t>Назад</button><button type="button" id="t-guide" data-t>Открыть гайд</button><button type="button" id="t-next"></button></div>
+  </div>
+</dialog>
+
+<footer><span data-t>Фан-сайт, не связан с Onett и Roblox. Данные:</span> <a href="https://bee-swarm-simulator.fandom.com" target="_blank" rel="noopener">Bee Swarm Simulator Wiki</a> <span data-t>и её</span> <a href="https://bee-swarm-simulator.fandom.com/ru" target="_blank" rel="noopener" data-t>русская версия</a>, CC BY-SA. <span data-t>Картинки из игры, права у Onett.</span></footer>
 
 <script src="js/data-bees.js"></script>
 <script src="js/data-world.js"></script>
 <script src="js/data-gear.js"></script>
 <script src="js/data-items.js"></script>
 <script src="js/data-places.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/icons-more.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
