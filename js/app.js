@@ -49,11 +49,10 @@ const colorOf = p => ({
   tool: () => '#f7cf52', bag: () => '#f7cf52', egg: () => '#fff3c4', guide: () => '#ffffff',
   wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => '#cabdf0', sticker: () => '#fde3ee', root: () => p.group.branch.c[2] })[p.kind]();
 const href = p => `#/${p.kind}/${p.id}`;
-let pics = mem.get('pics') === 'multi' ? 'multi' : 'game';
 const iconOf = (kind, id) => {
   const own = kind === 'root' && ROOT_PAGES[id][3]; // рисунок страницы корней или чужая картинка [вид, id]
   if (own) return typeof own === 'string' ? own : iconOf(...own);
-  return pics === 'multi' && kind !== 'sticker' ? drawnIcon(kind, id) : `<image href="img/icons/${id}.webp" width="100" height="100"/>`; // имя файла = id страницы; рисованных стикеров нет
+  return `<image href="img/icons/${id}.webp" width="100" height="100"/>`; // имя файла = id страницы
 };
 const both = p => p.name === p.en ? p.en : `${p.name} <span class="en">(${p.en})</span>`; // «Головастик (Tadpole Bee)»
 const icon = p => `<svg viewBox="0 0 100 100" aria-hidden="true">${iconOf(p.kind, p.id)}</svg>`;
@@ -206,14 +205,14 @@ function build() {
   const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".85"><rect width="260" height="60" rx="14"/><rect x="50" y="-42" width="130" height="70" rx="14"/></g>`;
   const cw = tall ? [[-1150, -3950, 1.3], [780, -3560, 1.4], [-1240, -2950, 1], [960, -1480, 1.2]] : [[-2050, -1080, 1.1], [-950, -2030, 1], [1500, -1900, 1.3], [1980, -1330, 1.1], [-2060, -330, .9], [-700, -330, .7]];
   const grass = Array.from({ length: 70 }, () => { const x = (rnd() - .5) * 5200; return `<path d="M${x.toFixed()} 6l9 -${(18 + rnd() * 20).toFixed()}l9 ${20}z"/>`; }).join('');
-  const flyer = (id, d, s) => `<g class="flyer" aria-hidden="true"><g transform="scale(.55) translate(-50 -50)">${iconOf('bee', id).replace(/bc-/g, 'fc-')}</g><animateMotion dur="${s}s" repeatCount="indefinite" path="${d}"/></g>`;
+  const flyer = (id, d, s) => `<g class="flyer" aria-hidden="true"><g transform="scale(.55) translate(-50 -50)">${iconOf('bee', id)}</g><animateMotion dur="${s}s" repeatCount="indefinite" path="${d}"/></g>`;
   const X = tall ? 560 : 1500, T = LAY.zones.beings[1] * .8;
   const roots = drawRoots(tall, n);
   world.innerHTML = cw.map(c => cloud(...c)).join('') +
     `<rect x="-9000" y="0" width="18000" height="6000" fill="#4f9d3a"/><g fill="#4f9d3a">${grass}</g>` + trunk + crowns + limbs +
     roots.html +
-    flyer('basic-bee', `M${-X} -120C${-X / 2} -420 ${X / 3} -60 ${X} -240S${-X / 3} -40 ${-X} -120`, 38) +
-    flyer('bumble-bee', `M0 ${T}C${X} ${T - 200} ${X} ${T / 2} 60 ${T / 2}S${-X} ${T} 0 ${T}`, 60) + backs + clumps + names + signs + heads;
+    flyer('fuzzy-bee', `M${-X} -120C${-X / 2} -420 ${X / 3} -60 ${X} -240S${-X / 3} -40 ${-X} -120`, 38) + // в игре летают только Fuzzy
+    flyer('fuzzy-bee', `M0 ${T}C${X} ${T - 200} ${X} ${T / 2} 60 ${T / 2}S${-X} ${T} 0 ${T}`, 60) + backs + clumps + names + signs + heads;
   for (const z of ZONES) { box.y0 = Math.min(box.y0, z.box.y0 - 40); box.x0 = Math.min(box.x0, z.box.x0 - 50); box.x1 = Math.max(box.x1, z.box.x1 + 50); }
   box.x0 -= 20; box.x1 += 20; box.y1 = 25;
   full = { x0: Math.min(box.x0, roots.x0), x1: Math.max(box.x1, roots.x1), y0: box.y0, y1: roots.y1 };
@@ -540,14 +539,7 @@ res.onclick = e => { const a = e.target.closest('a'); if (a) { dlg.close(); if (
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 
 /* ---------- переключатели ---------- */
-const press = () => document.querySelectorAll('[data-lang],[data-pics]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang ? b.dataset.lang === LANG : b.dataset.pics === pics));
-document.querySelectorAll('[data-pics]').forEach(b => b.onclick = () => {
-  if (b.dataset.pics === pics) return;
-  pics = b.dataset.pics; mem.set('pics', pics); press();
-  const top = panel.scrollTop, lv = $('#lv')?.value, gf = $('#gf')?.checked; build(); draw();
-  const p = PAGES[location.hash.split('/')[2]];
-  if (p && !panel.hidden) { article(p); panel.scrollTop = top; if (lv) { $('#lv').value = lv; $('#gf').checked = gf; $('#lv').oninput(); } cellOf(p).classList.add('on'); }
-});
+const press = () => document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
   if (b.dataset.lang === LANG) return;
   mem.set('lang', b.dataset.lang); mem.set('back', JSON.stringify(cam)); location.reload(); // адрес страницы остаётся прежним
@@ -566,7 +558,7 @@ const LESSON = [
   { roots: 1, h: 'Под землёй: корни', p: 'Внизу стикеры, новые механики, обновления и хелпер-акки. Там же растут гайды на красный, белый и синий улей. Сюда ведёт кнопка «Корни».' },
   { leaf: 'tadpole-bee', h: 'Сота это страница', p: 'Нажми на соту, и откроется статья. Дерево можно тянуть и приближать, а табличка сразу переносит к своей ветке.' },
   { el: '#search-btn', h: 'Поиск', p: 'Знаешь, что ищешь? Пиши название на русском или английском.' },
-  { el: '#modes', h: 'Картинки и язык', p: '«Мульти» показывает рисованные картинки, «Как в игре» настоящие. Рядом кнопка языка: русский или английский.' },
+  { el: '#modes', h: 'Язык', p: 'Кнопка «Рус / Англ» переключает язык сайта: русский или английский.' },
   { el: '#tour-btn', h: 'Готово!', p: 'Захочешь повторить обучение, нажми эту кнопку. А теперь можно открыть первый гайд.' },
 ];
 let step = 0;

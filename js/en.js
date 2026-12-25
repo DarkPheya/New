@@ -1820,5 +1820,6 @@ const EN = {
 "Как пользоваться": "How to use it",
 "Другие темы": "Other themes",
 "Все группы стикеров": "All sticker groups",
-"Ветка «Стикеры» на карте": "The “Stickers” branch on the map"
+"Ветка «Стикеры» на карте": "The “Stickers” branch on the map",
+"Кнопка «Рус / Англ» переключает язык сайта: русский или английский.": "The “Рус / Eng” button switches the site language: Russian or English."
 };
