@@ -381,7 +381,16 @@ const sec = (h, html) => html ? `<h3>${h}</h3>${html}` : '';
 const secChips = (h, ids) => sec(h, ids.length ? chips(ids) : '');
 const shopOf = s => PAGES[s] ? link(s) : SHOP_ID[s] ? link(SHOP_ID[s]) : s;
 const recipes = () => Object.keys(ITEMS).filter(i => ITEMS[i][3]).map(i => `<h4>${link(i)}</h4>${parts(ITEMS[i][3])}`).join('');
-const blocks = a => a.map(x => typeof x === 'string' ? `<p>${x}</p>` : Array.isArray(x) ? list(x) : x.h ? `<h3>${x.h}</h3>` : x.t ? table(x.t) : x.img ? `<a class="shot" href="${x.img}" target="_blank" rel="noopener"><img src="${x.img}" alt="${x.alt || ''}"></a>` : recipes()).join('');
+/* сворачиваемые плашки (цепочки квестов): что закрыто — запоминаем */
+const FOLD_KEY = 'folds';
+let foldMem;
+const folds = () => foldMem ??= (() => { try { return JSON.parse(mem.get(FOLD_KEY) || '{}'); } catch { return {}; } })();
+const foldSave = () => { try { mem.set(FOLD_KEY, JSON.stringify(foldMem)); } catch {} };
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const fold = f => `<details class="fold" data-f="${f.id}"${folds()[f.id] === false ? '' : ' open'}><summary>${f.icon && PAGES[f.icon] ? icon(PAGES[f.icon]) : ''}<span>${f.h}</span>${CHEV}</summary><div class="fbody">${blocks(f.body)}</div></details>`;
+const foldbar = l => `<div class="fbar"><button type="button" data-fa="0">${l[0]}</button><button type="button" data-fa="1">${l[1]}</button></div>`;
+const blocks = a => a.map(x => typeof x === 'string' ? `<p>${x}</p>` : Array.isArray(x) ? list(x) : x.fold ? fold(x.fold) : x.foldbar ? foldbar(x.foldbar) : x.h ? `<h3>${x.h}</h3>` : x.t ? table(x.t) : x.img ? `<a class="shot" href="${x.img}" target="_blank" rel="noopener"><img src="${x.img}" alt="${x.alt || ''}"></a>` : recipes()).join('');
+panel.addEventListener('toggle', e => { const d = e.target; if (d.tagName !== 'DETAILS' || !d.dataset.f) return; folds()[d.dataset.f] = d.open; foldSave(); }, true);
 
 /* обратные ссылки: куда уходит предмет и что продаёт магазин */
 const USED = {}, GOODS = {};
@@ -517,6 +526,11 @@ function article(p) {
       <div class="id">${icon(p)}<div><h2>${p.name}</h2><p>${SUB(p)}</p></div></div></div>
     <div class="body">${VIEW[p.kind](p)}<div class="next">${prev ? `<a href="${href(prev)}">← ${prev.name}</a>` : ''}${next ? `<a class="fw" href="${href(next)}">${next.name} →</a>` : ''}</div></div>`;
   $('.x', panel).onclick = closePanel;
+  panel.querySelectorAll('[data-fa]').forEach(b => b.onclick = () => { // свернуть/развернуть все плашки
+    const open = b.dataset.fa === '1', s = folds();
+    panel.querySelectorAll('details.fold[data-f]').forEach(d => { d.open = open; s[d.dataset.f] = open; });
+    foldSave();
+  });
   if (p.kind === 'bee') {
     const lv = $('#lv'), gf = $('#gf'), upd = () => {
       const l = lv.value - 1, q = gf.checked ? 1.5 : 1, [, , , , , , nrg, sp, at, g, h] = p.d, put = (id, v, s = '') => $('#' + id).innerHTML = v + (s && ` <small>${s}</small>`);
