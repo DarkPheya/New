@@ -49,10 +49,11 @@ const colorOf = p => ({
   tool: () => '#f7cf52', bag: () => '#f7cf52', egg: () => '#fff3c4', guide: () => '#ffffff',
   wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => p.group.branch.zone.id === 'roots' ? p.group.branch.c[2] : '#cabdf0', sticker: () => '#fde3ee', root: () => p.group.c ? p.group.c[0] : p.group.branch.c[2] })[p.kind](); // страница в цветной соте гайда берёт цвет своей колонки
 const href = p => `#/${p.kind}/${p.id}`;
-const iconOf = (kind, id) => {
+const iconOf = (kind, id, lazy) => {
   const own = kind === 'root' && ROOT_PAGES[id][3]; // рисунок страницы корней или чужая картинка [вид, id]
   if (own) return typeof own === 'string' ? own : iconOf(...own);
-  return `<image href="img/icons/${id}.webp" width="100" height="100"/>`; // имя файла = id страницы
+  // имя файла = id страницы; lazy: картинку грузит iconsCheck (когда лист попадёт на экран)
+  return `<image ${lazy ? `data-icon="${id}"` : `href="img/icons/${id}.webp"`} width="100" height="100"/>`;
 };
 const both = p => p.name === p.en ? p.en : `${p.name} <span class="en">(${p.en})</span>`; // «Головастик (Tadpole Bee)»
 const icon = p => `<svg viewBox="0 0 100 100" aria-hidden="true">${iconOf(p.kind, p.id)}</svg>`;
@@ -137,7 +138,7 @@ function label(p) {
   return best.lines.map((l, i) => `<text class="nm" y="${y + i * 11.5}" style="font-size:${best.size.toFixed(1)}px">${l}</text>`).join('');
 }
 
-const leafSvg = (p, x, y, s = 1) => `<a class="leaf" href="${href(p)}" data-id="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${s === 1 ? '' : ` scale(${s})`}" aria-label="${p.name}${p.name === p.en ? '' : ', ' + p.en}"><g class="in"><path class="cell" d="${hex(0, 0, 45)}" fill="${colorOf(p)}"/><g class="pic"><svg ${label(p).split('<text').length > 2 ? 'x="-21" y="-38" width="42" height="42"' : 'x="-24" y="-38" width="48" height="48"'} viewBox="0 0 100 100" overflow="visible">${iconOf(p.kind, p.id)}</svg></g>${label(p)}</g></a>`;
+const leafSvg = (p, x, y, s = 1) => `<a class="leaf" href="${href(p)}" data-id="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${s === 1 ? '' : ` scale(${s})`}" aria-label="${p.name}${p.name === p.en ? '' : ', ' + p.en}"><g class="in"><path class="cell" d="${hex(0, 0, 45)}" fill="${colorOf(p)}"/><g class="pic"><svg ${label(p).split('<text').length > 2 ? 'x="-21" y="-38" width="42" height="42"' : 'x="-24" y="-38" width="48" height="48"'} viewBox="0 0 100 100" overflow="visible">${iconOf(p.kind, p.id, true)}</svg></g>${label(p)}</g></a>`;
 
 function build() {
   const tall = innerWidth / innerHeight < .85;
@@ -216,10 +217,11 @@ function build() {
   for (const z of ZONES) { box.y0 = Math.min(box.y0, z.box.y0 - 40); box.x0 = Math.min(box.x0, z.box.x0 - 50); box.x1 = Math.max(box.x1, z.box.x1 + 50); }
   box.x0 -= 20; box.x1 += 20; box.y1 = 25;
   full = { x0: Math.min(box.x0, roots.x0), x1: Math.max(box.x1, roots.x1), y0: box.y0, y1: roots.y1 };
+  ICONS.length = 0; // листья новые: список иконок соберём заново при первом draw()
 }
 
 /* ---------- камера ---------- */
-let cam = { x: 0, y: -700, k: .5 }, raf = 0;
+let cam = { x: 0, y: -700, k: .5 }, raf = 0, signS = 0;
 const wideP = () => innerWidth > 760;
 function view() { // свободная часть экрана
   const open = !panel.hidden, w = innerWidth, h = innerHeight;
@@ -232,7 +234,42 @@ function draw() {
   world.classList.toggle('far', cam.k < (LAY === TALL ? .74 : .92));
   world.classList.toggle('vfar', cam.k < .24);
   const s = LAY === TALL ? Math.min(2.6, Math.max(.62, .42 / cam.k)) : Math.min(1.7, Math.max(.62, .5 / cam.k));
-  for (const g of world.querySelectorAll('.sg')) g.setAttribute('transform', `scale(${(g.parentNode.classList.contains('zs') ? s * (LAY === TALL ? 1.3 : 1.4) : s).toFixed(3)})`);
+  if (Math.abs(s / signS - 1) > .035) { // таблички дорого перерисовывать: меняем их размер, только когда он правда изменился
+    signS = s;
+    for (const g of world.querySelectorAll('.sg')) g.setAttribute('transform', `scale(${(g.parentNode.classList.contains('zs') ? s * (LAY === TALL ? 1.3 : 1.4) : s).toFixed(3)})`);
+  }
+  if (!ICONS.length && world.querySelector('image[data-icon]')) collectIcons();
+  if (!iconRaf) iconRaf = requestAnimationFrame(() => { iconRaf = 0; iconsCheck(); });
+}
+/* ---------- иконки листьев грузятся по надобности ---------- */
+/* За экраном иконка не грузится; мелкой на экране хватает маленькой копии (img/icons/s, 48 px), крупной нужна большая (128 px).
+   Маленькие копии делает tools/icons.py — запускать после добавления новых иконок. */
+const ICONS = [], ICON_MIN = 5, ICON_BIG = 56; // размеры иконки на экране в px (ICON_BIG считает пиксели устройства)
+let iconRaf = 0, iconQ = [], iconBusy = false;
+function collectIcons() { // мировые координаты иконок — один раз после построения, когда transform уже применён
+  for (const el of world.querySelectorAll('image[data-icon]')) {
+    const r = (el.closest('a.leaf') || el).getBoundingClientRect();
+    ICONS.push({ el, x: cam.x + (r.left + r.width / 2 - innerWidth / 2) / cam.k, y: cam.y + (r.top + r.height / 2 - innerHeight / 2) / cam.k, tier: 0 });
+  }
+}
+function iconsCheck() {
+  if (!ICONS.length || 48 * cam.k < ICON_MIN) return; // весь обзор: иконки размером с точку, не тратим трафик
+  const k = cam.k, W = innerWidth, H = innerHeight, m = 120, big = 48 * k * (devicePixelRatio || 1) >= ICON_BIG, want = [];
+  for (const o of ICONS) {
+    if (o.tier === 2 || (o.tier === 1 && !big)) continue;
+    const sx = W / 2 + (o.x - cam.x) * k, sy = H / 2 + (o.y - cam.y) * k;
+    if (sx < -m || sx > W + m || sy < -m || sy > H + m) continue;
+    o.tier = big ? 2 : 1; want.push([Math.hypot(sx - W / 2, sy - H / 2), o]); // ближе к центру экрана — раньше
+  }
+  if (!want.length) return;
+  want.sort((a, b) => a[0] - b[0]);
+  iconQ.push(...want.map(w => w[1]));
+  if (iconBusy) return;
+  iconBusy = true;
+  (function step() { // по 10 штук за кадр, чтобы не тормозить пролёт камеры
+    for (const o of iconQ.splice(0, 10)) o.el.setAttribute('href', `img/icons/${o.tier === 2 ? '' : 's/'}${o.el.dataset.icon}.webp`);
+    if (iconQ.length) requestAnimationFrame(step); else iconBusy = false;
+  })();
 }
 const kMin = () => fit(full).k * .8;
 function clamp(c) {
