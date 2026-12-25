@@ -1682,6 +1682,8 @@ const EN = {
 "русская версия": "Russian version",
 "Картинки из игры, права у Onett.": "Pictures come from the game and belong to Onett.",
 "Создатель сайта — MySelf.": "The site’s creator is MySelf.",
+"Скрыть": "Hide",
+"Раскрыть": "Show",
 "Пропустить обучение": "Skip the tour",
 "Открыть гайд": "Open the guide",
 "Смотреть дерево": "Explore the tree",

@@ -225,7 +225,7 @@ let cam = { x: 0, y: -700, k: .5 }, raf = 0, signS = 0;
 const wideP = () => innerWidth > 760;
 function view() { // свободная часть экрана
   const open = !panel.hidden, w = innerWidth, h = innerHeight;
-  if (!open) { const top = !wideP() ? 118 : 72, low = Math.max(innerHeight - $('footer').getBoundingClientRect().top, 0) + 62; return { x: 0, y: top, w, h: h - top - low }; }
+  if (!open) { const top = !wideP() ? 118 : 72, f = $('footer').getBoundingClientRect(), low = (f.height ? Math.max(innerHeight - f.top, 0) : 0) + 62; return { x: 0, y: top, w, h: h - top - low }; } // в режиме «Скрыть» плашки нет
   return wideP() ? { x: 0, y: 80, w: w - panel.offsetWidth, h: h - 130 } : { x: 0, y: 54, w, h: h * .27 - 54 };
 }
 function draw() {
@@ -353,6 +353,7 @@ $('#z-in').onclick = () => fly(clamp({ ...cam, k: cam.k * 1.5 }));
 $('#z-out').onclick = () => fly(clamp({ ...cam, k: cam.k / 1.5 }));
 $('#z-root').onclick = () => location.hash === '#/z/roots' ? route() : location.hash = '#/z/roots';
 $('#z-fit').onclick = () => location.hash === '#/' || !location.hash ? route() : location.hash = '#/';
+$('#zen').onclick = () => { const on = document.body.classList.toggle('zen'); $('#zen').textContent = t(on ? 'Раскрыть' : 'Скрыть'); }; // телефон: скрыть все кнопки, оставить дерево
 addEventListener('keydown', e => {
   if ($('#search').open || tour.open || (e.key !== 'Escape' && e.target.matches('input'))) return;
   if (e.key === '/') { e.preventDefault(); openSearch(); }
@@ -603,7 +604,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
 });
 
 /* ---------- обучение ---------- */
-const tour = $('#tour'), card = $('#card'), hole = $('#hole');
+const tour = $('#tour'), card = $('#card'), hole = $('#hole'), guide = $('#guide');
 const LESSON = [
   { h: 'Привет! Это Пчелиное дерево', p: 'Здесь собрано всё по Bee Swarm Simulator, и каждая тема растёт в своём углу дерева. Покажу, где что искать. Это займёт минуту.' },
   { zone: 'start', h: 'Новичку', p: 'Первый раз в игре? Начни отсюда: первые шаги, ворота, промокоды, крафт и обмен.' },
@@ -647,18 +648,34 @@ function lesson() {
     [x, y] = spots[0]; x = fitX(x); y = fitY(y);
   }
   card.style.transform = `translate(${x.toFixed()}px,${y.toFixed()}px)`;
+  // мишка-гид: на компьютере стоит сбоку от карточки, на телефоне — под ней; на каждом шаге меняет позу
+  const gw = guide.offsetWidth, gh = guide.offsetHeight;
+  let gx = x - gw - 14, gy = y + h - gh;
+  if (wideP()) {
+    if (gx < 8) gx = x + w + 14;
+    if (gx + gw > W - 8) { gx = Math.max(8, x + w / 2 - gw / 2); gy = y + h + 10; }
+  } else {
+    gx = Math.max(8, x + w / 2 - gw / 2); gy = y + h + 8;
+    if (gy + gh > H - 8) gy = y - gh - 8;
+  }
+  // на телефоне мишка не должен перекрывать подписи внизу карточки: если места под ней нет, он встанет над ней
+  if (!wideP() && gy + gh > H - 150) gy = y - gh - 8;
+  gy = Math.max(8, gy);
+  guide.style.transform = `translate(${gx.toFixed()}px,${gy.toFixed()}px)`;
+  guide.dataset.pose = step % 4;
+  guide.classList.remove('pop'); void guide.offsetWidth; guide.classList.add('pop');
   $('#t-next').focus({ preventScroll: true });
 }
 function startTour() {
   step = 0;
   if (location.hash && location.hash !== '#/') { history.replaceState(null, '', '#/'); route(true); }
-  world.classList.remove('grow'); tour.showModal(); lesson();
+  world.classList.remove('grow'); document.body.classList.add('touring'); tour.showModal(); lesson();
 }
 const go = d => { step += d; step >= LESSON.length ? tour.close() : lesson(); };
 $('#t-next').onclick = () => go(1); $('#t-back').onclick = () => go(-1);
 $('#t-skip').onclick = () => tour.close();
 $('#t-guide').onclick = () => { tour.close(); location.hash = '#/guide/start'; };
-tour.onclose = () => { mem.set('tour', 'done'); fly(fit(box)); $('#tour-btn').focus({ preventScroll: true }); };
+tour.onclose = () => { document.body.classList.remove('touring'); mem.set('tour', 'done'); fly(fit(box)); $('#tour-btn').focus({ preventScroll: true }); };
 tour.onkeydown = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft' && step) go(-1); };
 $('#tour-btn').onclick = startTour;
 

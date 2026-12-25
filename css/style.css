@@ -106,6 +106,20 @@ footer a{color:#fff}
 #card #t-next{margin-left:auto;background:var(--honey);border:3px solid var(--ink);font-weight:650}
 #card #t-next:hover{background:#ffdb4d}
 @media (prefers-reduced-motion:no-preference){#hole{animation:lit .35s ease-out}@keyframes lit{from{opacity:0}}#card{transition:transform .3s cubic-bezier(.2,.8,.3,1)}}
+/* мишка-гид в обучении: стоит рядом с карточкой и на каждом шаге меняет позу */
+#guide{position:absolute;left:0;top:0;width:150px;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+#guide img{display:block;width:100%;aspect-ratio:331/420;transform-origin:50% 88%;transition:transform .45s cubic-bezier(.2,.8,.3,1.4);filter:drop-shadow(0 5px 0 rgba(0,0,0,.2))}
+#guide[data-pose="1"] img{transform:rotate(-8deg)}
+#guide[data-pose="2"] img{transform:rotate(7deg) translateY(-5px)}
+#guide[data-pose="3"] img{transform:scaleX(-1) rotate(-6deg)}
+@media (prefers-reduced-motion:no-preference){
+  #guide img{animation:idle 2s ease-in-out infinite alternate}
+  @keyframes idle{from{translate:0 0}to{translate:0 -5px}}
+  #guide.pop img{animation:pop .5s cubic-bezier(.2,.8,.3,1.5),idle 2s ease-in-out .5s infinite alternate}
+  @keyframes pop{from{translate:0 16px;scale:.92}}
+}
+/* телефон: «Скрыть» прячет все кнопки, остаётся дерево и выбранная статья */
+#zen{display:none}
 
 /* ---- статья ---- */
 .en{color:var(--soft);font-weight:400}
@@ -224,6 +238,11 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
   footer{font-size:12px;padding:6px 14px calc(6px + env(safe-area-inset-bottom));line-height:1.35}
   .zoom{right:14px;left:auto;bottom:auto;top:120px}
   .home .zoom{top:auto;bottom:62px} /* дома «Корни» стоит внизу справа, где была плашка */
+  #zen{display:block;position:fixed;left:14px;top:218px;z-index:1;min-height:40px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-weight:650;font-size:14px}
+  .read #zen,body.touring #zen{display:none}
+  body.zen header,body.zen footer{display:none}
+  body.zen .zoom{display:none}
+  body.zen #zen{top:auto;bottom:14px;right:14px;left:auto}
   #z-in,#z-out,.home .zoom #z-fit,.read .zoom,.read .logo{display:none} /* на телефоне дома остаётся кнопка «Корни» */
   #panel{top:27dvh;width:100%;border-left:0;border-top:4px solid var(--ink);border-radius:20px 20px 0 0}
   .top{padding:14px 16px 16px}.body{padding:18px 16px 40px}
