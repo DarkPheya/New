@@ -152,18 +152,6 @@ const ROOT_PAGES = {}, ROOTS = [];
       { h: 'Guiding' }, [L('Хватит примерно 40 пчёл.', 'About 40 bees are enough.'), L('Бери пчёл с токенами Boost и быстрых: звезда копится с токенов.', 'Take fast bees and bees with Boost tokens: the star charges from tokens.')],
       { h: L('Что ещё важно', 'Also important') }, [L('Мутации: сначала скорость и частота способностей, потом энергия.', 'Mutations: movespeed and ability rate first, then energy.'), L('Уровень 15 уже хорош. Fuzzy и Tadpole лучше довести до 20.', 'Level 15 is already good. Take Fuzzy and Tadpole to 20 if you can.'), L('Слишком много пыльцы хелперу вредит: рюкзак быстро полный, и он уходит с поля.', 'Too much pollen hurts a helper: the bag fills up fast and it leaves the field.')]],
       ['tadpole-bee', 'fuzzy-bee', 'buoyant-bee', 'shocked-bee', 'mutations']],
-    'alt-gear': ['Helper gear', 'Что надеть хелперу', L('Вещи и амулеты', 'Gear and amulets'), ['wear', 'hasty-guard'], [
-      { t: [[L('Хелпер', 'Helper'), L('Маска', 'Mask'), L('Наплечники', 'Guards'), L('Инструмент', 'Tool')], ['Tadpole', 'Diamond Mask', 'Hasty, Bomber', 'Bubble Wand'], ['Fuzzy', 'Gummy Mask', 'Hasty, Looker', L('Petal Wand или Bubble Wand', 'Petal Wand or Bubble Wand')], ['Guiding', L('дорогая, с Ability Rate', 'late game, with Ability Rate'), 'Hasty, Bomber', L('любой', 'any')]] },
-      { h: L('Пассивка на Star Amulet', 'Star Amulet passive') }, [L('Tadpole: Pop Star, вторая Scorching Star.', 'Tadpole: Pop Star, second Scorching Star.'), L('Fuzzy: Scorching Star или Guiding Star.', 'Fuzzy: Scorching Star or Guiding Star.'), L('Guiding: только Guiding Star, без неё он бесполезен.', 'Guiding: Guiding Star only, it is useless without it.')],
-      { h: L('Чего избегать', 'What to avoid') }, L('Tadpole не давай [[petal-wand]]: её лепестки лопают пузыри, которые нужны основе.', 'Don’t give a Tadpole helper the [[petal-wand]]: its petals pop the bubbles your main needs.')],
-      ['hasty-guard', 'bomber-guard', 'looker-guard', 'diamond-mask', 'gummy-mask', 'bubble-wand', 'petal-wand', 'star-amulet']],
-    'alt-where': ['Where to put helpers', 'Где ставить хелперов', L('Поля и разбрызгиватели', 'Fields and sprinklers'), ['wear', 'supreme-saturator'], [
-      [L('Tadpole и Fuzzy стоят на том же поле, что и основа. Чаще всего это [[pine]] для синего, [[pepper]] или [[rose]] для красного, [[coconut]] для белого.', 'Tadpole and Fuzzy helpers stand in the same field as your main. Most often [[pine]] for blue, [[pepper]] or [[rose]] for red, [[coconut]] for white.'),
-        L('Если хелперов несколько, расставь их по разным углам поля, чтобы они накрыли его целиком. Разбрызгиватели ставь так же.', 'If you have several, spread them over different corners so they cover the whole field. Do the same with sprinklers.'),
-        L('Хелпер должен ходить и собирать токены. Если стоит на месте, пользы мало.', 'A helper has to move and collect tokens. Standing still does little.')],
-      { h: 'Guiding Star' }, L('Звезда падает на одно из 5 полей, где у этого аккаунта меньше всего пыльцы. Поэтому Guiding собирает на другом поле, а на поле основы не ходит.', 'The star falls on one of the 5 fields where that account has the least pollen. So a Guiding helper collects somewhere else and stays out of the main’s field.'),
-      { h: L('Перед бустом', 'Before a boost') }, L('Заведи хелперов на сервер заранее и дай каждому улей. На сервере всего 6 мест.', 'Bring helpers to the server early and claim a hive for each. A server holds only 6 players.')],
-      ['pine', 'pepper', 'coconut', 'supreme-saturator', 'star-amulet']],
     'alt-grow': ['How to grow a helper', 'Как качать хелпера', L('Быстрый путь до 50 пчёл', 'A fast way to 50 bees'), ['egg', 'star-egg'], [
       { h: L('По шагам', 'Step by step') }, [
         L('Введи все [[codes]]: мёд и билеты дадут хороший старт.', 'Enter all [[codes]]: honey and tickets give a good start.'),
@@ -192,7 +180,7 @@ const ROOT_PAGES = {}, ROOTS = [];
     { id: 'mechanics', ru: L('Механики', 'Mechanics'), alias: 'обновление обнова новое', text: L('Новое в игре и история обновлений.', 'What is new in the game and the update history.'), c: ['#5fcdb3', '#1f7f6c', '#d3f3ea'], groups: [
       { id: 'mx-new', ru: L('Новое в игре', 'New in the game'), kind: 'root', items: ['mx-blooms', 'mx-combos', 'mx-anomalies', 'mx-runes', 'mx-golf'] }, { id: 'mx-log', ru: L('Обновления', 'Updates'), kind: 'root', items: ['up-2612', 'up-2611', 'up-2606', 'up-2604', 'up-2601', 'up-2712', 'up-2512'] }] },
     { id: 'helpers', ru: L('Хелпер-акки', 'Helper accounts'), alias: 'альт твинк хелпер помощник alt', text: L('Второй аккаунт, который помогает основе.', 'A second account that helps your main.'), c: ['#ffd447', '#b98305', '#ffeeb0'], groups: [
-      { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-gear', 'alt-where', 'alt-grow'] }] });
+      { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-grow'] }] });
   for (const g of ROOTS[1].groups) if (g.kind === 'sticker') g.items = STICKER_GROUPS[g.id];
 }
 const ROOT_ZONE = { id: 'roots', ru: LANG === 'en' ? 'Roots' : 'Корни', branches: ROOTS.map(b => b.id), text: LANG === 'en' ? 'Under the tree: hive guides, stickers, new mechanics and helper accounts.' : 'Под деревом: гайды по ульям, стикеры, новые механики и хелпер-акки.' };
