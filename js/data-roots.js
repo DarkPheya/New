@@ -32,21 +32,7 @@ const ROOT_PAGES = {}, ROOTS = [];
       ['p-stack', 'p-printer', 'sticker-seeker', 'pl-sticker', 's-sticker']]
   });
 
-  /* ---------- гибридный улей ---------- */
-  Object.assign(ROOT_PAGES, {
-    'hybrid-hive': ['Hybrid hive', 'Гибридный улей', L('Tadpole и Fuzzy в одном улье', 'Tadpole and Fuzzy in one hive'), ['bee', 'tadpole-bee'], [
-      L('Гибрид — улей, в котором смешаны синие и белые пчёлы. Tadpole пускают пузыри, ты их лопаешь и растёшь Pop Star, а Fuzzy опыляют поле, и цветы дают больше пыльцы. Так работают синий и белый бонусы одновременно.', 'A hybrid mixes blue and colourless bees. Tadpole bees blow bubbles, you pop them and grow Pop Star, while Fuzzy bees pollinate the field so the flowers give more pollen. The blue and white bonuses work at the same time.'),
-      { h: L('Примерный состав', 'Approximate composition') },
-      L('Числа примерные: это улей игрока с уровнем пчёл 17–20. Подгоняй под свой улей и свои поля.', 'The numbers are approximate: this is a player’s hive with bees at level 17–20. Adjust it to your own hive and fields.'),
-      { t: [[L('Пчёлы', 'Bees'), L('Сколько', 'Count'), L('Зачем', 'Why')], ['Tadpole Bee', L('около 30, две трети улья', 'about 30, two thirds of the hive'), L('пузыри и Pop Star', 'bubbles and Pop Star')], ['Fuzzy Bee', L('10–14, лучше gifted', '10–14, gifted if possible'), L('опыляют цветы', 'pollinate flowers')], [L('Photon, Festive и другие', 'Photon, Festive and others'), L('по 1–3', '1–3 each'), L('токены и подарки', 'tokens and gifts')]] },
-      { img: 'img/hives/hybrid-hive.webp', alt: L('Гибридный улей: Tadpole и Fuzzy', 'A hybrid hive: Tadpole and Fuzzy') },
-      { h: L('Как играть', 'How to play') },
-      [L('Собирай пыльцу на полях, где есть и синие, и белые цветы, например [[pine]].', 'Gather in fields that have both blue and white flowers, for example the [[pine]].'), L('Лопай пузыри от Tadpole и держи Pop Star на максимуме.', 'Pop the Tadpole bubbles and keep Pop Star at its maximum.'), L('Fuzzy лучше одарить (gifted) и довести до 20 уровня: опыление работает чаще.', 'Gift your Fuzzy bees and take them to level 20 if you can: they pollinate more often.')],
-      L('Гибрид не единственный вариант: есть красный, белый и синий улей, их гайды появятся в соседних колонках.', 'The hybrid is not the only option: there are red, white and blue hives too, their guides will appear in the neighbouring columns.')],
-      ['tadpole-bee', 'fuzzy-bee', 'photon-bee', 'festive-bee', 'pine']],
-  });
-
-  /* ---------- механики ---------- */
+/* ---------- механики ---------- */
   Object.assign(ROOT_PAGES, {
     'mx-blooms': ['Blooms', 'Blooms', L('Есть в игре с 25 декабря 2025 года', 'In the game since December 25, 2025'), flower, [
       L('Большие цветы на полях. Собери пыльцу вокруг цветка, он лопнет и разбросает лепестки. Лепестки дают мёд и усиление.', 'Big flowers on fields. Collect pollen around one, it pops and scatters petals. Petals give honey and a boost.'),
@@ -159,14 +145,20 @@ const ROOT_PAGES = {}, ROOTS = [];
       { h: L('Сколько брать', 'How many') }, { t: [[L('Улей основы', 'Main hive'), L('Хелперы', 'Helpers')], [L('Синий', 'Blue'), L('1–2 Tadpole, потом Guiding', '1–2 Tadpole, then a Guiding')], [L('Красный', 'Red'), L('1–3 Fuzzy с Guiding Star', '1–3 Fuzzy with Guiding Star')], [L('Белый', 'White'), L('2 Fuzzy с Guiding Star и 1–2 на Gumdrops', '2 Fuzzy with Guiding Star and 1–2 for Gumdrops')]] },
       { h: L('Когда начинать', 'When to start') }, L('Когда у основы уже 50 пчёл и хорошие вещи. Раньше выгоднее качать саму основу. И помни: много аккаунтов сразу грузят компьютер и сервер.', 'When your main already has 50 bees and good gear. Before that it pays more to grow the main itself. And remember: many accounts at once load your computer and the server.')],
       ['fuzzy-bee', 'tadpole-bee', 'star-amulet', 'i-gumdrops', 'hives']],
-    'alt-hive': ['Helper hive', 'Какой улей хелперу', L('Состав для Tadpole, Fuzzy и Guiding', 'Bees for Tadpole, Fuzzy and Guiding'), ['bee', 'tadpole-bee'], [
+    'alt-hive': ['Helper hive', 'Какой улей хелперу', L('Разновидности улья хелперу: Tadpole, Fuzzy, Guiding и гибрид', 'Helper hive varieties: Tadpole, Fuzzy, Guiding and the hybrid'), ['bee', 'tadpole-bee'], [
       L('Это примеры, которые советуют игроки. Начни с того, что есть, и меняй пчёл постепенно.', 'These are examples that players recommend. Start with what you have and swap bees over time.'),
+      L('Есть несколько разновидностей улья хелпера: синий на Tadpole, белый на Fuzzy, Guiding и смешанный (гибрид).', 'There are several varieties of helper hive: a blue one on Tadpole, a white one on Fuzzy, a Guiding one and a mixed (hybrid) one.'),
       { h: 'Tadpole' }, { t: [[L('Пчела', 'Bee'), L('Сколько', 'Count')], ['Tadpole Bee', L('всё, что осталось', 'the rest of the hive')], ['Fuzzy Bee', '6'], ['Buoyant Bee', '4'], ['Shocked Bee', '4'], ['Bucko Bee', '2'], ['Hasty, Stubborn, Rage, Ninja', L('по 1', '1 each')], ['Festive, Gummy, Digital', L('по 1; Digital если есть', '1 each; Digital if you have it')]] },
       L('Зачем они: Festive дарит подарки (Festive Gift), Gummy держит слизь на поле, чтобы работал и копился бонус Gummy Mask, Digital ставь, если она уже есть.', 'Why them: Festive hands out gifts (Festive Gift), Gummy keeps goo on the field so the Gummy Mask bonus works and stacks, and Digital goes in if you already have it.'),
       { h: 'Fuzzy' }, [L('Около 15 [[fuzzy-bee]], лучше gifted.', 'About 15 [[fuzzy-bee]], gifted if possible.'), L('8–10 [[buoyant-bee]] и 5–8 [[tadpole-bee]].', '8–10 [[buoyant-bee]] and 5–8 [[tadpole-bee]].'), L('По одной gifted [[hasty-bee]] и [[stubborn-bee]] ради бонуса улья, остальные места для [[shocked-bee]].', 'One gifted [[hasty-bee]] and [[stubborn-bee]] for the hive bonus, the rest [[shocked-bee]].'), L('Festive, Gummy и Digital — по одной, как в таблице выше. Bear Bee хелперу не нужен.', 'One Festive, Gummy and Digital each, as in the table above. A helper does not need a Bear Bee.')],
+      { h: L('Гибрид (смешанный)', 'Hybrid (mixed)') }, L('Гибрид — улей, в котором смешаны синие и белые пчёлы: Tadpole и Fuzzy в одном улье. Tadpole пускают пузыри, ты их лопаешь и растёшь Pop Star, а Fuzzy опыляют поле, и цветы дают больше пыльцы. Так работают синий и белый бонусы одновременно.', 'A hybrid mixes blue and colourless bees: Tadpole and Fuzzy in one hive. Tadpole bees blow bubbles, you pop them and grow Pop Star, while Fuzzy bees pollinate the field so the flowers give more pollen. The blue and white bonuses work at the same time.'),
+      { t: [[L('Пчёлы', 'Bees'), L('Сколько', 'Count'), L('Зачем', 'Why')], ['Tadpole Bee', L('около 30, две трети улья', 'about 30, two thirds of the hive'), L('пузыри и Pop Star', 'bubbles and Pop Star')], ['Fuzzy Bee', L('10–14, лучше gifted', '10–14, gifted if possible'), L('опыляют цветы', 'pollinate flowers')], [L('Photon, Festive и другие', 'Photon, Festive and others'), L('по 1–3', '1–3 each'), L('токены и подарки', 'tokens and gifts')]] },
+      L('Числа примерные: это улей игрока с уровнем пчёл 17–20. Подгоняй под свой улей и свои поля.', 'The numbers are approximate: this is a player’s hive with bees at level 17–20. Adjust it to your own hive and fields.'),
+      { img: 'img/hives/hybrid-hive.webp', alt: L('Гибридный улей: Tadpole и Fuzzy', 'A hybrid hive: Tadpole and Fuzzy') },
+      [L('Собирай пыльцу на полях, где есть и синие, и белые цветы, например [[pine]].', 'Gather in fields that have both blue and white flowers, for example the [[pine]].'), L('Лопай пузыри от Tadpole и держи Pop Star на максимуме.', 'Pop the Tadpole bubbles and keep Pop Star at its maximum.')],
       { h: 'Guiding' }, [L('Хватит примерно 40 пчёл.', 'About 40 bees are enough.'), L('Бери пчёл с токенами Boost и быстрых: звезда копится с токенов.', 'Take fast bees and bees with Boost tokens: the star charges from tokens.')],
       { h: L('Что ещё важно', 'Also important') }, [L('Мутации: сначала скорость и частота способностей, потом энергия.', 'Mutations: movespeed and ability rate first, then energy.'), L('Уровень 15 уже хорош. Fuzzy и Tadpole лучше довести до 20.', 'Level 15 is already good. Take Fuzzy and Tadpole to 20 if you can.'), L('Слишком много пыльцы хелперу вредит: рюкзак быстро полный, и он уходит с поля.', 'Too much pollen hurts a helper: the bag fills up fast and it leaves the field.')]],
-      ['tadpole-bee', 'fuzzy-bee', 'buoyant-bee', 'shocked-bee', 'festive-bee', 'gummy-bee', 'digital-bee', 'mutations']],
+      ['tadpole-bee', 'fuzzy-bee', 'buoyant-bee', 'shocked-bee', 'festive-bee', 'gummy-bee', 'digital-bee', 'pine', 'mutations']],
     'alt-grow': ['How to grow a helper', 'Как качать хелпера', L('Быстрый путь до 50 пчёл', 'A fast way to 50 bees'), ['egg', 'star-egg'], [
       { h: L('По шагам', 'Step by step') }, [
         L('Введи все [[codes]]: мёд и билеты дадут хороший старт.', 'Enter all [[codes]]: honey and tickets give a good start.'),
@@ -182,11 +174,11 @@ const ROOT_PAGES = {}, ROOTS = [];
 
   /* ---------- ветки корней ---------- */
   const soon = (r, e) => L(`${r} ещё пишется: пустые соты заполним позже.`, `${e} is being written: the empty cells will be filled in later.`);
-  const c = { red: ['#ffc9c0', '#b3261e', '#d8453a'], white: ['#ffffff', '#9aa7b0', '#e9eef1'], blue: ['#c9e3ff', '#1f56b0', '#3f86e0'], hybrid: ['#e7d6ff', '#6b3fb0', '#9a6ae0'] };
+  const c = { red: ['#ffc9c0', '#b3261e', '#d8453a'], white: ['#ffffff', '#9aa7b0', '#e9eef1'], blue: ['#c9e3ff', '#1f56b0', '#3f86e0'] };
   ROOTS.push(
-    { id: 'hive-guides', ru: L('Гайды по ульям', 'Hive guides'), text: L('Красный, белый, синий и гибридный улей от начала до топа. Цветные соты пока пустые, под будущие статьи; гибридный улей уже описан.', 'Red, white, blue and hybrid hives from start to top. The coloured cells are still empty places for future articles; the hybrid hive is already described.'), c: ['#ffd447', '#b98305'], steps: [L('Начало', 'Start'), L('Середина', 'Mid game'), L('Поздняя игра', 'Late game'), L('Топ улей', 'Top hive')], groups: [
-      { id: 'hg-red', ru: L('Красный улей', 'Red hive'), text: soon('Гайд', 'The guide'), c: c.red, items: [] }, { id: 'hg-white', ru: L('Белый улей', 'White hive'), text: soon('Гайд', 'The guide'), c: c.white, items: [] }, { id: 'hg-blue', ru: L('Синий улей', 'Blue hive'), text: soon('Гайд', 'The guide'), c: c.blue, items: [] },
-      { id: 'hg-hybrid', ru: L('Гибридный улей', 'Hybrid hive'), text: L('Tadpole и Fuzzy в одном улье: примерный состав топового улья.', 'Tadpole and Fuzzy in one hive: an approximate composition of a top hive.'), c: c.hybrid, items: ['hybrid-hive'] }] },
+    { id: 'hive-guides', ru: L('Гайды по ульям', 'Hive guides'), text: L('Красный, белый и синий улей от начала до топа. Пока тут пустые места под будущие статьи.', 'Red, white and blue hives from start to top. For now these are empty places for future articles.'), c: ['#ffd447', '#b98305'], steps: [L('Начало', 'Start'), L('Середина', 'Mid game'), L('Поздняя игра', 'Late game'), L('Топ улей', 'Top hive')], groups: [
+      { id: 'hg-red', ru: L('Красный улей', 'Red hive'), text: soon('Гайд', 'The guide'), c: c.red, items: [] }, { id: 'hg-white', ru: L('Белый улей', 'White hive'), text: soon('Гайд', 'The guide'), c: c.white, items: [] }, { id: 'hg-blue', ru: L('Синий улей', 'Blue hive'), text: soon('Гайд', 'The guide'), c: c.blue, items: [] }] },
+
     { id: 'stickers', ru: L('Стикеры', 'Stickers'), alias: 'наклейки стикер наклейка', text: L('Все стикеры, скины и ваучеры: бонус и где взять. Группы как ряды в альбоме игры.', 'All stickers, skins and vouchers: the bonus and where to get them. Groups follow the rows of the in-game sticker book.'), c: ['#f3a6c8', '#a8326c', '#fde3ee'], groups: [
       { id: 'sk-how', ru: L('Как работают', 'How they work'), kind: 'root', text: L('Альбом, стопка, принтер и где искать стикеры.', 'The sticker book, the stack, the printer and where to look for stickers.'), items: ['st-guide'] },
       { id: 'sk-hive', ru: L('Скины улья', 'Hive skins'), kind: 'sticker' }, { id: 'sk-cub', ru: L('Скины медвежат', 'Cub skins'), kind: 'sticker' },
