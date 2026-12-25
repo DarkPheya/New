@@ -1,6 +1,7 @@
 /* Рисует корни под деревом: землю, корни, купы и пустые соты гайдов. Зовёт build() из app.js, оттуда же pack, taper, hex, leafSvg.
    Места: nodes = таблички, groups = [x, y, размер, откуда идёт корень к купе]: точка [x, y]; 'axis' = точка над купей на центральном корне (телефон);
-   null = корня нет. hives = x трёх ульев, rows = y четырёх ступеней, step = x подписей ступеней, limbs = [кривая, толщина в начале, в конце],
+   null = корня нет. along = { группа: [номер ветви, t от, t до, размер] }: соты группы лежат по одной вдоль этой ветви (видны промежутки корня).
+   hives = x трёх ульев, rows = y четырёх ступеней, step = x подписей ступеней, limbs = [кривая, толщина в начале, в конце],
    hairs = [номер ветви, доля пути, dx, dy] боковые корешки, box = [x0, x1, y0, y1] всего вида корней, soil = y границ слоёв земли. */
 const ROOT_LAY = {
   wide: {
@@ -10,7 +11,8 @@ const ROOT_LAY = {
       'sk-bee': [-1500, 1200, .9, [-1762, 1000]], 'sk-bear': [-2000, 1220, .9, [-1766, 1000]], 'sk-mob': [-2430, 1180, .9, [-2310, 1050]], 'sk-animal': [-2760, 1230, .9, [-2950, 1100]], 'sk-sign': [-3250, 1200, .9, [-2975, 1080]],
       'sk-thing': [-1640, 1760, .9, [-1770, 1560]], 'sk-nature': [-2300, 1750, .9, [-2310, 1560]], 'sk-leaf': [-2760, 1780, .9, [-2940, 1600]], 'sk-fungus': [-3160, 1760, .9, [-2975, 1600]], 'sk-game': [-3520, 1750, .9, [-3700, 1620]],
       'sk-tool': [-1500, 2300, .9, [-1765, 2120]], 'sk-mas': [-1960, 2320, .9, [-1770, 2120]], 'sk-art': [-2460, 2300, .9, [-2310, 2150]], 'sk-deco': [-2990, 2300, .9, [-2975, 2120]], 'sk-star': [-3500, 2300, 1, [-3700, 2150]],
-      'mx-new': [1440, 860, 1.4], 'mx-log': [2560, 440, 1.25, null], 'alt-all': [2740, 1230, 1.4] },
+      'mx-new': [1440, 860, 1.4], 'alt-all': [2740, 1230, 1.4] },
+    along: { 'mx-log': [9, .2, .8, 1.1] },
     more: [1960, 1300, 1.3], hives: { 'hg-red': -660, 'hg-white': 0, 'hg-blue': 660 }, sign: 365, rows: [540, 820, 1100, 1380], step: -810, end: 2600,
     box: [-4150, 3450, -40, 2600], soil: [50, 680, 1200, 1800],
     limbs: [[[-20, 165, -850, 150, -1720, 385], 170, 84], [[20, 165, 850, 150, 1640, 385], 170, 84], [[1640, 385, 2150, 450, 2320, 850], 70, 56], [[2320, 830, 2600, 780, 3090, 860], 34, 6],
@@ -27,7 +29,8 @@ const ROOT_LAY = {
       'sk-nature': [-760, 5050, .8, 'axis'], 'sk-leaf': [0, 5050, .8, null], 'sk-fungus': [760, 5050, .8, 'axis'],
       'sk-game': [-760, 5614, .8, 'axis'], 'sk-tool': [0, 5614, .8, null], 'sk-mas': [760, 5614, .8, 'axis'],
       'sk-art': [-760, 6140, .8, 'axis'], 'sk-deco': [0, 6140, .8, null], 'sk-star': [760, 6140, .8, 'axis'],
-      'mx-new': [-590, 7010, 1.4], 'mx-log': [590, 7010, 1.3, null], 'alt-all': [-560, 7740, 1.4] },
+      'mx-new': [-590, 7010, 1.4], 'alt-all': [-560, 7740, 1.4] },
+    along: { 'mx-log': [7, .3, .95, 1] },
     more: [590, 7740, 1.3], hives: { 'hg-red': -800, 'hg-white': -90, 'hg-blue': 620 }, sign: 430, rows: [720, 1070, 1420, 1770], step: null, end: 8020,
     box: [-1300, 1300, -260, 8100], soil: [50, 1000, 2300, 4200],
     limbs: [[[-20, 165, -1130, 150, -1080, 1000], 130, 90], [[-1080, 1000, -1060, 2050, -60, 2130], 90, 74], [[20, 165, 1160, 150, 1200, 1100], 130, 100], [[1200, 1100, 1230, 4000, 1220, 6200], 100, 84], [[1220, 6200, 1100, 6500, 60, 6650], 84, 70],
@@ -50,6 +53,16 @@ function drawRoots(tall, n) {
     const wrap = h => `<g transform="translate(${gx} ${gy})"><g class="clump" style="--i:${n}">${h}</g></g>`;
     backs += wrap(back); cells += wrap(front); n++;
     names += `<text class="gl" ${go ? `data-go="${go}"` : ''} x="${gx}" y="${(gy + (top - 68) * s).toFixed()}">${name}</text>`;
+    return b;
+  };
+
+  const row = (pts, s, name, go, cell) => { // соты по одной вдоль корня, между ними виден корень
+    let front = ''; const b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
+    pts.forEach((pt, i) => { front += cell(i, pt[0], pt[1]); b.x0 = Math.min(b.x0, pt[0] - 66 * s); b.x1 = Math.max(b.x1, pt[0] + 66 * s); b.y0 = Math.min(b.y0, pt[1] - 115 * s); b.y1 = Math.max(b.y1, pt[1] + 70 * s); });
+    const xs = pts.map(p => p[0]), mx = (Math.min(...xs) + Math.max(...xs)) / 2, top = Math.min(...pts.map(p => p[1]));
+    b.x0 = Math.min(b.x0, mx - name.length * 16); b.x1 = Math.max(b.x1, mx + name.length * 16);
+    cells += `<g class="clump" style="--i:${n}">${front}</g>`; n++;
+    names += `<text class="gl" ${go ? `data-go="${go}"` : ''} x="${mx.toFixed()}" y="${(top - 68 * s).toFixed()}">${name}</text>`;
     return b;
   };
 
@@ -78,9 +91,15 @@ function drawRoots(tall, n) {
     const [nx, ny] = G.nodes[b.id];
     b.box = { x0: nx - 200, x1: nx + 200, y0: ny - 60, y1: ny + 60 };
     for (const g of b.groups) {
-      const [gx, gy, s, from] = G.groups[g.id], ids = g.items, f = from === 'axis' ? [0, gy - 130] : from === null ? null : from || [nx, ny];
+      const ids = g.items, al = G.along && G.along[g.id];
+      if (al) { // соты по одной вдоль ветви, по порядку от дерева
+        const [li, t0, t1, s] = al, pts = ids.map((_, i) => at(G.limbs[li][0], t0 + (t1 - t0) * (ids.length > 1 ? i / (ids.length - 1) : .5)));
+        g.box = row(pts, s, g.ru, '#/g/' + g.id, (i, x, y) => { const p = PAGES[ids[i]]; p.x = x; p.y = y; return leafSvg(p, x, y, s); });
+      } else {
+      const [gx, gy, s, from] = G.groups[g.id], f = from === 'axis' ? [0, gy - 130] : from === null ? null : from || [nx, ny];
       if (f) limb([f[0], f[1], (f[0] + gx) / 2 + (gx < f[0] ? -40 : 40), (f[1] + gy) / 2 + 20, gx, gy], 44, 14);
       g.box = clump(gx, gy, s, g.ru, '#/g/' + g.id, b.c[1], ids.length, (i, x, y) => { const p = PAGES[ids[i]]; p.x = gx + x; p.y = gy + y; return leafSvg(p, x, y, s); });
+      }
       for (const k of ['x0', 'y0']) b.box[k] = Math.min(b.box[k], g.box[k]); for (const k of ['x1', 'y1']) b.box[k] = Math.max(b.box[k], g.box[k]);
     }
     sign(b.id, nx, ny, b.ru, b.c[0], 'b', true);
