@@ -546,7 +546,7 @@ const closePanel = () => { const id = location.hash.split('/')[2], p = PAGES[id]
 const leafCam = p => { const v = view(), k = wideP() ? Math.min(1.7, Math.max(1.25, cam.k)) : 1.1; return { k, x: p.x - (v.x + v.w / 2 - innerWidth / 2) / k, y: p.y - (v.y + v.h / 2 - innerHeight / 2) / k }; };
 
 /* ---------- адреса ---------- */
-const SITE = t('Пчелодерево');
+const SITE = t('Пчелиное дерево');
 const cellOf = p => world.querySelector(`[data-id="${p.id}"]`);
 function route(first) {
   const [, kind, id] = location.hash.split('/'), p = PAGES[id], spot = { g: GROUPS, b: BRANCH, z: ZONE }[kind]?.[id];
@@ -569,7 +569,7 @@ function route(first) {
     document.title = `${spot.ru}: ${SITE}`;
     return fly(fit(spot.box, kind === 'g' && wideP() ? 1.75 : 1.5), now);
   }
-  document.title = t('Пчелодерево: вики по Bee Swarm Simulator');
+  document.title = t('Пчелиное дерево: вики по Bee Swarm Simulator');
   fly(fit(box), now);
 }
 addEventListener('hashchange', route);
@@ -605,7 +605,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
 /* ---------- обучение ---------- */
 const tour = $('#tour'), card = $('#card'), hole = $('#hole');
 const LESSON = [
-  { h: 'Привет! Это Пчелодерево', p: 'Здесь собрано всё по Bee Swarm Simulator, и каждая тема растёт в своём углу дерева. Покажу, где что искать. Это займёт минуту.' },
+  { h: 'Привет! Это Пчелиное дерево', p: 'Здесь собрано всё по Bee Swarm Simulator, и каждая тема растёт в своём углу дерева. Покажу, где что искать. Это займёт минуту.' },
   { zone: 'start', h: 'Новичку', p: 'Первый раз в игре? Начни отсюда: первые шаги, ворота, промокоды, крафт и обмен.' },
   { zone: 'bees-all', h: 'Жёлтый угол: пчёлы', p: 'Все 46 пчёл по редкостям: способности, любимые поля и бонусы. Рядом яйца, из которых они вылупляются.' },
   { zone: 'beings', h: 'Макушка: мобы и медведи', p: 'Мобы и боссы: где живут, сколько у них здоровья и когда возвращаются. Медведи дают квесты.' },
