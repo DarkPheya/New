@@ -47,7 +47,7 @@ for (const b of ALL) {
 const colorOf = p => ({
   bee: () => RARITIES[p.d[2]].color, field: () => FCOL[p.d[2]], mob: () => '#b4c6cf', bear: () => '#e3c296',
   tool: () => '#f7cf52', bag: () => '#f7cf52', egg: () => '#fff3c4', guide: () => '#ffffff',
-  wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => p.group.branch.zone.id === 'roots' ? p.group.branch.c[2] : '#cabdf0', sticker: () => '#fde3ee', root: () => p.group.branch.c[2] })[p.kind]();
+  wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => p.group.branch.zone.id === 'roots' ? p.group.branch.c[2] : '#cabdf0', sticker: () => '#fde3ee', root: () => p.group.c ? p.group.c[0] : p.group.branch.c[2] })[p.kind](); // страница в цветной соте гайда берёт цвет своей колонки
 const href = p => `#/${p.kind}/${p.id}`;
 const iconOf = (kind, id) => {
   const own = kind === 'root' && ROOT_PAGES[id][3]; // рисунок страницы корней или чужая картинка [вид, id]
@@ -333,7 +333,7 @@ const sec = (h, html) => html ? `<h3>${h}</h3>${html}` : '';
 const secChips = (h, ids) => sec(h, ids.length ? chips(ids) : '');
 const shopOf = s => PAGES[s] ? link(s) : SHOP_ID[s] ? link(SHOP_ID[s]) : s;
 const recipes = () => Object.keys(ITEMS).filter(i => ITEMS[i][3]).map(i => `<h4>${link(i)}</h4>${parts(ITEMS[i][3])}`).join('');
-const blocks = a => a.map(x => typeof x === 'string' ? `<p>${x}</p>` : Array.isArray(x) ? list(x) : x.h ? `<h3>${x.h}</h3>` : x.t ? table(x.t) : recipes()).join('');
+const blocks = a => a.map(x => typeof x === 'string' ? `<p>${x}</p>` : Array.isArray(x) ? list(x) : x.h ? `<h3>${x.h}</h3>` : x.t ? table(x.t) : x.img ? `<a class="shot" href="${x.img}" target="_blank" rel="noopener"><img src="${x.img}" alt="${x.alt || ''}"></a>` : recipes()).join('');
 
 /* обратные ссылки: куда уходит предмет и что продаёт магазин */
 const USED = {}, GOODS = {};
@@ -555,7 +555,7 @@ const LESSON = [
   { zone: 'world', h: 'Бирюзовый угол: локации', p: 'Поля, магазины, машины и события. На каждой странице написано, где это и что нужно для входа.' },
   { zone: 'outfit', h: 'Оранжевый угол: снаряжение', p: 'Инструменты, рюкзаки, маски, амулеты и экипировка пчёл: цены, материалы и бонусы.' },
   { zone: 'stuff', h: 'Розовый угол: предметы', p: 'Угощения, крафт, билеты и плантаторы. Видно, где взять предмет и на что он пойдёт.' },
-  { roots: 1, h: 'Под землёй: корни', p: 'Внизу стикеры, новые механики, обновления и хелпер-акки. Там же растут гайды на красный, белый и синий улей. Сюда ведёт кнопка «Корни».' },
+  { roots: 1, h: 'Под землёй: корни', p: 'Внизу стикеры, механики, обновления и хелпер-акки. Там же растут гайды на красный, белый, синий и гибридный улей. Сюда ведёт кнопка «Корни».' },
   { leaf: 'tadpole-bee', h: 'Сота это страница', p: 'Нажми на соту, и откроется статья. Дерево можно тянуть и приближать, а табличка сразу переносит к своей ветке.' },
   { el: '#search-btn', h: 'Поиск', p: 'Знаешь, что ищешь? Пиши название на русском или английском.' },
   { el: '#modes', h: 'Язык', p: 'Кнопка «Рус / Англ» переключает язык сайта: русский или английский.' },
