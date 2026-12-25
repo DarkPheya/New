@@ -39,7 +39,7 @@ for (const b of ALL) {
   for (const g of b.groups) {
     GROUPS[g.id] = Object.assign(g, { branch: b });
     g.items.forEach((id, i) => {
-      const kind = ROOT_PAGES[id] ? 'root' : g.kind, d = DATA[kind][id];
+      const kind = ROOT_PAGES[id] ? 'root' : g.kinds?.[id] || g.kind, d = DATA[kind][id]; // kinds: чужая страница в купе корней (грибы в «Механиках»)
       PAGES[id] = { id, kind, group: g, i, en: d[0], ru: d[1], d, name: en || g.kind === 'guide' ? d[0] : d[1] };
     });
   }
@@ -47,7 +47,7 @@ for (const b of ALL) {
 const colorOf = p => ({
   bee: () => RARITIES[p.d[2]].color, field: () => FCOL[p.d[2]], mob: () => '#b4c6cf', bear: () => '#e3c296',
   tool: () => '#f7cf52', bag: () => '#f7cf52', egg: () => '#fff3c4', guide: () => '#ffffff',
-  wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => '#cabdf0', sticker: () => '#fde3ee', root: () => p.group.branch.c[2] })[p.kind]();
+  wear: () => '#ffcf9e', amulet: () => '#e9d5ff', beequip: () => '#ffd3e2', item: () => '#d8f0b8', planter: () => '#e8c79c', nectar: () => '#f6f1e6', place: () => '#bfe6ee', event: () => p.group.branch.zone.id === 'roots' ? p.group.branch.c[2] : '#cabdf0', sticker: () => '#fde3ee', root: () => p.group.branch.c[2] })[p.kind]();
 const href = p => `#/${p.kind}/${p.id}`;
 const iconOf = (kind, id) => {
   const own = kind === 'root' && ROOT_PAGES[id][3]; // рисунок страницы корней или чужая картинка [вид, id]
