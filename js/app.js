@@ -1,6 +1,6 @@
 /* Дерево, камера, статьи и поиск */
 const $ = (s, r = document) => r.querySelector(s);
-const tree = $('#tree'), world = $('#world'), panel = $('#panel'), tip = $('#tip'), cap = $('#cap');
+const tree = $('#tree'), world = $('#world'), panel = $('#panel'), tip = $('#tip'), soonDlg = $('#soon');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const DATA = { bee: BEES, field: FIELDS, mob: MOBS, bear: BEARS, tool: TOOLS, bag: BAGS, egg: EGGS, guide: GUIDES, wear: WEAR, amulet: AMULETS, beequip: BEEQUIPS, item: ITEMS, planter: PLANTERS, nectar: NECTARS, place: PLACES, event: EVENTS };
 const PLOT = { w: '#f4f4ef', r: '#ef4a36', b: '#3b8ed1' };
@@ -225,7 +225,7 @@ let cam = { x: 0, y: -700, k: .5 }, raf = 0, signS = 0;
 const wideP = () => innerWidth > 760;
 function view() { // свободная часть экрана
   const open = !panel.hidden, w = innerWidth, h = innerHeight;
-  if (!open) { const top = !wideP() ? 118 : 72, low = Math.max(innerHeight - (cap.getBoundingClientRect().top || innerHeight), 60) + 6; return { x: 0, y: top, w, h: h - top - low }; }
+  if (!open) { const top = !wideP() ? 118 : 72, low = Math.max(innerHeight - $('footer').getBoundingClientRect().top, 0) + 62; return { x: 0, y: top, w, h: h - top - low }; }
   return wideP() ? { x: 0, y: 80, w: w - panel.offsetWidth, h: h - 130 } : { x: 0, y: 54, w, h: h * .27 - 54 };
 }
 function draw() {
@@ -316,8 +316,9 @@ addEventListener('pointerup', up); addEventListener('pointercancel', up);
 tree.addEventListener('dragstart', e => e.preventDefault());
 tree.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * (e.deltaMode ? .05 : e.ctrlKey ? .01 : .0016)), e.clientX, e.clientY); }, { passive: false });
 tree.addEventListener('click', e => {
-  const leaf = e.target.closest('.leaf'), go = e.target.closest('[data-go]');
+  const leaf = e.target.closest('.leaf'), go = e.target.closest('[data-go]'), soon = e.target.closest('[data-soon]');
   if (moved > 6 && e.detail) return e.preventDefault();
+  if (soon) { e.preventDefault(); return openSoon(soon.dataset.soon); }
   if (go) return void (location.hash === go.dataset.go ? route() : location.hash = go.dataset.go);
   if (!leaf) { if (!panel.hidden) closePanel(); return; } // клик по пустому месту закрывает статью
   e.preventDefault();
@@ -325,7 +326,14 @@ tree.addEventListener('click', e => {
   const to = small ? '#/g/' + p.group.id : href(p);
   location.hash === to ? route() : location.hash = to;
 });
-tree.addEventListener('keydown', e => { const g = e.target.closest('[data-go]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = g.dataset.go; } });
+tree.addEventListener('keydown', e => { const g = e.target.closest('[data-go],[data-soon]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (g.dataset.soon) return openSoon(g.dataset.soon); location.hash = g.dataset.go; } });
+const openSoon = id => { // пустые гайды по ульям: корни ещё не проросли
+  const g = GROUPS[id]; if (!g || !soonDlg) return;
+  $('#s-head').textContent = t('Корни ещё не проросли');
+  $('#soon p').textContent = t('Гайд «%» ещё пишется. Пока здесь только силуэт: статья появится позже.').replace('%', g.ru);
+  soonDlg.showModal();
+};
+if (soonDlg) { soonDlg.onclick = e => { if (e.target === soonDlg) soonDlg.close(); }; $('#soon button').onclick = () => soonDlg.close(); }
 tree.addEventListener('focusin', e => {
   if (!e.target.matches(':focus-visible')) return;
   const r = e.target.getBoundingClientRect(), v = view();
@@ -333,7 +341,10 @@ tree.addEventListener('focusin', e => {
 });
 tree.addEventListener('pointermove', e => {
   if (e.pointerType === 'touch' || ptr.size) return;
-  const l = e.target.closest('.leaf'); tip.classList.toggle('show', !!l); if (!l) return;
+  const l = e.target.closest('.leaf'), s = e.target.closest('.sign[data-go]'); // подсказка: имя соты или описание ветки
+  tip.classList.toggle('show', !!(l || s));
+  if (s) { const [, k, id] = s.dataset.go.split('/'), sp = { g: GROUPS, b: BRANCH, z: ZONE }[k]?.[id]; tip.textContent = sp?.text || sp?.ru || ''; return; }
+  if (!l) return;
   const p = PAGES[l.dataset.id]; tip.textContent = p.name === p.en ? p.en : `${p.name} (${p.en})`;
   tip.style.transform = `translate(${Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 8)}px,${e.clientY + 18}px)`;
 });
@@ -521,9 +532,6 @@ const closePanel = () => { const id = location.hash.split('/')[2], p = PAGES[id]
 const leafCam = p => { const v = view(), k = wideP() ? Math.min(1.7, Math.max(1.25, cam.k)) : 1.1; return { k, x: p.x - (v.x + v.w / 2 - innerWidth / 2) / k, y: p.y - (v.y + v.h / 2 - innerHeight / 2) / k }; };
 
 /* ---------- адреса ---------- */
-function caption(head, text, prev, next) {
-  cap.innerHTML = `${prev ? `<a href="${prev[0]}" aria-label="${t('Назад')}: ${prev[1]}">←</a>` : ''}<p><b>${head}</b> ${text || ''}</p>${next ? `<a href="${next[0]}" aria-label="${t('Дальше')}: ${next[1]}">→</a>` : ''}`;
-}
 const SITE = t('Пчелодерево');
 const cellOf = p => world.querySelector(`[data-id="${p.id}"]`);
 function route(first) {
@@ -534,22 +542,20 @@ function route(first) {
   world.querySelectorAll('.on').forEach(e => { e.classList.remove('on'); e.removeAttribute('aria-current'); });
   const now = first === true;
   if (p && p.kind === kind) {
-    const was = !panel.hidden; article(p); panel.hidden = false; panel.scrollTop = 0; cap.hidden = true;
+    const was = !panel.hidden; article(p); panel.hidden = false; panel.scrollTop = 0;
     if (!was) { panel.style.animation = 'none'; panel.offsetWidth; panel.style.animation = ''; }
     const l = cellOf(p); l.classList.add('on'); l.setAttribute('aria-current', 'page');
     document.title = `${p.name}: ${SITE}`; if (!now) panel.focus({ preventScroll: true });
     return fly(leafCam(p), now);
   }
   const back = !panel.hidden && document.activeElement && panel.contains(document.activeElement);
-  panel.hidden = true; cap.hidden = false; if (back) tree.focus?.();
+  panel.hidden = true; if (back) tree.focus?.();
   if (spot) {
     const all = kind === 'g' ? ALL.flatMap(b => b.groups) : kind === 'b' ? ALL : AREAS, i = all.indexOf(spot), to = q => q && [`#/${kind}/${q.id}`, q.ru];
     document.title = `${spot.ru}: ${SITE}`;
-    caption(dual(spot.ru) + '.', spot.text || spot.branch.text, to(all[i - 1]), to(all[i + 1]));
     return fly(fit(spot.box, kind === 'g' && wideP() ? 1.75 : 1.5), now);
   }
   document.title = t('Пчелодерево: вики по Bee Swarm Simulator');
-  caption(`${t('Страниц на дереве')}: ${Object.keys(PAGES).length}.`, t(wideP() ? 'Нажми на соту, чтобы открыть статью, или на табличку, чтобы приблизить ветку.' : 'Нажми на табличку, чтобы приблизить.') + ` <a class="down" href="#/z/roots">${t('Корни')} ↓</a>`);
   fly(fit(box), now);
 }
 addEventListener('hashchange', route);

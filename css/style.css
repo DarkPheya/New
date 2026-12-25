@@ -48,6 +48,16 @@ a{color:var(--link)}
 .rs text{fill:var(--ink)}
 .rs:hover rect{stroke-width:7}
 .empty{stroke:var(--ink);stroke-width:3.5}
+.lock{stroke:#7d5a3c;cursor:pointer} /* гайды по ульям: тёмный силуэт до выхода статьи */
+.lock:hover{stroke:#c4956a}
+.sign.locked text{fill:#f3e3cf}
+.step.dim{fill:#9a7454}
+#soon{border:0;border-radius:18px;padding:18px 20px 20px;background:#fff;color:var(--ink);width:min(360px,calc(100% - 32px));box-shadow:0 12px 0 rgba(0,0,0,.25)}
+#soon::backdrop{background:#0d1820;opacity:.75}
+#soon h2{font:400 23px/1.15 var(--head);margin:0 0 10px}
+#soon p{margin:0 0 16px}
+#soon button{min-height:44px;border-radius:12px;padding:0 18px;border:3px solid var(--ink);background:var(--honey);font-weight:650}
+#soon button:hover{background:#ffdb4d}
 .dash{fill:#fff;fill-opacity:.2;stroke:#fff;stroke-dasharray:9 7}
 .vfar .under .gl{display:block;font-size:calc(11.5px*var(--k))}
 @media (max-width:760px){.vfar .under .gl{display:none}} /* на телефоне купы корней стоят тесно: названия видны только при приближении */
@@ -78,15 +88,6 @@ header>*{pointer-events:auto}
 .zoom button:hover{background:#fff6cf}
 footer{position:fixed;left:0;right:0;bottom:0;padding:9px 22px;font-size:13px;color:#fff;background:#2f6b2a}
 footer a{color:#fff}
-#cap{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);max-width:min(620px,calc(100% - 520px));display:flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:12px;min-height:46px;padding:0 6px}
-#cap[hidden]{display:none}
-#cap p{margin:0;padding:8px 10px;font-size:15px;line-height:1.35}
-#cap b{font-weight:650}
-#cap a{display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--ink);text-decoration:none;font-size:22px;border-radius:8px}
-#cap a:hover{background:#fff6cf}
-#cap .down{display:inline;font-size:inherit;color:var(--link);font-weight:650;white-space:nowrap;text-decoration:underline;padding:10px 4px}
-@media (min-width:1101px){#cap .down{display:none}#cap{max-width:min(620px,calc(100% - 720px))}}
-@media (max-width:1100px){#z-root{display:none}}
 #tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:500;opacity:0;white-space:nowrap}
 #tip.show{opacity:1}
 
@@ -208,16 +209,15 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
   .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   footer{font-size:12px;padding:6px 14px calc(6px + env(safe-area-inset-bottom));line-height:1.35}
   .zoom{right:14px;left:auto;bottom:auto;top:120px}
-  #cap{max-width:none;left:14px;right:14px;bottom:62px;transform:none}
-  #cap p{flex:1;font-size:14px}
-  #z-in,#z-out,.home .zoom,.read .zoom,.read .logo{display:none}
+  .home .zoom{top:auto;bottom:62px} /* дома «Корни» стоит внизу справа, где была плашка */
+  #z-in,#z-out,.home .zoom #z-fit,.read .zoom,.read .logo{display:none} /* на телефоне дома остаётся кнопка «Корни» */
   #panel{top:27dvh;width:100%;border-left:0;border-top:4px solid var(--ink);border-radius:20px 20px 0 0}
   .top{padding:14px 16px 16px}.body{padding:18px 16px 40px}
   .id svg{width:88px;height:88px}.id{gap:14px}.id h2{font-size:25px}
   .body .odds li{grid-template-columns:104px 1fr 62px}
   @keyframes slide{from{transform:translateY(60px);opacity:0}}
 }
-@media (max-height:500px) and (min-width:761px){.home #cap{display:none}.logo span{display:none}.zoom{bottom:44px}}
+@media (max-height:500px) and (min-width:761px){.logo span{display:none}.zoom{bottom:44px}}
 @media (max-width:385px){.seg button{padding:0 7px;font-size:14px}}
 
 /* скрин места в статье */

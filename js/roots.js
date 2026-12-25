@@ -42,7 +42,7 @@ function drawRoots(tall, n) {
   const G = ROOT_LAY[tall ? 'tall' : 'wide'], bark = '#8a5629', SOIL = ['#64412a', '#553522', '#46291a', '#382013'];
   let limbs = '', backs = '', cells = '', names = '', signs = '';
   const limb = (p, a, b, c = bark) => { limbs += `<path d="${taper(p, a, b, 60)}" fill="${c}"/>`; };
-  const sign = (id, x, y, s, fill, kind, big) => { const w = s.length * (big ? 20.5 : 19.5) + (big ? 60 : 44), h = big ? 32 : 28; signs += `<g class="sign ${big ? 'zs' : 'rs'}" role="link" tabindex="0" data-go="#/${kind}/${id}" transform="translate(${x} ${y})" aria-label="${s}"><g class="sg"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h * 2}" rx="12" style="fill:${fill}"/><text>${s}</text></g></g>`; };
+  const sign = (id, x, y, s, fill, kind, big, soon) => { const w = s.length * (big ? 20.5 : 19.5) + (big ? 60 : 44), h = big ? 32 : 28; signs += `<g class="sign ${big ? 'zs' : 'rs'}${soon ? ' locked' : ''}" role="link" tabindex="0" ${soon ? `data-soon="${soon}"` : `data-go="#/${kind}/${id}"`} transform="translate(${x} ${y})" aria-label="${s}"><g class="sg"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h * 2}" rx="12" style="fill:${fill}"/><text>${s}</text></g></g>`; };
   const clump = (gx, gy, s, name, go, c, count, cell) => { // купа сот; cell(i, x, y) рисует одну
     const spots = pack(count, tall), b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; let back = '', top = 1e9, front = '';
     spots.forEach((p, i) => {
@@ -69,21 +69,22 @@ function drawRoots(tall, n) {
   for (const l of G.limbs) limb(...l);
   for (const [i, u, dx, dy] of G.hairs) { const [x, y] = at(G.limbs[i][0], u); limb([x, y + 18, x + dx * .7, y + 18 + dy * .25, x + dx, y + 18 + dy], 26, 3); }
 
-  /* гайды: ствол уходит вниз тремя цветными корнями, соты пока пустые */
+  /* гайды: ствол уходит вниз тремя корнями-силуэтами, статьи ещё пишутся */
+  const SIL = { ring: '#6e4b30', cell: '#2b1710', root: '#4a2a18', root2: '#5a3620', sign: '#4e2e1b' }; // тёмный силуэт
   const hives = ROOTS[0], [hx, hy] = G.nodes[hives.id], last = G.rows[3] + 90;
   limb([0, 40, 0, 120, hx, hy + 40], tall ? 150 : 200, 150);
   for (const g of hives.groups) {
-    const x = G.hives[g.id], [light, dark, main] = g.c, p = [hx, hy, x * 1.12, hy + (tall ? 60 : -60), x, last];
-    limb(p, 100, 34, dark); limb(p, 72, 18, main);
-    for (const [dx, dy] of [[-75, 165], [85, 155], [5, 185]]) limb([x, last - 50, x + dx * .6, last + 40, x + dx, last - 50 + dy], 26, 3, main);
+    const x = G.hives[g.id], p = [hx, hy, x * 1.12, hy + (tall ? 60 : -60), x, last];
+    limb(p, 100, 34, SIL.root); limb(p, 72, 18, SIL.root2);
+    for (const [dx, dy] of [[-75, 165], [85, 155], [5, 185]]) limb([x, last - 50, x + dx * .6, last + 40, x + dx, last - 50 + dy], 26, 3, SIL.root2);
     for (const y of G.rows) {
-      backs += `<path d="${hex(x, y, 116)}" fill="${dark}"/>`; cells += `<path class="empty" d="${hex(x, y, 92)}" fill="${light}"/>`;
-      for (const [dx, dy] of [[168, -42], [263, -42], [215, 42]]) { backs += `<path d="${hex(x + dx, y + dy, 62)}" fill="${dark}"/>`; cells += `<path class="empty" d="${hex(x + dx, y + dy, 45)}" fill="${light}"/>`; }
+      backs += `<path d="${hex(x, y, 116)}" fill="${SIL.ring}"/>`; cells += `<path class="empty lock" data-soon="${g.id}" d="${hex(x, y, 92)}" fill="${SIL.cell}"/>`;
+      for (const [dx, dy] of [[168, -42], [263, -42], [215, 42]]) { backs += `<path d="${hex(x + dx, y + dy, 62)}" fill="${SIL.ring}"/>`; cells += `<path class="empty lock" data-soon="${g.id}" d="${hex(x + dx, y + dy, 45)}" fill="${SIL.cell}"/>`; }
     }
-    sign(g.id, x, G.sign, tall ? g.ru.split(' ')[0] : g.ru, main, 'g');
+    sign(g.id, x, G.sign, tall ? g.ru.split(' ')[0] : g.ru, SIL.sign, 'g', false, g.id);
     g.box = { x0: x - 150, x1: x + 350, y0: G.sign - 70, y1: last + 60 };
   }
-  hives.steps.forEach((s, i) => { names += tall ? `<text class="step" x="-20" y="${G.rows[i] - 132}" style="font-size:56px">${s}</text>` : `<text class="step" x="${G.step}" y="${G.rows[i] + 14}" text-anchor="end">${s}</text>`; });
+  hives.steps.forEach((s, i) => { names += tall ? `<text class="step dim" x="-20" y="${G.rows[i] - 132}" style="font-size:56px">${s}</text>` : `<text class="step dim" x="${G.step}" y="${G.rows[i] + 14}" text-anchor="end">${s}</text>`; });
   hives.box = { x0: Math.min(...hives.groups.map(g => g.box.x0)) - (tall ? 0 : 300), x1: Math.max(...hives.groups.map(g => g.box.x1)), y0: hy - 90, y1: last + 60 };
 
   /* стикеры, механики, хелперы */

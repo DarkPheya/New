@@ -1822,5 +1822,8 @@ const EN = {
 "Все группы стикеров": "All sticker groups",
 "Ветка «Стикеры» на карте": "The “Stickers” branch on the map",
 "Кнопка «Рус / Англ» переключает язык сайта: русский или английский.": "The “Рус / Eng” button switches the site language: Russian or English.",
-"Внизу стикеры, механики, обновления, хелпер-акки и корень Beesmas. Там же растут гайды на красный, белый и синий улей. Сюда ведёт кнопка «Корни».": "Below are stickers, mechanics, updates, helper accounts and the Beesmas root. The red, white and blue hive guides grow there too. The “Roots” button leads here."
+"Внизу стикеры, механики, обновления, хелпер-акки и корень Beesmas. Там же растут гайды на красный, белый и синий улей. Сюда ведёт кнопка «Корни».": "Below are stickers, mechanics, updates, helper accounts and the Beesmas root. The red, white and blue hive guides grow there too. The “Roots” button leads here.",
+"Понятно": "Got it",
+"Корни ещё не проросли": "The roots have not grown yet",
+"Гайд «%» ещё пишется. Пока здесь только силуэт: статья появится позже.": "The “%” guide is still being written. For now there is only a silhouette: the article will appear later."
 };
