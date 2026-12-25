@@ -29,8 +29,7 @@ const ROOT_PAGES = {}, ROOTS = [];
         L('В начале 16 мест. Каждое расширение даёт ещё 8: первое стоит 20 билетов, дальше дороже, до 1000. Всего бывает 400 мест.', 'You start with 16 slots. Each upgrade adds 8: the first costs 20 tickets, the price rises to 1,000. The limit is 400 slots.'),
         L('Если места нет, стикер ждёт во входящих 48 часов, а потом пропадает.', 'If the book is full, a sticker waits in the inbox for 48 hours, then disappears.'),
         L('На улей помещается 50 стикеров.', 'Up to 50 stickers fit on a hive.')]],
-      ['p-stack', 'p-printer', 'sticker-seeker', 'pl-sticker', 's-sticker']],
-    'st-more': ['All other stickers', 'Все остальные стикеры', L(`${STICKER_GROUPS['sk-rest'].length} штук, по темам`, `${STICKER_GROUPS['sk-rest'].length} stickers by theme`), '', [], []],
+      ['p-stack', 'p-printer', 'sticker-seeker', 'pl-sticker', 's-sticker']]
   });
 
   /* ---------- механики ---------- */
@@ -184,17 +183,17 @@ const ROOT_PAGES = {}, ROOTS = [];
   ROOTS.push(
     { id: 'hive-guides', ru: L('Гайды по ульям', 'Hive guides'), text: L('Красный, белый и синий улей от начала до топа. Пока тут пустые места под будущие статьи.', 'Red, white and blue hives from start to top. For now these are empty places for future articles.'), c: ['#ffd447', '#b98305'], steps: [L('Начало', 'Start'), L('Середина', 'Mid game'), L('Поздняя игра', 'Late game'), L('Топ улей', 'Top hive')], groups: [
       { id: 'hg-red', ru: L('Красный улей', 'Red hive'), text: soon('Гайд', 'The guide'), c: c.red, items: [] }, { id: 'hg-white', ru: L('Белый улей', 'White hive'), text: soon('Гайд', 'The guide'), c: c.white, items: [] }, { id: 'hg-blue', ru: L('Синий улей', 'Blue hive'), text: soon('Гайд', 'The guide'), c: c.blue, items: [] }] },
-    { id: 'stickers', ru: L('Стикеры', 'Stickers'), alias: 'наклейки стикер наклейка', text: L('Все стикеры, скины и ваучеры: бонус и где взять.', 'All stickers, skins and vouchers: the bonus and where to get them.'), c: ['#f3a6c8', '#a8326c', '#fde3ee'], groups: [
-      { id: 'sk-hive', ru: L('Скины улья', 'Hive skins'), kind: 'sticker' }, { id: 'sk-stamp', ru: L('Марки полей', 'Field stamps'), kind: 'sticker' }, { id: 'sk-cub', ru: L('Скины медвежат', 'Cub skins'), kind: 'sticker' },
-      { id: 'sk-vouch', ru: L('Ваучеры', 'Vouchers'), kind: 'sticker' }, { id: 'sk-star', ru: L('Знаки звёзд', 'Star signs'), kind: 'sticker' }, { id: 'sk-rest', ru: L('Остальные', 'Others'), kind: 'sticker', text: L('Самые заметные. Остальные открываются сотой с плюсом.', 'The most notable ones. The cell with a plus opens the rest.'),
-        show: ['st-guide', 'st-glowing-smile', 'st-simple-sun', 'st-shining-star', 'st-round-basic-bee', 'st-chef-hat-polar-bear', 'st-menacing-mantis', 'st-tadpole', 'st-green-check-mark', 'st-rubber-duck', 'st-royal-symbol', 'st-pearl-girl', 'st-nessie', 'st-moai', 'st-prismatic-mushroom', 'st-blowing-leaf', 'st-gummyballer', 'st-flying-bee-bear', 'st-more'] }] },
+    { id: 'stickers', ru: L('Стикеры', 'Stickers'), alias: 'наклейки стикер наклейка', text: L('Все стикеры, скины и ваучеры: бонус и где взять. Группы как ряды в альбоме игры.', 'All stickers, skins and vouchers: the bonus and where to get them. Groups follow the rows of the in-game sticker book.'), c: ['#f3a6c8', '#a8326c', '#fde3ee'], groups: [
+      { id: 'sk-how', ru: L('Как работают', 'How they work'), kind: 'root', text: L('Альбом, стопка, принтер и где искать стикеры.', 'The sticker book, the stack, the printer and where to look for stickers.'), items: ['st-guide'] },
+      { id: 'sk-hive', ru: L('Скины улья', 'Hive skins'), kind: 'sticker' }, { id: 'sk-cub', ru: L('Скины медвежат', 'Cub skins'), kind: 'sticker' },
+      { id: 'sk-vouch', ru: L('Ваучеры', 'Vouchers'), kind: 'sticker' }, { id: 'sk-stamp', ru: L('Марки полей', 'Field stamps'), kind: 'sticker' }, { id: 'sk-staff', ru: L('Выдают люди', 'Given by people'), kind: 'sticker' },
+      ...['sk-bee', 'sk-bear', 'sk-mob', 'sk-animal', 'sk-sign', 'sk-thing', 'sk-nature', 'sk-leaf', 'sk-fungus', 'sk-game', 'sk-tool', 'sk-mas', 'sk-art', 'sk-deco'].map(id => { const k = STICKER_KINDS.find(k => k.id === id), n = k.items.length; return { id, ru: k.ru, kind: 'sticker', text: L(`${n} ${n % 10 === 1 && n % 100 !== 11 ? 'стикер' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'стикера' : 'стикеров'}`, `${n} stickers`) }; }),
+      { id: 'sk-star', ru: L('Знаки звёзд', 'Star signs'), kind: 'sticker' }] },
     { id: 'mechanics', ru: L('Механики', 'Mechanics'), alias: 'обновление обнова новое', text: L('Новое в игре и история обновлений.', 'What is new in the game and the update history.'), c: ['#5fcdb3', '#1f7f6c', '#d3f3ea'], groups: [
       { id: 'mx-new', ru: L('Новое в игре', 'New in the game'), kind: 'root', items: ['mx-blooms', 'mx-combos', 'mx-anomalies', 'mx-runes', 'mx-golf'] }, { id: 'mx-log', ru: L('Обновления', 'Updates'), kind: 'root', items: ['up-2612', 'up-2611', 'up-2606', 'up-2604', 'up-2601', 'up-2712', 'up-2512'] }] },
     { id: 'helpers', ru: L('Хелпер-акки', 'Helper accounts'), alias: 'альт твинк хелпер помощник alt', text: L('Второй аккаунт, который помогает основе.', 'A second account that helps your main.'), c: ['#ffd447', '#b98305', '#ffeeb0'], groups: [
       { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-gear', 'alt-where', 'alt-grow'] }] });
-  for (const g of ROOTS[1].groups) g.items = STICKER_GROUPS[g.id];
-  const rest = ROOTS[1].groups[5]; rest.items = ['st-guide', ...rest.items, 'st-more'];
-  ROOT_PAGES['st-more'][3] = `<text x="50" y="66" text-anchor="middle" style="font:400 38px 'Russo One',sans-serif;fill:#1b2a35">+${rest.items.length - rest.show.length}</text>`;
+  for (const g of ROOTS[1].groups) if (g.kind === 'sticker') g.items = STICKER_GROUPS[g.id];
 }
 const ROOT_ZONE = { id: 'roots', ru: LANG === 'en' ? 'Roots' : 'Корни', branches: ROOTS.map(b => b.id), text: LANG === 'en' ? 'Under the tree: hive guides, stickers, new mechanics and helper accounts.' : 'Под деревом: гайды по ульям, стикеры, новые механики и хелпер-акки.' };
 for (const b of ROOTS) b.zone = ROOT_ZONE;

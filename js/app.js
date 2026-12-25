@@ -116,7 +116,12 @@ function taper(p, w0, w1, N = 14) { // сужающаяся ветвь вдол�
   return 'M' + a.concat(b).map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z';
 }
 const CUT = { bee: / ?(пчела|Bee)$/i, field: /^Поле (?=в |на )| ?(поле|Field)$/i, bear: / ?(медведь|Bear)$/i, planter: /^The |^Плантатор (из )?| ?(Planter|плантатор)$/i, nectar: / ?(Nectar|нектар)$/i, amulet: /^Амулет | ?(Amulet|Амулет)$/i, wear: /[ -]?(наплечник|маска|пояс|ботинки|разбрызгиватель)$/i, place: /^(Магазин|Автомат|Призыватель) /, sticker: /^Марка: (Поле (в |на )?)?|^Ваучер на |^Медвежонок-| (улей|медвежонок|поле|Hive Skin|Cub|Stamp|Star Sign|Voucher)$/ };
-const TIGHT = { 'p-meteor': ['Meteor Summoner', 'Метеоры'], 's-pro': [0, 'Проф. магазин'], 's-gummy': [0, 'Логово мишки'], 'p-moon-gen': [0, 'Лунный амулет'], 'p-mm-extreme': [0, 'Экстрим память'], 'p-mm': [0, 'Обычная память'], 'p-mm-mega': [0, 'Мега память'], 'p-mm-night': [0, 'Ночная память'], meteor: [0, 'Метеорный дождь'], 'stick-bug-challenge': [0, 'Жук-Палочник'], 'robo-challenge': [0, 'Робо-Медведь'], 'ant-challenge': [0, 'Муравьи'], 'retro-challenge': [0, 'Ретро Рой'], 'bomber-guard': [0, 'Бомбарди- ровочный'], 'camphor-lip-balm': [0, 'Бальзам для губ'], 'i-seed': [0, 'Семечка'], 'st-chef-hat-polar-bear': [0, 'Медведь повар'], 'st-pearl-girl': [0, 'Девушка'], 'st-peppermint-robo-cub': [0, 'Мятный робо'], 'st-more': ['More', 'Все'], 'st-guide': ['Guide', 'Как это работает'], 'alt-hive': [0, 'Какой улей'], 'alt-gear': [0, 'Что надеть'], 'alt-where': ['Where to put', 'Где ставить'], 'alt-why': ['Why', 'Зачем нужны'], 'alt-grow': ['How to grow', 'Как качать'], 'up-2612': ['Beesmas', 'Beesmas'], 'up-2611': ['QoL', 'Удобства'], 'up-2606': ['Beesmas ends', 'Конец Beesmas'], 'up-2604': ['Petal Cub', 'Petal Cub'], 'up-2601': ['Printer', 'Принтер'], 'up-2712': ['Bee Bear', 'Bee Bear'], 'up-2512': ['Blooms', 'Blooms'],
+const TIGHT = { 'p-meteor': ['Meteor Summoner', 'Метеоры'], 's-pro': [0, 'Проф. магазин'], 's-gummy': [0, 'Логово мишки'], 'p-moon-gen': [0, 'Лунный амулет'], 'p-mm-extreme': [0, 'Экстрим память'], 'p-mm': [0, 'Обычная память'], 'p-mm-mega': [0, 'Мега память'], 'p-mm-night': [0, 'Ночная память'], meteor: [0, 'Метеорный дождь'], 'stick-bug-challenge': [0, 'Жук-Палочник'], 'robo-challenge': [0, 'Робо-Медведь'], 'ant-challenge': [0, 'Муравьи'], 'retro-challenge': [0, 'Ретро Рой'], 'bomber-guard': [0, 'Бомбарди- ровочный'], 'camphor-lip-balm': [0, 'Бальзам для губ'], 'i-seed': [0, 'Семечка'], 'st-chef-hat-polar-bear': [0, 'Медведь повар'], 'st-pearl-girl': [0, 'Девушка'], 'st-peppermint-robo-cub': [0, 'Мятный робо'], 'st-squashed-head-bear': ['Squashed Bear', 'Сплюснутый медведь'], 'st-stretched-head-bear': ['Stretched Bear', 'Вытянутый медведь'], 'st-honey-bee-bear': ['Honey Bear', 'Медведь-пчела'], 'st-sitting-green-shirt-bear': ['Green Shirt Bear', 'Медведь в футболке'],
+  'st-walking-stick-nymph': ['Stick Nymph', 'Палочник-нимфа'], 'st-blue-triangle-critter': ['Triangle Critter', 'Треугольный зверёк'], 'st-flying-magenta-critter': ['Magenta Critter', 'Розовый зверёк'], 'st-left-facing-ant': ['Ant ←', 'Муравей ←'], 'st-orange-leg-critter': ['Leggy Critter', 'Зверёк с ножками'], 'st-purple-pointed-critter': ['Pointed Critter', 'Остроухий зверёк'], 'st-triple-exclamation': ['!!!', 'Три восклицания'],
+  'st-satisfying-nectar-icon': ['Satisfying', 'Нектар Satisfying'], 'st-refreshing-nectar-icon': ['Refreshing', 'Нектар Refreshing'], 'st-motivating-nectar-icon': ['Motivating', 'Нектар Motivating'], 'st-invigorating-nectar-icon': ['Invigorating', 'Нектар Invigorating'], 'st-comforting-nectar-icon': ['Comforting', 'Нектар Comforting'],
+  'st-yellow-walking-wiggly-person': ['Wiggly Person', 'Шагающий человечек'], 'st-ionic-column-middle': ['Column Middle', 'Середина колонны'], 'st-ionic-column-base': ['Column Base', 'Основание колонны'], 'st-orange-green-tri-deco': ['Tri Deco', 'Тройной узор'],
+  'st-left-shining-diamond-fleuron': ['Diamond Fleuron ←', 'Алмазный завиток ←'], 'st-right-shining-diamond-fleuron': ['Diamond Fleuron →', 'Алмазный завиток →'], 'st-left-mythic-gem-fleuron': ['Mythic Fleuron ←', 'Завиток с камнем ←'], 'st-right-mythic-gem-fleuron': ['Mythic Fleuron →', 'Завиток с камнем →'],
+  'st-guide': ['Guide', 'Как это работает'], 'alt-hive': [0, 'Какой улей'], 'alt-gear': [0, 'Что надеть'], 'alt-where': ['Where to put', 'Где ставить'], 'alt-why': ['Why', 'Зачем нужны'], 'alt-grow': ['How to grow', 'Как качать'], 'up-2612': ['Beesmas', 'Beesmas'], 'up-2611': ['QoL', 'Удобства'], 'up-2606': ['Beesmas ends', 'Конец Beesmas'], 'up-2604': ['Petal Cub', 'Petal Cub'], 'up-2601': ['Printer', 'Принтер'], 'up-2712': ['Bee Bear', 'Bee Bear'], 'up-2512': ['Blooms', 'Blooms'],
   'i-field-dice': [0, 'Полевые кости'], 'i-smooth-dice': [0, 'Гладкие кости'], 'i-loaded-dice': [0, 'Заряжен. кости'], 'i-beequip-case': [0, 'Сумка пчёл'], 'pl-heat': [0, 'Термообра- ботанный'], 'n-satisfying': [0, 'Удовлет- воряющий'], 'i-vial-refreshing': [0, 'Освежающий'], 'i-vial-comforting': [0, 'Успокаи- вающий'], 'i-vial-satisfying': [0, 'Удовлет- воряющий'], 'i-vial-motivating': [0, 'Мотиви- рующий'], 'i-vial-invigorating': [0, 'Бодрящий'] }; // полное имя не влезает в соту
 function label(p) {
   const cap1 = s => s && s[0].toUpperCase() + s.slice(1);
@@ -211,7 +216,7 @@ function build() {
     flyer('bumble-bee', `M0 ${T}C${X} ${T - 200} ${X} ${T / 2} 60 ${T / 2}S${-X} ${T} 0 ${T}`, 60) + backs + clumps + names + signs + heads;
   for (const z of ZONES) { box.y0 = Math.min(box.y0, z.box.y0 - 40); box.x0 = Math.min(box.x0, z.box.x0 - 50); box.x1 = Math.max(box.x1, z.box.x1 + 50); }
   box.x0 -= 20; box.x1 += 20; box.y1 = 25;
-  full = { x0: Math.min(box.x0, -roots.side), x1: Math.max(box.x1, roots.side), y0: box.y0, y1: roots.end };
+  full = { x0: Math.min(box.x0, roots.x0), x1: Math.max(box.x1, roots.x1), y0: box.y0, y1: roots.y1 };
 }
 
 /* ---------- камера ---------- */
@@ -441,15 +446,12 @@ const VIEW = {
   event(p) { return `${stats(p.d[2])}${blocks(p.d[3])}${secChips(t('Связанные страницы'), p.d[4])}`; },
   guide(p) { return blocks(p.d[2]) + secChips(t('Куда дальше'), p.d[3]); },
   sticker(p) {
-    const [, , bonus, gift, , what] = p.d, [, n, thing] = gift.match(/^(\d+) (.+)$/), item = ID_OF[thing], kin = STICKER_KINDS.find(k => k.items.includes(p.id));
+    const [, , bonus, gift, , what] = p.d, [, n, thing] = gift.match(/^(\d+) (.+)$/), item = ID_OF[thing], kin = p.group;
     return `${what ? `<p>${what}</p>` : ''}${stats([[t('Бонус в Sticker Stack'), bonus], [t('Предмет за стикер'), `${item ? link(item) : thing}${n > 1 ? `, ${num(n)} ${t('шт.')}` : ''}`]])}
       ${sec(t('Где взять'), `<ul>${stickerWays(p.id).map(w => `<li>${rich(w)}</li>`).join('')}</ul>`)}
-      ${secChips(t('Как пользоваться'), ['st-guide', 'p-stack'])}${kin ? secChips(kin.ru, kin.items.filter(i => i !== p.id)) + secChips(t('Другие темы'), ['st-more']) : ''}`;
+      ${secChips(t('Как пользоваться'), ['st-guide', 'p-stack'])}${secChips(kin.ru, kin.items.filter(i => i !== p.id))}${sec(t('Все группы стикеров'), `<p><a href="#/b/stickers">${t('Ветка «Стикеры» на карте')}</a></p>`)}`;
   },
-  root(p) {
-    if (p.id === 'st-more') return STICKER_KINDS.map(k => secChips(k.ru, k.items)).join('');
-    return rich(blocks(p.d[4])) + secChips(t('Связанные страницы'), p.d[5]);
-  },
+  root(p) { return rich(blocks(p.d[4])) + secChips(t('Связанные страницы'), p.d[5]); },
 };
 const ID_OF = {}; for (const id in PAGES) if (['item', 'egg', 'planter'].includes(PAGES[id].kind)) ID_OF[PAGES[id].en] ??= id; // предмет по английскому имени
 const rich = s => s.replace(/\[\[([\w-]+)\]\]/g, (m, id) => link(id));
@@ -487,7 +489,7 @@ function caption(head, text, prev, next) {
   cap.innerHTML = `${prev ? `<a href="${prev[0]}" aria-label="${t('Назад')}: ${prev[1]}">←</a>` : ''}<p><b>${head}</b> ${text || ''}</p>${next ? `<a href="${next[0]}" aria-label="${t('Дальше')}: ${next[1]}">→</a>` : ''}`;
 }
 const SITE = t('Пчелодерево');
-const cellOf = p => world.querySelector(`[data-id="${p.id}"]`) || world.querySelector('[data-id="st-more"]'); // у остальных стикеров одна сота на всех
+const cellOf = p => world.querySelector(`[data-id="${p.id}"]`);
 function route(first) {
   const [, kind, id] = location.hash.split('/'), p = PAGES[id], spot = { g: GROUPS, b: BRANCH, z: ZONE }[kind]?.[id];
   tip.classList.remove('show');
@@ -525,7 +527,7 @@ const INDEX = Object.values(PAGES).map(p => ({ p, a: norm(p.en), b: norm(p.ru + 
 const chip = (p, cur) => { const sub = p.kind === 'guide' ? t('Гайд') : p.name === p.en ? '' : p.en; return `<a href="${href(p)}"${cur ? ' class="cur"' : ''}>${icon(p)}<span>${p.name}${sub ? `<small>${sub}</small>` : ''}</span></a>`; };
 function search() {
   const s = norm(q.value.trim());
-  if (!s) { res.innerHTML = ALL.filter(b => b.groups[0].items.length).map(b => `<h3>${b.ru}</h3><div class="chips">${b.groups.flatMap(g => g.show || g.items).map(i => chip(PAGES[i])).join('')}</div>`).join(''); return; }
+  if (!s) { res.innerHTML = ALL.filter(b => b.groups[0].items.length).map(b => `<h3>${b.ru}</h3><div class="chips">${b.groups.flatMap(g => g.items).map(i => chip(PAGES[i])).join('')}</div>`).join(''); return; }
   const hit = INDEX.map(x => ({ p: x.p, r: x.a.startsWith(s) || x.b.startsWith(s) ? 0 : x.a.includes(s) || x.b.includes(s) ? 1 : x.c.includes(s) ? 2 : 9 })).filter(x => x.r < 9).sort((a, b) => a.r - b.r);
   res.innerHTML = hit.length ? `<h3>${t('Нашлось')}: ${hit.length}</h3><div class="chips">${hit.map((x, i) => chip(x.p, !i)).join('')}</div>` : `<p class="none">${t('Ничего не нашлось. Попробуй английское название из игры или часть слова.')}</p>`;
   res.scrollTop = 0;

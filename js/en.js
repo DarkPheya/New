@@ -1818,5 +1818,7 @@ const EN = {
 "Предмет за стикер": "Item for stacking",
 "шт.": "pcs",
 "Как пользоваться": "How to use it",
-"Другие темы": "Other themes"
+"Другие темы": "Other themes",
+"Все группы стикеров": "All sticker groups",
+"Ветка «Стикеры» на карте": "The “Stickers” branch on the map"
 };

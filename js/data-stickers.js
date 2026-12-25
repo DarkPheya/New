@@ -311,8 +311,10 @@ const STICKER_BUFFS = { // бонус по-русски, число стоит �
 const STICKER_RARE = { u: ['нередко', 'uncommon'], r: ['редко', 'rare'], v: ['очень редко', 'very rare'], e: ['крайне редко', 'extremely rare'], n: ['почти невозможно', 'nearly impossible'], b: ['невероятно редко', 'unbelievably rare'], f: ['немыслимо редко', 'unfathomably rare'] };
 const STICKER_ZONES = { z0: ['стартовая зона', 'Starter Zone'], z5: ['зона 5 пчёл', '5 Bee Zone'], z10: ['зона 10 пчёл', '10 Bee Zone'], z15: ['зона 15 пчёл', '15 Bee Zone'], z35: ['зона 35 пчёл', '35 Bee Zone'] };
 
-/* STICKERS[id] = [англ. имя, рус. имя, бонус, предмет, способы, что делает]; STICKER_KINDS: подгруппы «Остальных» */
-const STICKERS = {}, STICKER_GROUPS = { 'sk-hive': [], 'sk-stamp': [], 'sk-cub': [], 'sk-vouch': [], 'sk-star': [], 'sk-rest': [] }, STICKER_KINDS = [];
+/* STICKERS[id] = [англ. имя, рус. имя, бонус, предмет, способы, что делает].
+   STICKER_GROUPS: группы для куп на карте; строки с «#имя Рус=Eng» внутри блока sk-rest открывают группу sk-имя (как ряды в альбоме игры).
+   STICKER_KINDS: те же группы списком { id, ru, items } — для списка «соседи» в статье стикера. */
+const STICKERS = {}, STICKER_GROUPS = { 'sk-hive': [], 'sk-stamp': [], 'sk-cub': [], 'sk-vouch': [], 'sk-star': [] }, STICKER_KINDS = [];
 {
   const E = LANG === 'en', two = s => { const i = s.indexOf('='); return E ? s.slice(i + 1) : s.slice(0, i); };
   const add = (g, en, ru, buff, gift, ways, what) => {
@@ -323,9 +325,10 @@ const STICKERS = {}, STICKER_GROUPS = { 'sk-hive': [], 'sk-stamp': [], 'sk-cub':
     STICKERS[id] = [en, ru, E ? buff : f ? `${num} ${field[2] === 'Pollen' ? 'пыльцы' : 'вместимости'}: ${FIELDS[f][1]}` : m[2] === 'Bee Attack' && !num.includes('%') ? num : `${num} ${STICKER_BUFFS[m[2]]}`, gift, ways, what && two(what)];
     STICKER_GROUPS[g].push(id); return id;
   };
+  let cur;
   for (const g in STICKER_ROWS) for (const l of STICKER_ROWS[g].trim().split('\n')) {
-    if (l[0] === '#') { const i = l.indexOf(' '); STICKER_KINDS.push({ id: l.slice(1, i), ru: two(l.slice(i + 1)), items: [] }); continue; }
-    const id = add(g, ...l.split('|')); if (g === 'sk-rest') STICKER_KINDS.at(-1).items.push(id);
+    if (l[0] === '#') { const i = l.indexOf(' '); cur = 'sk-' + l.slice(1, i); STICKER_KINDS.push({ id: cur, ru: two(l.slice(i + 1)), items: STICKER_GROUPS[cur] = [] }); continue; }
+    add(g === 'sk-rest' ? cur : g, ...l.split('|'));
   }
   for (const f of Object.keys(FIELDS)) {
     const [en, ru] = FIELDS[f], ant = f === 'ant';

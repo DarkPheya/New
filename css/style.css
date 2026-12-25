@@ -50,6 +50,7 @@ a{color:var(--link)}
 .empty{stroke:var(--ink);stroke-width:3.5}
 .dash{fill:#fff;fill-opacity:.2;stroke:#fff;stroke-dasharray:9 7}
 .vfar .under .gl{display:block;font-size:calc(11.5px*var(--k))}
+@media (max-width:760px){.vfar .under .gl{display:none}} /* на телефоне купы корней стоят тесно: названия видны только при приближении */
 .step{font-size:42px;fill:#e9c9a4;pointer-events:none}
 
 /* ---- поверх неба ---- */
