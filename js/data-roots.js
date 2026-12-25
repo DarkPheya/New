@@ -170,12 +170,137 @@ const ROOT_PAGES = {}, ROOTS = [];
   });
 
   /* ---------- beesmas 2026 ---------- */
+  const npc = (id, ru, en, list) => [{ h: `${id ? `[[${id}]]` : 'Onett'}${ru ? ` — ${L(ru, en)}` : ''}` }, list]; // без имени цепочки — просто персонаж // цепочка квестов персонажа
+  const C = (r, e) => L('Собрать ' + r, 'Collect ' + e);
   Object.assign(ROOT_PAGES, {
     'bm-2026': ['Beesmas 2026', 'Beesmas 2026', L('Обновление от 25 декабря 2026 года', 'The update of December 25, 2026'), ['item', 'i-present'], [
       L('Beesmas 2026 стартовало 25 декабря 2026 года вместе с большим обновлением. Что нового в нём, разбираем по частям: список ниже будет пополняться.', 'Beesmas 2026 started on December 25, 2026 together with a big update. We are going through what is new in it bit by bit: the list below will grow.'),
-      { h: L('Праздничная часть', 'The holiday part') }, [L('Квесты персонажей включают праздничные автоматы с наградами: таблица в статье [[beesmas]].', 'NPC quests switch on the holiday machines and their rewards: the table is in the [[beesmas]] article.'), L('С неба падает снег — [[snowstorm]].', 'Snow falls from the sky: [[snowstorm]].'), L('У праздничного гостя [[bee-bear]] своя цепочка квестов.', 'The holiday guest [[bee-bear]] has its own questline.')],
+      { h: L('Праздничная часть', 'The holiday part') }, [L('Квесты 13 персонажей этого года — по порядку и с числами — собраны в статье [[bm-quests]].', 'The quests of this year’s 13 characters, in order and with the numbers, are gathered in the [[bm-quests]] article.'), L('Квесты персонажей включают праздничные автоматы с наградами: таблица в статье [[beesmas]].', 'NPC quests switch on the holiday machines and their rewards: the table is in the [[beesmas]] article.'), L('С неба падает снег — [[snowstorm]].', 'Snow falls from the sky: [[snowstorm]].'), L('У праздничного гостя [[bee-bear]] своя цепочка квестов.', 'The holiday guest [[bee-bear]] has its own questline.')],
       { h: L('Что ещё ждали от обновления', 'What else was expected') }, L('В тестовой версии игроки видели [[mx-combos]], [[mx-anomalies]] и [[mx-runes]], смену слотов улья (Slot Swapper) и [[mx-golf]]. Проверяем, что из этого вошло в игру, и дополним.', 'In the test version players saw [[mx-combos]], [[mx-anomalies]] and [[mx-runes]], a hive slot swapper and [[mx-golf]]. We are checking which of these made it into the game and will add them.')],
-      ['beesmas', 'snowstorm', 'bee-bear', 'mx-combos', 'mx-anomalies', 'mx-runes', 'up-2612']],
+      ['bm-quests', 'beesmas', 'snowstorm', 'bee-bear', 'mx-combos', 'mx-anomalies', 'mx-runes', 'up-2612']],
+
+    /* квесты персонажей: записаны со скриншотов игры, порядок как в игре */
+    'bm-quests': ['Beesmas 2026 Quests', 'Квесты Beesmas 2026', L('Что просят персонажи в этом году', 'What the characters ask for this year'), ['item', 'i-snowflake'], [
+      L('Квесты персонажей на Beesmas 2026, записанные со скриншотов из игры. Внутри цепочки задания идут по порядку, как в игре; число показывает, сколько нужно набрать. Последнее задание цепочки обычно — отнести персонажу стикер или угощение, оно и даёт награду. Квесты [[bee-bear]] и остальные цепочки добавим позже.', 'The NPC quests for Beesmas 2026, written down from in-game screenshots. Inside a questline the tasks go in the game’s order; the number is how much you need. The last task of a line is usually handing the character a sticker or a treat, and that is what pays out. [[bee-bear]]’s quests and the other lines will be added later.'),
+      ...npc('spirit-bear', 'Святилище Галентайна (Galentine’s Shrine)', 'Galentine’s Shrine', [
+        C('4 000 000 000 белой пыльцы.', '4,000,000,000 White Pollen.'),
+        C('40 000 000 липкой конфеты (goo) на поле [[rose]].', '40,000,000 Goo from the [[rose]].'),
+        L('Поймать 4 000 белых лепестков Blooms ([[mx-blooms]]).', 'Catch 4,000 White Bloom Petals ([[mx-blooms]]).'),
+        C('1 100 жетонов от дикой [[wild-windy]].', '1,100 Tokens from [[wild-windy]].'),
+        L('Пусть Lobs отскочат 400 раз.', 'Let Lobs bounce 400 times.'),
+        L('Поделиться 400 жетонами желе-бобов ([[i-jelly-beans]]).', 'Share 400 Jelly Bean Tokens ([[i-jelly-beans]]).'),
+        L('Найти 80 пар в Memory Match.', 'Match 80 Pairs in Memory Match Games.'),
+        L('Вырастить бутон розы (Rosebud) до 10 уровня.', 'Grow a Rosebud to Level 10.'),
+        L('Отдать 1 [[star-jelly]] в [[p-wind-shrine]].', 'Donate 1 [[star-jelly]] to the [[p-wind-shrine]].'),
+        L('Получить 1 стикер «Сердце пожимает плечами» ([[st-shrugging-heart]]) и отдать его [[spirit-bear]].', 'Obtain 1 Shrugging Heart Sticker ([[st-shrugging-heart]]) to give to [[spirit-bear]].')]),
+      ...npc('', 'Садовые украшения на крышке (Yard Art on The Lid)', 'Yard Art on The Lid', [
+        C('100 000 000 пыльцы на поле [[mountain]].', '100,000,000 Pollen from the [[mountain]].'),
+        C('250 стаков Inspire.', '250 Stacks of Inspire.'),
+        L('Поймать 250 Lobs.', 'Catch 250 Lobs.'),
+        L('Запустить 25 аномалий ([[mx-anomalies]]).', 'Activate 25 [[mx-anomalies]].'),
+        L('Запустить Hive Combo в [[retro-challenge]] и дойти до 10-го раунда или выше.', 'Activate a Hive Combo in the [[retro-challenge]], then complete Round 10 or higher.'),
+        L('Получить значок Hive Combo Hotshot.', 'Earn the Hive Combo Hotshot Badge.'),
+        L('Получить стикер «Сияющая звезда» ([[st-shining-star]]), «Чёрная звезда» ([[st-black-star]]) или «Голубая звезда» ([[st-cyan-star]]) и отдать его Onett.', 'Obtain a Shining Star ([[st-shining-star]]), Black Star ([[st-black-star]]) or Cyan Star ([[st-cyan-star]]) Sticker to give to Onett.')]),
+      ...npc('riley-bee', 'Праздничные свечи (Honeyday Candles)', 'Honeyday Candles', [
+        C('500 000 000 пыльцы на поле [[rose]].', '500,000,000 Pollen from the [[rose]].'),
+        C('100 [[i-soft-wax]].', '100 [[i-soft-wax]].'),
+        L('Собрать 1 час Flame Heat Os.', 'Collect 1 Hour of Flame Heat Os.'),
+        L('Победить 10 огненных муравьёв (Fire Ants).', 'Defeat 10 Fire Ants.'),
+        L('Победить 500 колючек (Brambles).', 'Defeat 500 Brambles.'),
+        C('10 [[i-red-extract]] из бутона розы (Rosebud).', '10 [[i-red-extract]] from the Rosebud.'),
+        L('Открыть Hive Combo «Red Team Go!».', 'Discover the “Red Team Go!” Hive Combo.'),
+        L('Открыть Hive Combo «Mischief Maker».', 'Discover the “Mischief Maker” Hive Combo.')]),
+      ...npc('stick-bug', 'Шляпы нимф (Nymph Hats)', 'Nymph Hats', [
+        C('5 000 000 000 пыльцы на [[pineapple]].', '5,000,000,000 Pollen from the [[pineapple]].'),
+        C('2 000 000 000 пыльцы на [[bamboo]].', '2,000,000,000 Pollen from the [[bamboo]].'),
+        C('5 000 жетонов от [[stick-bug]].', '5,000 Tokens from [[stick-bug]].'),
+        C('4 000 жетонов от тотемов защиты Жука-Палочника (Stick Bug Defense Totems).', '4,000 Tokens from Stick Bug Defense Totems.'),
+        L('Победить 50 цепких колючек (Tenacious Brambles).', 'Defeat 50 Tenacious Brambles.'),
+        L('«Пожертвовать» 50 [[beequips]] нимфам: просто выбросить их.', '“Donate” 50 [[beequips]] to the Nymphs by discarding them.'),
+        L('Победить 10 [[cogmower]].', 'Defeat 10 [[cogmower]].'),
+        L('Получить 1 стикер «Палочник-нимфа» ([[st-walking-stick-nymph]]) и отдать его [[stick-bug]].', 'Obtain 1 Walking Stick Nymph Sticker ([[st-walking-stick-nymph]]) to give to [[stick-bug]].')]),
+      ...npc('mother-bear', 'Пряничный домик (Gingerbread House)', 'Gingerbread House', [
+        C('10 000 пыльцы на [[sunflower]].', '10,000 Pollen from the [[sunflower]].'),
+        C('100 жетонов печенья (Treat Tokens).', '100 Treat Tokens.'),
+        C('100 [[i-strawberry]].', '100 [[i-strawberry]].'),
+        C('100 [[i-blueberry]].', '100 [[i-blueberry]].'),
+        C('100 [[i-gumdrops]].', '100 [[i-gumdrops]].'),
+        C('10 [[i-moon]].', '10 [[i-moon]].')]),
+      ...npc('brown-bear', 'Рождественские носки (Stockings)', 'Stockings', [
+        C('1 000 000 пыльцы на [[clover]].', '1,000,000 Pollen from the [[clover]].'),
+        C('500 жетонов способностей (Ability Tokens).', '500 Ability Tokens.'),
+        C('250 жетонов из ростков (Sprouts).', '250 Tokens from Sprouts.'),
+        C('25 [[i-bitterberry]].', '25 [[i-bitterberry]].'),
+        C('5 [[i-field-dice]].', '5 [[i-field-dice]].'),
+        C('5 [[i-micro]].', '5 [[i-micro]].')]),
+      ...npc('bucko-bee', 'Снежная машина (Snow Machine)', 'Snow Machine', [
+        C('500 000 000 пыльцы на [[bamboo]].', '500,000,000 Pollen from the [[bamboo]].'),
+        C('1 000 [[i-snowflake]].', '1,000 [[i-snowflake]].'),
+        L('Поймать 500 синих лепестков Blooms ([[mx-blooms]]).', 'Catch 500 Blue Bloom Petals ([[mx-blooms]]).'),
+        L('Поймать 100 голубых лепестков Blooms.', 'Catch 100 Cyan Bloom Petals.'),
+        L('Вырастить 50 бамбуковых ростков (Bamboo Shoots).', 'Grow 50 Bamboo Shoots.'),
+        C('10 [[i-blue-extract]] из бамбуковых ростков.', '10 [[i-blue-extract]] from Bamboo Shoots.'),
+        L('Открыть Hive Combo «Explosively Cool».', 'Discover the “Explosively Cool” Hive Combo.'),
+        L('Открыть Hive Combo «Blue Team Go!».', 'Discover the “Blue Team Go!” Hive Combo.')]),
+      ...npc('dapper-bear', 'Самовар (Samovar)', 'Samovar', [
+        C('25 000 000 синей пыльцы.', '25,000,000 Blue Pollen.'),
+        L('Собрать 8 часов нектара Refreshing.', 'Collect 8 Hours of Refreshing Nectar.'),
+        L('Собрать 8 часов нектара Comforting.', 'Collect 8 Hours of Comforting Nectar.'),
+        C('500 жетонов из плантаторов.', '500 Tokens from Planters.'),
+        L('Поймать 50 зелёных лепестков Blooms.', 'Catch 50 Green Bloom Petals.'),
+        L('Открыть Hive Combo «Leafy Landmines».', 'Discover the “Leafy Landmines” Hive Combo.'),
+        L('Получить 5 стикеров «Копьевидный лист» ([[st-hastate-leaf]]) и отдать их [[dapper-bear]].', 'Obtain 5 Hastate Leaf Stickers ([[st-hastate-leaf]]) to give to [[dapper-bear]].'),
+        L('Получить 1 стикер «Поникшая Stubborn Bee» ([[st-drooping-stubborn-bee]]) и отдать его [[dapper-bear]].', 'Obtain 1 Drooping Stubborn Bee Sticker ([[st-drooping-stubborn-bee]]) to give to [[dapper-bear]].'),
+        L('Получить 1 стикер «Жёлтая кружка» ([[st-yellow-coffee-mug]]) и отдать его [[dapper-bear]].', 'Obtain 1 Yellow Coffee Mug Sticker ([[st-yellow-coffee-mug]]) to give to [[dapper-bear]].')]),
+      ...npc('science-bear', 'Огни Beesmas (Beesmas Lights)', 'Beesmas Lights', [
+        C('400 000 пыльцы с [[pulsar]].', '400,000 Pollen with the [[pulsar]].'),
+        C('150 000 пыльцы с [[electro-magnet]].', '150,000 Pollen with the [[electro-magnet]].'),
+        L('Прокачать лучи подсолнуха (Sunflower Beams) 10 раз.', 'Level up the Sunflower Beams 10 times.'),
+        L('Дать пчеле мутацию ([[mutations]]) 5 раз.', 'Give a Bee a [[mutations]] 5 times.'),
+        L('Открыть Hive Combo ([[mx-combos]]).', 'Discover a Hive Combo ([[mx-combos]]).'),
+        L('Погоняться за 77 светлячками ([[moon-night]]).', 'Chase 77 Fireflies ([[moon-night]]).'),
+        L('Получить 2 стикера «Солнышко» ([[st-simple-sun]]) и отдать их [[science-bear]].', 'Obtain 2 Simple Sun Stickers ([[st-simple-sun]]) to give to [[science-bear]].')]),
+      ...npc('robo-bear', 'Торт на вечеринку (Party Cake)', 'Party Cake', [
+        C('134 217 728 липкой конфеты (goo).', '134,217,728 Goo.'),
+        C('512 [[i-cog]].', '512 [[i-cog]].'),
+        L('Пройти 64 раунда 5-го уровня или выше в [[robo-challenge]].', 'Complete 64 Rounds 5 or higher in the [[robo-challenge]].'),
+        L('Запустить 32 Hive Combo в [[robo-challenge]].', 'Activate 32 Hive Combos in the [[robo-challenge]].'),
+        L('Победить 8 Golden Cognowers.', 'Defeat 8 Golden Cognowers.'),
+        L('Выполнить 4 квеста «Make Honey» в [[robo-challenge]].', 'Complete 4 “Make Honey” Quests in the [[robo-challenge]].'),
+        L('Выполнить 2 квеста «Collect Mountain Top Field Pollen» в [[robo-challenge]].', 'Complete 2 “Collect Mountain Top Field Pollen” Quests in the [[robo-challenge]].'),
+        L('Выполнить 2 квеста «Convert Pollen» в [[robo-challenge]].', 'Complete 2 “Convert Pollen” Quests in the [[robo-challenge]].'),
+        L('Купить улучшение Autocomplete в [[robo-challenge]].', 'Purchase the Autocomplete Upgrade in the [[robo-challenge]].'),
+        L('Купить улучшение DDoS в [[robo-challenge]].', 'Purchase the DDoS Upgrade in the [[robo-challenge]].'),
+        L('Получить 1 стикер «Штрихкод» ([[st-barcode]]) и отдать его [[robo-bear]].', 'Obtain 1 Barcode Sticker ([[st-barcode]]) to give to [[robo-bear]].')]),
+      ...npc('panda-bear', 'Снежный медведь (Snowbear)', 'Snowbear', [
+        L('Победить 5 [[spider]].', 'Defeat 5 [[spider]].'),
+        L('Победить 5 [[vicious-bee]].', 'Defeat 5 [[vicious-bee]].'),
+        C('5 [[i-gingerbread]].', '5 [[i-gingerbread]].'),
+        C('100 снежных жетонов (Snowflake Tokens).', '100 Snowflake Tokens.'),
+        L('Получить 1 боевой значок (Battle Badge).', 'Earn 1 Battle Badge.'),
+        C('6 [[i-blueberry]] для [[panda-bear]].', '6 [[i-blueberry]] to give to [[panda-bear]].')]),
+      ...npc('black-bear', 'Медовый венок (Honey Wreath)', 'Honey Wreath', [
+        L('Сделать 5 000 мёда.', 'Make 5,000 Honey.'),
+        C('2 500 белой пыльцы.', '2,500 White Pollen.'),
+        L('Поймать 25 лепестков Blooms ([[mx-blooms]]).', 'Catch 25 Bloom Petals ([[mx-blooms]]).'),
+        C('25 снежных жетонов (Snowy Tokens).', '25 Snowy Tokens.'),
+        C('10 жетонов от Leaves.', '10 Tokens from Leaves.'),
+        C('10 [[i-snowflake]].', '10 [[i-snowflake]].')]),
+      ...npc('gummy-bear', '', '', [ // имя цепочки на скрине обрезано
+        C('1 000 000 000 липкой конфеты (goo) с белых цветов.', '1,000,000,000 Goo from White Flowers.'),
+        L('Использовать 2 500 [[i-gumdrops]].', 'Use 2,500 [[i-gumdrops]].'),
+        L('Запустить 1 000 способностей [[gummy-bee]].', 'Activate 1,000 [[gummy-bee]] Abilities.'),
+        L('Лопнуть 1 000 пузырей Bubblegum Grenade.', 'Pop 1,000 Bubblegum Grenade Bubbles.'),
+        C('5 000 Bomb Lobs.', '5,000 Bomb Lobs.'),
+        L('Прокачать лучи подсолнуха (Sunflower Beams) 250 раз.', 'Level up the Sunflower Beams 250 times.'),
+        L('Прокачать лучи подсолнуха до 13 уровня.', 'Level up the Sunflower Beams to Level 13.'),
+        L('Нанести 2 500 000 урона Rocket Launcher.', 'Deal 2,500,000 Damage with the Rocket Launcher.'),
+        L('Выполнить 10 квестов «Collect Goo» в [[robo-challenge]].', 'Complete 10 “Collect Goo” Quests in the [[robo-challenge]].'),
+        L('Использовать синюю пушку 25 раз.', 'Use the Blue Cannon 25 Times.'),
+        L('Использовать [[p-yellow-cannon]] 25 раз.', 'Use the [[p-yellow-cannon]] 25 Times.'),
+        L('Использовать [[p-red-cannon]] 25 раз.', 'Use the [[p-red-cannon]] 25 Times.'),
+        L('Открыть Hive Combo «Goo Unit».', 'Discover the “Goo Unit” Hive Combo.')])],
+      ['bm-2026', 'beesmas', 'bee-bear', 'mx-combos', 'mx-anomalies', 'mx-blooms', 'robo-challenge']],
   });
 
   /* ---------- ветки корней ---------- */
@@ -196,7 +321,7 @@ const ROOT_PAGES = {}, ROOTS = [];
     { id: 'helpers', ru: L('Хелпер-акки', 'Helper accounts'), alias: 'альт твинк хелпер помощник alt', text: L('Второй аккаунт, который помогает основе.', 'A second account that helps your main.'), c: ['#ffd447', '#b98305', '#ffeeb0'], groups: [
       { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-grow'] }] },
     { id: 'beesmas', ru: 'Beesmas', alias: 'бисмас бизмас новогодний новый год рождество снег снежинка подарок festive christmas winter', text: L('Новогодний ивент: автоматы, квесты и обновление 2026 года.', 'The Christmas event: machines, quests and the 2026 update.'), c: ['#ff9aa8', '#b0222f', '#ffd9de'], groups: [
-      { id: 'bm-all', ru: L('Новогодний ивент', 'Christmas event'), kind: 'root', kinds: { beesmas: 'event', snowstorm: 'event' }, items: ['bm-2026', 'beesmas', 'snowstorm'] }] });
+      { id: 'bm-all', ru: L('Новогодний ивент', 'Christmas event'), kind: 'root', kinds: { beesmas: 'event', snowstorm: 'event' }, items: ['bm-2026', 'beesmas', 'snowstorm', 'bm-quests'] }] });
   for (const g of ROOTS[1].groups) if (g.kind === 'sticker') g.items = STICKER_GROUPS[g.id];
 }
 const ROOT_ZONE = { id: 'roots', ru: LANG === 'en' ? 'Roots' : 'Корни', branches: ROOTS.map(b => b.id), text: LANG === 'en' ? 'Under the tree: hive guides, stickers, new mechanics, helper accounts and the Beesmas root.' : 'Под деревом: гайды по ульям, стикеры, новые механики, хелпер-акки и корень Beesmas.' };
