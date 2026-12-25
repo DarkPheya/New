@@ -112,6 +112,9 @@ footer a{color:#fff}
 #guide[data-pose="1"] img{transform:rotate(-8deg)}
 #guide[data-pose="2"] img{transform:rotate(7deg) translateY(-5px)}
 #guide[data-pose="3"] img{transform:scaleX(-1) rotate(-6deg)}
+/* на телефоне мишка стоит в нижнем ряду карточки между «Назад» и «Дальше» */
+.t-row #guide{position:static;width:50px;flex:0 0 auto}
+.t-row #guide img{filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
 @media (prefers-reduced-motion:no-preference){
   #guide img{animation:idle 2s ease-in-out infinite alternate}
   @keyframes idle{from{translate:0 0}to{translate:0 -5px}}
@@ -238,6 +241,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
   footer{font-size:12px;padding:6px 14px calc(6px + env(safe-area-inset-bottom));line-height:1.35}
   .zoom{right:14px;left:auto;bottom:auto;top:120px}
   .home .zoom{top:auto;bottom:62px} /* дома «Корни» стоит внизу справа, где была плашка */
+  .t-row{flex-wrap:wrap;align-items:center}
+  #card #t-guide{order:4;flex:1 1 100%} /* на последнем шаге «Открыть гайд» переходит на вторую строку и освобождает место мишке */
   #zen{display:block;position:fixed;left:14px;top:218px;z-index:1;min-height:40px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-weight:650;font-size:14px}
   .read #zen,body.touring #zen{display:none}
   body.zen header,body.zen footer{display:none}

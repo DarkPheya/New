@@ -575,7 +575,7 @@ function route(first) {
 }
 addEventListener('hashchange', route);
 let rs, wasTall;
-addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { const tall = innerWidth / innerHeight < .85; if (tall !== wasTall) { build(); wasTall = tall; } route(true); if (tour.open) lesson(); }, 120); });
+addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { const tall = innerWidth / innerHeight < .85; if (tall !== wasTall) { build(); wasTall = tall; } route(true); if (tour.open) { syncGuide(); lesson(); } }, 120); });
 
 /* ---------- поиск ---------- */
 const dlg = $('#search'), q = $('#q'), res = $('#results');
@@ -648,28 +648,27 @@ function lesson() {
     [x, y] = spots[0]; x = fitX(x); y = fitY(y);
   }
   card.style.transform = `translate(${x.toFixed()}px,${y.toFixed()}px)`;
-  // мишка-гид: на компьютере стоит сбоку от карточки, на телефоне — под ней; на каждом шаге меняет позу
-  const gw = guide.offsetWidth, gh = guide.offsetHeight;
-  let gx = x - gw - 14, gy = y + h - gh;
+  // мишка-гид: на компьютере стоит сбоку от карточки, на телефоне — в её нижнем ряду между «Назад» и «Дальше»; на каждом шаге меняет позу
   if (wideP()) {
+    const gw = guide.offsetWidth, gh = guide.offsetHeight;
+    let gx = x - gw - 14, gy = y + h - gh;
     if (gx < 8) gx = x + w + 14;
     if (gx + gw > W - 8) { gx = Math.max(8, x + w / 2 - gw / 2); gy = y + h + 10; }
-  } else {
-    gx = Math.max(8, x + w / 2 - gw / 2); gy = y + h + 8;
-    if (gy + gh > H - 8) gy = y - gh - 8;
-  }
-  // на телефоне мишка не должен перекрывать подписи внизу карточки: если места под ней нет, он встанет над ней
-  if (!wideP() && gy + gh > H - 150) gy = y - gh - 8;
-  gy = Math.max(8, gy);
-  guide.style.transform = `translate(${gx.toFixed()}px,${gy.toFixed()}px)`;
+    guide.style.transform = `translate(${gx.toFixed()}px,${Math.max(8, gy).toFixed()}px)`;
+  } else guide.style.transform = '';
   guide.dataset.pose = step % 4;
   guide.classList.remove('pop'); void guide.offsetWidth; guide.classList.add('pop');
   $('#t-next').focus({ preventScroll: true });
 }
+const syncGuide = () => { // на телефоне мишка стоит внутри карточки, на компьютере — рядом с ней
+  const row = $('.t-row');
+  if (wideP()) { if (guide.parentElement !== tour) tour.insertBefore(guide, card); }
+  else if (guide.parentElement !== row) { guide.style.transform = ''; row.insertBefore(guide, $('#t-guide')); }
+};
 function startTour() {
   step = 0;
   if (location.hash && location.hash !== '#/') { history.replaceState(null, '', '#/'); route(true); }
-  world.classList.remove('grow'); document.body.classList.add('touring'); tour.showModal(); lesson();
+  world.classList.remove('grow'); document.body.classList.add('touring'); tour.showModal(); syncGuide(); lesson();
 }
 const go = d => { step += d; step >= LESSON.length ? tour.close() : lesson(); };
 $('#t-next').onclick = () => go(1); $('#t-back').onclick = () => go(-1);
