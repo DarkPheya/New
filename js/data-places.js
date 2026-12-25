@@ -156,7 +156,7 @@ TREE.push(
     { id: 'p-mem', ru: 'Игры на память', kind: 'place', text: 'Найди пару и забери предмет.', items: pcut('p-mm', 'p-mm-extreme') },
     { id: 'p-disp', ru: 'Автоматы', kind: 'place', text: 'Бесплатные предметы по таймеру.', items: pcut('p-d-honey', 'p-d-robo') } ] },
   { id: 'events', ru: 'События', text: 'Что случается на карте само и куда идти за амулетами.', groups: [
-    { id: 'ev-map', ru: 'На карте', kind: 'event', text: 'Идут для всего сервера.', items: ['honeystorm', 'sprouts', 'meteor', 'beesmas', 'snowstorm'] },
+    { id: 'ev-map', ru: 'На карте', kind: 'event', text: 'Идут для всего сервера.', items: ['honeystorm', 'sprouts', 'meteor'] },
     { id: 'ev-ch', ru: 'Испытания', kind: 'event', text: 'Бои за амулеты и редкие награды.', items: ['ant-challenge', 'stick-bug-challenge', 'robo-challenge', 'retro-challenge'] } ] });
 
 /* прежние названия, по которым тоже можно искать */

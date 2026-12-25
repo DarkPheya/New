@@ -103,14 +103,12 @@ const ROOT_PAGES = {}, ROOTS = [];
       L('Поле для гольфа уже стоит в тестовой версии, но сыграть пока нельзя. Что дадут за игру, неизвестно.', 'The golf course is already in the test version, but you can’t play yet. The rewards are not known.'),
       L('Похожая игра уже была на Beesmas зимой 2024 года у [[sun-bear]]. Допишем страницу, когда гольф откроют.', 'A similar game was run by [[sun-bear]] at Beesmas in winter 2024. We will fill in this page when golf opens.')],
       ['sun-bear', 'beesmas', 'up-2612']],
-    'up-2612': ['Beesmas 2026', 'Beesmas 2026', L('Ждём 25 декабря 2026 года', 'Expected December 25, 2026'), day(25, L('дек', 'Dec'), '#d8453a'), [
-      L('Большое зимнее обновление. Всё это игроки уже видели в тестовой версии, но в основной игре оно может отличаться.', 'The big winter update. Players have already seen this in the test version, but the main game may differ.'),
+    'up-2612': ['Beesmas 2026', 'Beesmas 2026', L('Вышло 25 декабря 2026 года', 'Released December 25, 2026'), day(25, L('дек', 'Dec'), '#d8453a'), [
+      L('Большое зимнее обновление. Игроки видели его в тестовой версии; что из этого есть в игре, разбираем в статье [[bm-2026]].', 'The big winter update. Players saw it in the test version; what made it into the game is covered in the [[bm-2026]] article.'),
       [L('[[mx-combos]]: бонусы за форму, в которой стоят пчёлы.', '[[mx-combos]]: bonuses for the shape your bees stand in.'), L('[[mx-anomalies]] на трёх полях и [[mx-runes]], которые их запускают.', '[[mx-anomalies]] in three fields and the [[mx-runes]] that start them.'), L('Slot Swapper: меняет двух пчёл местами.', 'Slot Swapper: swaps two bees.'), '[[mx-golf]].',
         L('Always Pin: квесты сами закрепляются на экране.', 'Always Pin: quests pin themselves on the screen.'), L('Таблицы лидеров для каждой аномалии.', 'A leaderboard for each anomaly.')],
-      { h: L('Что сделать заранее', 'What to do before it') }, [
-        L('Не перестраивай улей под комбо: их ещё меняют.', 'Don’t rebuild your hive for a combo: they are still being changed.'), L('Копи [[i-bitterberry]] и [[i-neonberry]] на мутации.', 'Save [[i-bitterberry]] and [[i-neonberry]] for mutations.'),
-        L('Не трать много билетов на [[i-stinger]]: жала начнут давать за аномалии.', 'Don’t spend many tickets on [[i-stinger]]: anomalies will give them.'), L('Доделай старые квесты.', 'Finish your old quests.')]],
-      ['beesmas', 'bee-bear', 'mx-combos', 'mx-anomalies']],
+      L('Праздничная часть обновления — автоматы, квесты и снег — собрана в корне «Beesmas» внизу.', 'The holiday part of the update, the machines, quests and snow, is gathered in the “Beesmas” root below.')],
+      ['bm-2026', 'beesmas', 'snowstorm', 'bee-bear', 'mx-combos', 'mx-anomalies']],
     'up-2611': ['November 21, 2026', '21 ноября 2026', L('Мелкие удобства', 'Quality of life'), day(21, L('ноя', 'Nov'), '#3f86e0'), [[
       L('В [[s-treat]], [[s-jelly]], [[p-blender]] и [[p-wind-shrine]] можно вписать число самому.', 'You can type an amount in the [[s-treat]], [[s-jelly]], [[p-blender]] and [[p-wind-shrine]].'),
       L('В Blender кнопку можно держать, и число растёт само.', 'You can hold the Blender’s button and the amount goes up by itself.'),
@@ -171,6 +169,15 @@ const ROOT_PAGES = {}, ROOTS = [];
       ['codes', 'star-egg', 'panda-bear', 'commando-chick', 'meteor']],
   });
 
+  /* ---------- beesmas 2026 ---------- */
+  Object.assign(ROOT_PAGES, {
+    'bm-2026': ['Beesmas 2026', 'Beesmas 2026', L('Обновление от 25 декабря 2026 года', 'The update of December 25, 2026'), ['item', 'i-present'], [
+      L('Beesmas 2026 стартовало 25 декабря 2026 года вместе с большим обновлением. Что нового в нём, разбираем по частям: список ниже будет пополняться.', 'Beesmas 2026 started on December 25, 2026 together with a big update. We are going through what is new in it bit by bit: the list below will grow.'),
+      { h: L('Праздничная часть', 'The holiday part') }, [L('Квесты персонажей включают праздничные автоматы с наградами: таблица в статье [[beesmas]].', 'NPC quests switch on the holiday machines and their rewards: the table is in the [[beesmas]] article.'), L('С неба падает снег — [[snowstorm]].', 'Snow falls from the sky: [[snowstorm]].'), L('У праздничного гостя [[bee-bear]] своя цепочка квестов.', 'The holiday guest [[bee-bear]] has its own questline.')],
+      { h: L('Что ещё ждали от обновления', 'What else was expected') }, L('В тестовой версии игроки видели [[mx-combos]], [[mx-anomalies]] и [[mx-runes]], смену слотов улья (Slot Swapper) и [[mx-golf]]. Проверяем, что из этого вошло в игру, и дополним.', 'In the test version players saw [[mx-combos]], [[mx-anomalies]] and [[mx-runes]], a hive slot swapper and [[mx-golf]]. We are checking which of these made it into the game and will add them.')],
+      ['beesmas', 'snowstorm', 'bee-bear', 'mx-combos', 'mx-anomalies', 'mx-runes', 'up-2612']],
+  });
+
   /* ---------- ветки корней ---------- */
   const soon = (r, e) => L(`${r} ещё пишется: пустые соты заполним позже.`, `${e} is being written: the empty cells will be filled in later.`);
   const c = { red: ['#ffc9c0', '#b3261e', '#d8453a'], white: ['#ffffff', '#9aa7b0', '#e9eef1'], blue: ['#c9e3ff', '#1f56b0', '#3f86e0'] };
@@ -187,8 +194,10 @@ const ROOT_PAGES = {}, ROOTS = [];
     { id: 'mechanics', ru: L('Механики', 'Mechanics'), alias: 'обновление обнова новое', text: L('Светлячки, грибы, Blooms и другие механики игры, а также история обновлений.', 'Fireflies, puffshrooms, Blooms and other game mechanics, plus the update history.'), c: ['#5fcdb3', '#1f7f6c', '#d3f3ea'], groups: [
       { id: 'mx-new', ru: L('Механики игры', 'Game mechanics'), kind: 'root', kinds: { puffshrooms: 'event', 'moon-night': 'event' }, items: ['moon-night', 'puffshrooms', 'mx-blooms', 'mx-combos', 'mx-anomalies', 'mx-runes', 'mx-golf'] }, { id: 'mx-log', ru: L('Обновления', 'Updates'), kind: 'root', text: L('По порядку от дерева: от старых к новым.', 'In order from the tree: oldest to newest.'), items: ['up-2512', 'up-2712', 'up-2601', 'up-2604', 'up-2606', 'up-2611', 'up-2612'] }] },
     { id: 'helpers', ru: L('Хелпер-акки', 'Helper accounts'), alias: 'альт твинк хелпер помощник alt', text: L('Второй аккаунт, который помогает основе.', 'A second account that helps your main.'), c: ['#ffd447', '#b98305', '#ffeeb0'], groups: [
-      { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-grow'] }] });
+      { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-grow'] }] },
+    { id: 'beesmas', ru: 'Beesmas', alias: 'бисмас бизмас новогодний новый год рождество снег снежинка подарок festive christmas winter', text: L('Новогодний ивент: автоматы, квесты и обновление 2026 года.', 'The Christmas event: machines, quests and the 2026 update.'), c: ['#ff9aa8', '#b0222f', '#ffd9de'], groups: [
+      { id: 'bm-all', ru: L('Новогодний ивент', 'Christmas event'), kind: 'root', kinds: { beesmas: 'event', snowstorm: 'event' }, items: ['bm-2026', 'beesmas', 'snowstorm'] }] });
   for (const g of ROOTS[1].groups) if (g.kind === 'sticker') g.items = STICKER_GROUPS[g.id];
 }
-const ROOT_ZONE = { id: 'roots', ru: LANG === 'en' ? 'Roots' : 'Корни', branches: ROOTS.map(b => b.id), text: LANG === 'en' ? 'Under the tree: hive guides, stickers, new mechanics and helper accounts.' : 'Под деревом: гайды по ульям, стикеры, новые механики и хелпер-акки.' };
+const ROOT_ZONE = { id: 'roots', ru: LANG === 'en' ? 'Roots' : 'Корни', branches: ROOTS.map(b => b.id), text: LANG === 'en' ? 'Under the tree: hive guides, stickers, new mechanics, helper accounts and the Beesmas root.' : 'Под деревом: гайды по ульям, стикеры, новые механики, хелпер-акки и корень Beesmas.' };
 for (const b of ROOTS) b.zone = ROOT_ZONE;
