@@ -493,7 +493,7 @@ const VIEW = {
   },
   nectar(p) {
     const key = p.id.slice(2), fs = Object.keys(FIELDS).filter(f => FIELDS[f][4].toLowerCase() === key);
-    return `<p>${t('Нектар дают плантаторы: вид зависит от поля. Он копится до 24 часов, и чем его больше, тем сильнее бонусы.')}</p>${sec(t('Бонусы'), list(p.d[3]))}
+    return `<p>${t('Нектар дают плантаторы: вид зависит от поля. Он копится до 24 часов, и чем его больше, тем сильнее бонусы.')}</p><p>${t('Любой нектар также даёт ×1,01–1,05 к мёду за пыльцу.')}</p>${sec(t('Бонусы'), list(p.d[3]))}
       ${secChips(t('На каких полях'), fs)}${secChips(t('Плантаторы с прибавкой'), Object.keys(PLANTERS).filter(k => PLANTERS[k][9].includes(key)))}${secChips(t('Готовый флакон'), ['i-vial-' + key])}`;
   },
   place(p) {
