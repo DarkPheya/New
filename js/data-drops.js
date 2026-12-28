@@ -162,6 +162,46 @@ const MOB_DROPS = {
            ['Торнадо', 'Tornado', '', 'e'], ['Медведь с вытянутой головой', 'Stretched Head Bear', '', 'e'],
            ['Ваучер на двойной сбор', 'x2 Bee Gather Voucher', '', 'n']]
   },
+  aphid: {
+    note: ['Тля бывает четырёх видов, и дроп зависит от вида: обычная, яростная, бронированная и алмазная.', 'Aphids come in four types, and the drops depend on the type: Normal, Rage, Armored and Diamond.'],
+    groups: [
+      ['Обычная тля', [['Очки боя', 'Battle Points', '10'], ['Мёд', 'Honey'], ['Микро-конвертер', 'Micro-Converter'], ['Магический боб', 'Magic Bean'],
+        ['Мармелад', 'Gumdrops'], ['Печенье', 'Treat'], ['Мягкий воск', 'Soft Wax'], ['Полевые кости', 'Field Dice', '', 'r'],
+        ['Билет', 'Ticket', '', 'r'], ['Пряничный Медведь', 'Gingerbread Bear', '', '', 1], ['Тля, смотрит прямо', 'Forward Facing Aphid', '', 'r']]],
+      ['Яростная тля', [['Очки боя', 'Battle Points', '20'], ['Мёд', 'Honey'], ['Микро-конвертер', 'Micro-Converter'], ['Магический боб', 'Magic Bean'],
+        ['Мармелад', 'Gumdrops'], ['Клубника', 'Strawberry'], ['Ананас', 'Pineapple'], ['Горькая ягода', 'Bitterberry'], ['Жало', 'Stinger'],
+        ['Красный экстракт', 'Red Extract', '1–5'], ['Ферменты', 'Enzymes'], ['Муравьиный билет', 'Ant Pass'], ['Твёрдый воск', 'Hard Wax'],
+        ['Каустический воск', 'Caustic Wax'], ['Пурпурное зелье', 'Purple Potion', '', 'r'], ['Пряничный Медведь', 'Gingerbread Bear', '', '', 1],
+        ['Красный плач', 'Red Wailing Cry', '', 'e']]],
+      ['Бронированная тля', [['Очки боя', 'Battle Points', '20'], ['Мёд', 'Honey'], ['Печенье', 'Treat'], ['Микро-конвертер', 'Micro-Converter', [1, 5]],
+        ['Магический боб', 'Magic Bean'], ['Мармелад', 'Gumdrops', [3]], ['Семечка подсолнечника', 'Sunflower Seed'], ['Жало', 'Stinger'],
+        ['Кокос', 'Coconut', [1, 5]], ['Масло', 'Oil', [1, 3]], ['Ферменты', 'Enzymes'], ['Клей', 'Glue'], ['Робо-билет', 'Robo Pass'],
+        ['Твёрдый воск', 'Hard Wax'], ['Тропический напиток', 'Tropical Drink', '', 'r'], ['Снежинка', 'Snowflake', '', '', 1],
+        ['Пряничный Медведь', 'Gingerbread Bear', '', '', 1], ['Маленький щит', 'Small Shield', '', 'e']]],
+      ['Алмазная тля', [['Очки боя', 'Battle Points', '20'], ['Мёд', 'Honey'], ['Печенье', 'Treat'], ['Микро-конвертер', 'Micro-Converter'],
+        ['Полевые кости', 'Field Dice'], ['Магический боб', 'Magic Bean'], ['Мармелад', 'Gumdrops'], ['Синий экстракт', 'Blue Extract'],
+        ['Черника', 'Blueberry'], ['Твёрдый воск', 'Hard Wax'], ['Лунное очарование', 'Moon Charm'], ['Билет', 'Ticket'],
+        ['Блёстки', 'Glitter', '', 'r'], ['Закрученный воск', 'Swirled Wax', '', 'r'], ['Пурпурное зелье', 'Purple Potion', '', 'r'],
+        ['Алмазное яйцо', 'Diamond Egg', '', 'r'], ['Супер Смузи', 'Super Smoothie', '', 'v'], ['Снежинка', 'Snowflake', '', '', 1],
+        ['Алмазная кромка', 'Diamond Trim', '', 'u'], ['Алмазное скопление', 'Diamond Cluster', '', 'v'],
+        ['Волнистый голубой улей', 'Wavy Cyan Hive Skin', '', 'b']]]
+    ]
+  },
+  'bean-bugs': {
+    note: ['Бобовые жуки безобидны: их нельзя ранить, и они не нападают. Они плюются желе-бобами, которые усиливают сбор.', 'Bean Bugs are harmless: they cannot be damaged and do not attack. They spit jelly beans that boost collecting.'],
+    sure: [['Желе-бобы', 'Jelly Beans', '1–3 за залп']],
+    maybe: [['Стоящий бобовый жук', 'Standing Bean Bug', '', 'v']]
+  },
+  'cave-monster': {
+    maybe: [['Яйцо медовой пчелы', 'Honey Bee Egg', '', 'u']]
+  },
+  'stick-nymph': {
+    note: ['За победу выпадает 5 случайных токенов пятиугольником.', 'A defeat drops 5 random tokens in a pentagon.'],
+    sure: [['Мёд', 'Honey', '200 × уровень']],
+    maybe: [['Мармелад', 'Gumdrops'], ['Ананас', 'Pineapple'], ['Семечка подсолнечника', 'Sunflower Seed'], ['Печенье', 'Treat'],
+      ['Королевское желе', 'Royal Jelly'], ['Масло', 'Oil', '', 'r'], ['Магический боб', 'Magic Bean', '', 'r'], ['Ферменты', 'Enzymes', '', 'r'],
+      ['Звёздное желе', 'Star Jelly', '', 'v'], ['Идущий палочник', 'Walking Stick Nymph', '', 'e']]
+  },
   'commando-chick': {
     note: ['Loot Luck не влияет на дроп. Часть наград гарантирована после нескольких поимок.', 'Loot Luck does not affect the drops. Some rewards are guaranteed after several captures.'],
     steps: [[5, 'Клей', 'Glue'], [10, 'Золотое яйцо', 'Gold Egg'], [15, 'Звёздное желе', 'Star Jelly'], [20, 'Синий экстракт', 'Blue Extract', '3'], [25, 'Билет', 'Ticket', '100'], [30, 'Жало', 'Stinger', '10'],

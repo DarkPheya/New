@@ -526,6 +526,7 @@ const dropsHtml = dr => `${dr.note ? `<p class="note">${dr.note[en ? 1 : 0]}</p>
   ${dr.maybe && dr.maybe.length ? sec(t('Можно получить'), table([[t('Предмет'), t('Сколько'), t('Редкость')], ...dr.maybe.map(d => [dropItem(d), dropAmt(d[2]) || '—', dropRar(d) || '—'])])) : ''}
   ${dr.steps ? sec(t('Награды за победы'), table([[t('Побед'), t('Награда')], ...dr.steps.map(x => [String(x[0]), dropItem([x[1], x[2], x[3]]) + (x[3] ? ` — ${x[3]}` : '')])])) : ''}
   ${dr.levels ? sec(t('Гарантировано на уровне'), table([[t('Уровень'), t('Награда')], ...dr.levels.map(x => [String(x[0]), dropItem([x[1], x[2], x[3]]) + (x[3] ? ` — ${x[3]}` : '')])])) : ''}
+  ${dr.groups ? dr.groups.map(g => `<h4>${g[0]}</h4>${dropList(g[1])}`).join('') : ''}
   ${dr.stingers ? sec(t('Жало за победу'), table([[t('Уровень'), t('Жало'), t('Жало (Gifted)')], ...dr.stingers.map(x => [x[0] + '–' + x[1], String(x[2]), String(x[3])])])) : ''}`;
 const rich = s => s.replace(/\[\[([\w-]+)\]\]/g, (m, id) => link(id));
 const pic = (id, alt) => SHOTS.includes(id) ? `<a class="shot" href="img/places/${id}.webp" target="_blank" rel="noopener"><img src="img/places/${id}.webp" alt="${alt}"></a>` : '';
