@@ -2,7 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const tree = $('#tree'), world = $('#world'), panel = $('#panel'), tip = $('#tip'), soonDlg = $('#soon');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
-const DATA = { bee: BEES, field: FIELDS, mob: MOBS, bear: BEARS, tool: TOOLS, bag: BAGS, egg: EGGS, guide: GUIDES, wear: WEAR, amulet: AMULETS, beequip: BEEQUIPS, item: ITEMS, planter: PLANTERS, nectar: NECTARS, place: PLACES, event: EVENTS };
+const DATA = { drops: MOB_DROPS, bee: BEES, field: FIELDS, mob: MOBS, bear: BEARS, tool: TOOLS, bag: BAGS, egg: EGGS, guide: GUIDES, wear: WEAR, amulet: AMULETS, beequip: BEEQUIPS, item: ITEMS, planter: PLANTERS, nectar: NECTARS, place: PLACES, event: EVENTS };
 const PLOT = { w: '#f4f4ef', r: '#ef4a36', b: '#3b8ed1' };
 
 /* ---------- язык ---------- */
@@ -377,7 +377,7 @@ const link = id => `<a href="${href(PAGES[id])}">${both(PAGES[id])}</a>`;
 const mats = s => s.split(' ').map(x => x.split(':'));
 const parts = s => `<div class="chips">${mats(s).map(([id, n]) => `<a href="${href(PAGES[id])}">${icon(PAGES[id])}<span>${both(PAGES[id])}</span>${n ? ` <b>${num(n)}</b>` : ''}</a>`).join('')}</div>`;
 const glue = c => String(c).replace(/(\d) (?=тыс|млн|млрд|трлн|\d{3})/g, '$1\u00a0'); // число не отрывается от единицы
-const table = rows => `<div class="tbl"><table><thead><tr>${rows[0].map(c => `<th>${dual(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${glue(c)}</td>` : `<th>${dual(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = (rows, cls) => `<div class="tbl${cls ? ' ' + cls : ''}"><table><thead><tr>${rows[0].map(c => `<th>${dual(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${glue(c)}</td>` : `<th>${dual(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const sec = (h, html) => html ? `<h3>${h}</h3>${html}` : '';
 const secChips = (h, ids) => sec(h, ids.length ? chips(ids) : '');
 const shopOf = s => PAGES[s] ? link(s) : SHOP_ID[s] ? link(SHOP_ID[s]) : s;
@@ -390,7 +390,7 @@ const foldSave = () => { try { mem.set(FOLD_KEY, JSON.stringify(foldMem)); } cat
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 const fold = f => `<details class="fold" data-f="${f.id}"${folds()[f.id] === false ? '' : ' open'}><summary>${f.icon && PAGES[f.icon] ? icon(PAGES[f.icon]) : ''}<span>${f.h}</span>${CHEV}</summary><div class="fbody">${blocks(f.body)}</div></details>`;
 const foldbar = l => `<div class="fbar"><button type="button" data-fa="0">${l[0]}</button><button type="button" data-fa="1">${l[1]}</button></div>`;
-const blocks = a => a.map(x => typeof x === 'string' ? `<p>${x}</p>` : Array.isArray(x) ? list(x) : x.fold ? fold(x.fold) : x.foldbar ? foldbar(x.foldbar) : x.h ? `<h3>${x.h}</h3>` : x.t ? table(x.t) : x.img ? `<a class="shot" href="${x.img}" target="_blank" rel="noopener"><img src="${x.img}" alt="${x.alt || ''}"></a>` : recipes()).join('');
+const blocks = a => a.map(x => typeof x === 'string' ? `<p>${x}</p>` : Array.isArray(x) ? list(x) : x.fold ? fold(x.fold) : x.foldbar ? foldbar(x.foldbar) : x.h ? `<h3>${x.h}</h3>` : x.t ? table(x.t, x.c) : x.img ? `<a class="shot" href="${x.img}" target="_blank" rel="noopener"><img src="${x.img}" alt="${x.alt || ''}"></a>` : recipes()).join('');
 panel.addEventListener('toggle', e => { const d = e.target; if (d.tagName !== 'DETAILS' || !d.dataset.f) return; folds()[d.dataset.f] = d.open; foldSave(); }, true);
 
 /* обратные ссылки: куда уходит предмет и что продаёт магазин */
@@ -439,10 +439,11 @@ const VIEW = {
       ${secChips(t('Плантаторы, которые растут здесь быстрее'), Object.keys(PLANTERS).filter(k => PLANTERS[k][8].includes(p.id)))}`;
   },
   mob(p) {
-    const [, , lv, re, hp, fs, wh, d] = p.d;
+    const [, , lv, re, hp, fs, wh, d] = p.d, dr = MOB_DROPS[p.id] || {};
     return `<p>${d}</p>${stats([lv && [t('Уровень'), lv], re && [t('Возрождение'), re], hp && [t('Здоровье'), hp]])}
       ${wh ? sec(t('Где найти'), `<p>${wh}.</p>`) : ''}${secChips(t('Поля'), fs)}
-      ${sec(t('Советы для боя'), `<p>${t('Если пчела ниже моба на 1 уровень, она попадает в половине случаев, на 2 уровня: в четверти. Gifted Vicious Bee сокращает возрождение большинства мобов на 15%.')}</p>${chips(['vicious-bee', 'bond'])}`)}`;
+      ${sec(t('Советы для боя'), `<p>${t('Если пчела ниже моба на 1 уровень, она попадает в половине случаев, на 2 уровня: в четверти. Gifted Vicious Bee сокращает возрождение большинства мобов на 15%.')}</p>${chips(['vicious-bee', 'bond'])}`)}
+      ${dropsHtml(dr)}`;
   },
   bear(p) {
     const [, , need, where, q, rew] = p.d;
@@ -462,7 +463,7 @@ const VIEW = {
   },
   egg(p) {
     const [, , odds, d, how] = p.d;
-    return `<p>${d}</p>${odds ? `<h3>${t('Кто выпадет')}</h3><ul class="odds">${odds.map(o => `<li style="--d:${RARITIES[o[0]].color}"><a href="#/g/r-${o[0]}">${RARITIES[o[0]].ru}</a><span class="bar"><i style="width:${o[1]}%"></i></span><b>${num(o[1])}%</b></li>`).join('')}</ul>` : ''}${sec(t('Где взять'), list(how))}${secChips(t('Для чего нужно'), USED[p.id] || [])}`;
+    return `<p>${d}</p>${odds ? `<h3>${t('Кто выпадет')}</h3><ul class="odds">${odds.map(o => `<li style="--d:${RARITIES[o[0]].color}"><a href="#/g/r-${o[0]}">${RARITIES[o[0]].ru}</a><span class="bar"><i style="width:${o[1]}%"></i></span><b>${num(o[1])}%</b></li>`).join('')}</ul>` : ''}${sec(t('Где взять'), list(how))}${secChips(t('Кто роняет'), DROPPED_BY[p.en.toLowerCase()] || [])}${secChips(t('Для чего нужно'), USED[p.id] || [])}`;
   },
   wear(p) {
     const [, , price, from, m, text, bon, pas] = p.d, shop = PAGES[from];
@@ -484,7 +485,8 @@ const VIEW = {
   item(p) {
     const [, , text, rec, how] = p.d;
     return `<p>${text}</p>${rec ? sec(t('Рецепт для Blender'), parts(rec)) : ''}${how.length ? sec(t('Где взять'), list(how)) : ''}
-      ${secChips(t('Какие плантаторы дают'), growers(p.id))}${secChips(t('Для чего нужно'), USED[p.id] || [])}`;
+      ${secChips(t('Какие плантаторы дают'), growers(p.id))}${secChips(t('Для чего нужно'), USED[p.id] || [])}
+      ${secChips(t('Кто роняет'), DROPPED_BY[p.en.toLowerCase()] || [])}`;
   },
   planter(p) {
     const [, , h, pol, puff, price, from, m, fast, nect, bonus, notes] = p.d, shop = PAGES[from];
@@ -494,6 +496,9 @@ const VIEW = {
   nectar(p) {
     const key = p.id.slice(2), fs = Object.keys(FIELDS).filter(f => FIELDS[f][4].toLowerCase() === key);
     return `<p>${t('Нектар дают плантаторы: вид зависит от поля. Он копится до 24 часов, и чем его больше, тем сильнее бонусы.')}</p><p>${t('Любой нектар также даёт ×1,01–1,05 к мёду за пыльцу.')}</p>${sec(t('Бонусы'), list(p.d[3]))}
+      ${sec(t('Как растут бонусы'), `<p>${t('Бонус растёт по формуле: минимум + (максимум − минимум) × (время нектара / 24 часа)^0,7. То есть к концу суток он приближается к максимуму, но первые часы дают больше всего.')}</p>`)}
+      ${sec(t('Кто помогает'), `<p>${t('Shy Bee с пассивкой Nectar Lover пьёт нектар вдвое чаще и даёт вдвое больше нектара и роста.')}</p>`)}
+      ${sec(t('Где нектара не бывает'), `<p>${t('Нектар нельзя собрать с Ant Field и Hub Field.')}</p>`)}
       ${secChips(t('На каких полях'), fs)}${secChips(t('Плантаторы с прибавкой'), Object.keys(PLANTERS).filter(k => PLANTERS[k][9].includes(key)))}${secChips(t('Готовый флакон'), ['i-vial-' + key])}`;
   },
   place(p) {
@@ -511,6 +516,17 @@ const VIEW = {
   root(p) { return rich(blocks(p.d[4])) + secChips(t('Связанные страницы'), p.d[5]); },
 };
 const ID_OF = {}; for (const id in PAGES) if (['item', 'egg', 'planter'].includes(PAGES[id].kind)) ID_OF[PAGES[id].en] ??= id; // предмет по английскому имени
+const DROP_ID = {}; // имя предмета в дропе -> страница
+for (const id in PAGES) if (!['mob', 'field', 'bear', 'place', 'guide', 'event', 'root'].includes(PAGES[id].kind)) DROP_ID[PAGES[id].en.toLowerCase()] ??= id;
+const dropItem = d => { const i = DROP_ID[String(d[1]).toLowerCase()]; return i ? link(i) : (en ? d[1] : d[0]); };
+const dropAmt = a => Array.isArray(a) ? (en ? 'in\u00a0' : 'по\u00a0') + a.join(',\u00a0') : a;
+const dropRar = d => [d[3] ? STICKER_RARE[d[3]][en ? 1 : 0] : '', d[4] ? t('Beesmas') : ''].filter(Boolean).join(', ');
+const dropList = a => a && a.length ? `<ul>${a.map(d => `<li>${dropItem(d)}${d[2] ? ` — ${dropAmt(d[2])}` : ''}${dropRar(d) ? ` <small>(${dropRar(d)})</small>` : ''}</li>`).join('')}</ul>` : '';
+const dropsHtml = dr => `${dr.note ? `<p class="note">${dr.note[en ? 1 : 0]}</p>` : ''}${sec(t('Первое убийство'), dropList(dr.first))}${sec(t('Всегда падает'), dropList(dr.sure))}
+  ${dr.maybe && dr.maybe.length ? sec(t('Можно получить'), table([[t('Предмет'), t('Сколько'), t('Редкость')], ...dr.maybe.map(d => [dropItem(d), dropAmt(d[2]) || '—', dropRar(d) || '—'])])) : ''}
+  ${dr.steps ? sec(t('Награды за победы'), table([[t('Побед'), t('Награда')], ...dr.steps.map(x => [String(x[0]), dropItem([x[1], x[2], x[3]]) + (x[3] ? ` — ${x[3]}` : '')])])) : ''}
+  ${dr.levels ? sec(t('Гарантировано на уровне'), table([[t('Уровень'), t('Награда')], ...dr.levels.map(x => [String(x[0]), dropItem([x[1], x[2], x[3]]) + (x[3] ? ` — ${x[3]}` : '')])])) : ''}
+  ${dr.stingers ? sec(t('Жало за победу'), table([[t('Уровень'), t('Жало'), t('Жало (Gifted)')], ...dr.stingers.map(x => [x[0] + '–' + x[1], String(x[2]), String(x[3])])])) : ''}`;
 const rich = s => s.replace(/\[\[([\w-]+)\]\]/g, (m, id) => link(id));
 const pic = (id, alt) => SHOTS.includes(id) ? `<a class="shot" href="img/places/${id}.webp" target="_blank" rel="noopener"><img src="img/places/${id}.webp" alt="${alt}"></a>` : '';
 const shot = p => {

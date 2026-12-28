@@ -148,11 +148,13 @@ footer a{color:#fff}
 .body .note{font-size:14px;color:var(--soft)}
 .stats+p,.stats+.tbl{margin-top:16px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:0 0 14px}
-.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 12px}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 9px}
 .tbl thead th{font-weight:500;font-size:14px;color:var(--soft);background:var(--wash)}
 .tbl tbody th{font-weight:650}
 .tbl tbody tr+tr>*{border-top:1px solid var(--line)}
+.tbl thead th .en{display:block;font-size:11px} /* английское имя редкости — отдельной строкой, таблица уже */
+.tbl.wide table{font-size:11.5px}.tbl.wide th,.tbl.wide td{padding:6px 3px;white-space:nowrap}
 .tbl small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 .body ul{margin:0 0 14px;padding-left:20px}
 .body li{margin:5px 0}
@@ -231,6 +233,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
 @media (max-width:960px) and (min-width:761px){.read #modes{flex-direction:column}.read #tour-btn{display:none}}
 
 @media (max-width:760px){
+  .tbl .en{display:none} /* на телефоне в таблицах хватает русского названия */
   header{padding:12px 14px;gap:8px}
   .btn{padding:0 9px;min-width:44px;height:44px;justify-content:center}.btn b{width:18px}
   #modes{position:absolute;left:14px;right:14px;top:70px;gap:8px;justify-content:space-between}
