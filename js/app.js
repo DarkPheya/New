@@ -523,7 +523,9 @@ const dropAmt = a => Array.isArray(a) ? (en ? 'in\u00a0' : 'по\u00a0') + a.joi
 const dropRar = d => [d[3] ? STICKER_RARE[d[3]][en ? 1 : 0] : '', d[4] ? t('Beesmas') : ''].filter(Boolean).join(', ');
 const dropList = a => a && a.length ? `<ul>${a.map(d => `<li>${dropItem(d)}${d[2] ? ` — ${dropAmt(d[2])}` : ''}${dropRar(d) ? ` <small>(${dropRar(d)})</small>` : ''}</li>`).join('')}</ul>` : '';
 const dropsHtml = dr => `${dr.note ? `<p class="note">${dr.note[en ? 1 : 0]}</p>` : ''}${sec(t('Первое убийство'), dropList(dr.first))}${sec(t('Всегда падает'), dropList(dr.sure))}
-  ${dr.maybe && dr.maybe.length ? sec(t('Можно получить'), table([[t('Предмет'), t('Сколько'), t('Редкость')], ...dr.maybe.map(d => [dropItem(d), dropAmt(d[2]) || '—', dropRar(d) || '—'])])) : ''}
+  ${dr.maybe && dr.maybe.length ? sec(t('Можно получить'), dr.maybe.every(d => !d[2] && !d[3] && !d[4]) ? dropList(dr.maybe) : table([[t('Предмет'), t('Сколько'), t('Редкость')], ...dr.maybe.map(d => [dropItem(d), dropAmt(d[2]) || '—', dropRar(d) || '—'])])) : ''}
+  ${dr.hp ? sec(t('Здоровье по уровням'), table([[t('Уровень'), t('Здоровье')], ...dr.hp.map(x => [String(x[0]), num(x[1])])])) : ''}
+  ${dr.tips ? sec(t('Стратегия'), `<ul>${dr.tips.map(x => `<li>${x[en ? 1 : 0]}</li>`).join('')}</ul>`) : ''}
   ${dr.steps ? sec(t('Награды за победы'), table([[t('Побед'), t('Награда')], ...dr.steps.map(x => [String(x[0]), dropItem([x[1], x[2], x[3]]) + (x[3] ? ` — ${x[3]}` : '')])])) : ''}
   ${dr.levels ? sec(t('Гарантировано на уровне'), table([[t('Уровень'), t('Награда')], ...dr.levels.map(x => [String(x[0]), dropItem([x[1], x[2], x[3]]) + (x[3] ? ` — ${x[3]}` : '')])])) : ''}
   ${dr.groups ? dr.groups.map(g => `<h4>${g[0]}</h4>${dropList(g[1])}`).join('') : ''}

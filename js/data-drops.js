@@ -206,7 +206,65 @@ const MOB_DROPS = {
     note: ['Loot Luck не влияет на дроп. Часть наград гарантирована после нескольких поимок.', 'Loot Luck does not affect the drops. Some rewards are guaranteed after several captures.'],
     steps: [[5, 'Клей', 'Glue'], [10, 'Золотое яйцо', 'Gold Egg'], [15, 'Звёздное желе', 'Star Jelly'], [20, 'Синий экстракт', 'Blue Extract', '3'], [25, 'Билет', 'Ticket', '100'], [30, 'Жало', 'Stinger', '10'],
             [40, 'Муравьиный билет', 'Ant Pass', '10'], [40, 'Жало', 'Stinger', '10'], [50, 'Мифическое яйцо', 'Mythic Egg'], [100, 'Звёздное печенье', 'Star Treat'], [200, 'Яйцо Commander Bee', 'Commander Bee Egg']]
-  }
+  },
+  cogmower: {
+    hp: [[6, 5400], [7, 6400], [8, 7400], [9, 8400], [10, 9400], [11, 11000], [12, 12000], [13, 13400], [14, 15000], [15, 17000], [16, 18000], [17, 20000], [18, 23000]]
+  },
+  'golden-cogmower': {
+    note: ['За золотую косилку не дают ни очков боя, ни опыта — только шестерёнки, а изредка ещё и воск.', 'The Golden Cogmower gives no battle points or experience — only gears and, rarely, some wax.'],
+    sure: [['Шестерёнки', 'Gears', '14–20']],
+    maybe: [['Бирюзовый жужжащий воск', 'Cyan Buzz Wax', '', 'v']],
+    hp: [[6, 5400], [7, 6400], [8, 7400], [9, 8400], [10, 9400], [11, 11000], [12, 12000], [14, 15000], [20, 30000]],
+    tips: [['Косилки не идут за игроком, а лишь держатся своей траектории — их легко обойти.', 'Cogmowers do not chase the player and only keep to their path, so they are easy to avoid.'],
+      ['Встаньте рядом с косилкой: пчёлы зафиксируются на ней и быстро нанесут урон.', 'Stand next to the Cogmower so your bees lock onto it and deal damage quickly.'],
+      ['Злобная пчела очень сильна по одиночной цели, а Цифровая пчела может оглушить косилку и усилить урон способностью Mind Hack.', 'Vicious Bee is very strong against a single target, and Digital Bee can stun the Cogmower and boost damage with Mind Hack.'],
+      ['Сразу после начала раунда используйте красную пушку, чтобы проверить всё поле: так вы сразу найдёте золотую косилку.', 'Right after the round starts, use the red cannon to scan the whole field and spot the Golden Cogmower at once.']]
+  },
+  'party-cogmower': {
+    note: ['На робо-вечеринке мобы роняют только мёд и случайный набор предметов — редкость на вики не указана.', 'At the Robo Party the mobs drop only honey and a random set of items — the wiki gives no rarity.'],
+    sure: [['Мёд', 'Honey']],
+    maybe: [['Благословение робо-вечеринки', 'Robo Party Blessing'], ['Робо-билет', 'Robo Pass'], ['Билет', 'Ticket'], ['Мармелад', 'Gumdrops'], ['Королевское желе', 'Royal Jelly'], ['Жимолость', 'Honeysuckle'], ['Вертушка', 'Whirligig'], ['Желе-бобы', 'Jelly Beans'], ['Неоновая ягода', 'Neonberry'], ['Мягкий воск', 'Soft Wax'], ['Твёрдый воск', 'Hard Wax'], ['Розовый шарик', 'Pink Balloon'], ['Красный шарик', 'Red Balloon'], ['Белый шарик', 'White Balloon'], ['Билетный планатор', 'Ticket Planter']],
+    hp: [[1, 750], [3, 1400], [4, 2000], [5, 2300], [6, 2700], [7, 3200], [8, 3700], [9, 4200], [10, 4700], [11, 5500], [14, 7500], [15, 8500], [16, 9500], [20, 15000], [21, 16000], [22, 17000], [23, 18000]]
+  },
+  'party-cogturret': {
+    note: ['На робо-вечеринке мобы роняют только мёд и случайный набор предметов — редкость на вики не указана.', 'At the Robo Party the mobs drop only honey and a random set of items — the wiki gives no rarity.'],
+    sure: [['Мёд', 'Honey']],
+    maybe: [['Благословение робо-вечеринки', 'Robo Party Blessing'], ['Билет', 'Ticket'], ['Королевское желе', 'Royal Jelly'], ['Мармелад', 'Gumdrops'], ['Микро-конвертер', 'Micro-Converter'], ['Вертушка', 'Whirligig'], ['Жимолость', 'Honeysuckle'], ['Желе-бобы', 'Jelly Beans'], ['Неоновая ягода', 'Neonberry'], ['Мягкий воск', 'Soft Wax'], ['Розовый шарик', 'Pink Balloon'], ['Красный шарик', 'Red Balloon'], ['Белый шарик', 'White Balloon'], ['Билетный планатор', 'Ticket Planter'], ['Робо-билет', 'Robo Pass']],
+    hp: [[5, 1800], [6, 2300], [7, 2800], [8, 3300], [9, 4300], [10, 5700], [11, 6800], [12, 7800], [13, 8800], [14, 9800], [15, 11000], [16, 12000], [18, 14200], [19, 15500], [20, 17000], [21, 19000], [22, 20000], [23, 21000]]
+  },
+  'party-mechsquito': {
+    note: ['На робо-вечеринке мобы роняют только мёд и случайный набор предметов — редкость на вики не указана.', 'At the Robo Party the mobs drop only honey and a random set of items — the wiki gives no rarity.'],
+    sure: [['Мёд', 'Honey']],
+    maybe: [['Благословение робо-вечеринки', 'Robo Party Blessing'], ['Мармелад', 'Gumdrops'], ['Королевское желе', 'Royal Jelly'], ['Микро-конвертер', 'Micro-Converter'], ['Вертушка', 'Whirligig'], ['Жимолость', 'Honeysuckle'], ['Неоновая ягода', 'Neonberry'], ['Мягкий воск', 'Soft Wax'], ['Твёрдый воск', 'Hard Wax'], ['Розовый шарик', 'Pink Balloon'], ['Красный шарик', 'Red Balloon'], ['Белый шарик', 'White Balloon'], ['Билетный планатор', 'Ticket Planter'], ['Робо-билет', 'Robo Pass']],
+    hp: [[1, 60], [2, 120], [3, 200], [4, 250], [5, 400], [6, 600], [7, 900], [8, 1100], [9, 1300], [10, 1500], [11, 1800], [12, 2000], [13, 2200], [14, 2500], [15, 2800], [16, 3200], [19, 3700], [20, 4000], [21, 4200], [22, 4400], [23, 4600], [27, 5400], [29, 5600]]
+  },
+  'party-mega-mechsquito': {
+    note: ['На робо-вечеринке мобы роняют только мёд и случайный набор предметов — редкость на вики не указана.', 'At the Robo Party the mobs drop only honey and a random set of items — the wiki gives no rarity.'],
+    sure: [['Мёд', 'Honey']],
+    maybe: [['Благословение робо-вечеринки', 'Robo Party Blessing'], ['Билет', 'Ticket'], ['Королевское желе', 'Royal Jelly'], ['Мармелад', 'Gumdrops'], ['Микро-конвертер', 'Micro-Converter'], ['Жимолость', 'Honeysuckle'], ['Вертушка', 'Whirligig'], ['Желе-бобы', 'Jelly Beans'], ['Неоновая ягода', 'Neonberry'], ['Твёрдый воск', 'Hard Wax'], ['Розовый шарик', 'Pink Balloon'], ['Красный шарик', 'Red Balloon'], ['Робо-Медведь на празднике', 'Party Robo Bear', '', 'f']],
+    hp: [[11, 6500], [12, 6750], [13, 7000], [14, 7250], [15, 7500], [16, 7750], [17, 8000], [18, 8250], [19, 9000], [20, 10000], [21, 11000], [22, 12000], [23, 13000]]
+  },
+  'festive-stick-nymph': {
+    note: ['Праздничные нимфы не прыгают, поэтому, оказавшись выше их досягаемости, вы в безопасности. Могут выйти из поля и пройти через некоторые объекты.', 'Festive nymphs cannot jump, so you are safe once you are out of their reach. They can leave the field and pass through some objects.'],
+    sure: [['Мёд', 'Honey', 'от 100, растёт с уровнем'], ['Снежинки', 'Snowflakes', 'от 3, зависит от уровня'], ['Благословение праздничных нимф', 'Festive Blessing of Nymphs', 'шанс 1 из 3']],
+    maybe: [['Полевые кости', 'Field Dice'], ['Семечка подсолнечника', 'Sunflower Seed'], ['Клубника', 'Strawberry'], ['Магический боб', 'Magic Bean'], ['Микро-конвертер', 'Micro-Converter'],
+      ['Неоновая ягода', 'Neonberry'], ['Лунное очарование', 'Moon Charm'], ['Ферменты', 'Enzymes'], ['Мармелад', 'Gumdrops'], ['Ананас', 'Pineapple'], ['Масло', 'Oil'], ['Клей', 'Glue'],
+      ['Черника', 'Blueberries'], ['Звёздное желе', 'Star Jelly', '', 'u'], ['Золотое яйцо', 'Gold Egg', '', 'u'], ['Желе-бобы', 'Jelly Beans', '', 'u'],
+      ['Ночной колокол', 'Night Bell', '', 'r'], ['Алмазное яйцо', 'Amethyst Egg', '', 'r'], ['Бумажный ангел', 'Paper Angel', '', 'r'],
+      ['Праздничный боб', 'Party Bean', '', 'v'], ['Звёздное печенье', 'Star Cookie', '', 'e']],
+    hp: [[1, 50], [2, 70], [3, 110], [4, 170], [5, 250], [6, 350], [7, 470], [8, 610], [9, 770], [10, 950], [11, 1050], [12, 1150], [13, 1370], [14, 1610], [15, 1870], [16, 2150], [17, 2450], [18, 2770]]
+  },
+  slime: {
+    sure: [['Кирпичи', 'Bricks', 'растёт с уровнем']],
+    hp: [[1, 100], [2, 200], [3, 300], [4, 400], [5, 500], [6, 600], [7, 700], [8, 800], [9, 900], [10, 1000], [11, 1250], [12, 1500], [13, 1750], [14, 2000], [15, 2500], [16, 3000], [17, 4000], [18, 6000], [19, 9000], [20, 10000], [21, 12000], [26, 17500]],
+    tips: [['На высоких раундах стройте кирпичные стены поперёк пещеры, откуда выходят монстры, — так слаймы будут дольше разрушать преграду.', 'On higher rounds build brick walls across the cave the monsters come from, so the slimes take longer to break through.'],
+      ['Мечом бейте по сердцевине слайма, а не по оболочке.', 'Hit the slime\'s core with the sword, not its shell.']]
+  },
+  zombie: {
+    note: ['Один из двух мобов (второй — слайм), которых не останавливает Mind Hack Цифровой пчелы.', 'One of the two mobs (the other is the Slime) that are not stopped by Digital Bee\'s Mind Hack.'],
+    sure: [['Кирпичи', 'Bricks', 'растёт с уровнем']],
+    hp: [[1, 80], [2, 150], [3, 200], [4, 250], [5, 300], [6, 350], [7, 400], [8, 450], [9, 500], [11, 900], [12, 1000], [13, 1100], [14, 1300], [15, 1500], [16, 2000], [17, 2500], [18, 3000], [19, 5000]]
+  },
 };
 
 /* кто роняет предмет: английское имя -> мобы */
