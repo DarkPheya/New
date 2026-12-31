@@ -96,13 +96,213 @@ const ROOT_PAGES = {}, ROOTS = [];
       L('Руна висит на стене рядом с полем и показывает форму. Поставь в улей любое комбо такой же формы, и руна запустит аномалию.', 'A rune is on a wall near a field and shows a shape. Put any combo of the same shape in your hive, and the rune starts an anomaly.'),
       [L('Форма меняется примерно раз в 2 часа. После запуска руна отдыхает около 30 минут.', 'The shape changes about every 2 hours. After use the rune rests for about 30 minutes.'),
         L('Когда форма подходит, игра издаёт звук.', 'The game plays a sound when the shape matches.'),
-        L('Новый предмет Rune Shards запускает аномалию без формы. Где его брать, пока неизвестно.', 'A new item, Rune Shards, starts an anomaly without a shape. How to get it is not known yet.')],
+        L('Новый предмет [[i-rune-shards]] запускает аномалию без формы. Его дают подарки Beesmas 2026: Lilac, Puffy, Rainbow, Mythic и Corrugated.', 'A new item, [[i-rune-shards]], starts an anomaly without a shape. The Beesmas 2026 gifts give it: Lilac, Puffy, Rainbow, Mythic and Corrugated.')],
       { h: L('Какой значок нужен', 'Which badge you need') }, { t: [[L('Поле', 'Field'), L('Значок Hive Combo', 'Hive Combo badge')], ['Bamboo Field', 'Cadet'], ['Sunflower Field', 'Hotshot'], ['Rose Field', 'Ace']] }],
       ['mx-anomalies', 'mx-combos', 'bamboo', 'sunflower', 'rose']],
     'mx-golf': ['Mini Golf', 'Мини-гольф', TEST, `<ellipse cx="50" cy="84" rx="40" ry="11" fill="#6cc04a" ${ink}/><path d="M44 82V10" ${ink}/><path d="M46 11 84 26 46 41Z" fill="#d8453a" ${ink}/><circle cx="68" cy="77" r="8" fill="#fff" ${ink}/>`, [
       L('Поле для гольфа уже стоит в тестовой версии, но сыграть пока нельзя. Что дадут за игру, неизвестно.', 'The golf course is already in the test version, but you can’t play yet. The rewards are not known.'),
       L('Похожая игра уже была на Beesmas зимой 2024 года у [[sun-bear]]. Допишем страницу, когда гольф откроют.', 'A similar game was run by [[sun-bear]] at Beesmas in winter 2024. We will fill in this page when golf opens.')],
       ['sun-bear', 'beesmas', 'up-2612']],
+    'mx-tokens': ['Tokens', 'Токены', L('Четыре вида: полевые, способностей, с ростков и постоянные', 'Four kinds: field, ability, sprout and persistent'), `<circle cx="50" cy="50" r="34" fill="#f7cb3f" ${ink}/><circle cx="50" cy="50" r="22" fill="#ffe27a" ${ink}/><path d="M50 36v28M42 46h16M42 56h12" stroke="#1b2a35" stroke-width="5" stroke-linecap="round"/>`, [
+      L('Токен — это предмет, который лежит на поле или летит к тебе. Наступи на него, и он сработает. По способу появления их четыре вида.', 'A token is an item that lies on a field or flies to you. Step on it and it works. There are four kinds by the way they appear.'),
+      { h: L('Обычные (полевые) токены', 'Common (field) tokens') },
+      L('Появляются сами на поле во время сбора пыльцы. У каждого свой шанс. Подробности — на странице [[mx-field-tokens]].', 'They appear on a field by themselves while you gather pollen. Each one has its own chance. Details are on the [[mx-field-tokens]] page.'),
+      { h: L('Токены способностей', 'Ability tokens') },
+      L('Монеты с золотым свечением: их бросают пчёлы, когда срабатывает способность. Подробности — на странице [[mx-ability-tokens]].', 'Coins with a golden glow: bees drop them when an ability fires. Details are on the [[mx-ability-tokens]] page.'),
+      { h: L('Токены с ростков', 'Sprout tokens') },
+      L('Росток лопается, когда на его поле собирают пыльцу, и из него вылетают токены. Подробности — на странице [[mx-sprout-tokens]].', 'A sprout pops when pollen is gathered on its field, and tokens fly out of it. Details are on the [[mx-sprout-tokens]] page.'),
+      { h: L('Постоянные токены', 'Persistent tokens') },
+      L('Лежат на карте постоянно и собираются один раз. Многие спрятаны или труднодоступны. Что лежит на каждом уровне поля — на странице [[mx-persistent]].', 'They lie on the map permanently and can be collected once. Many are hidden or hard to reach. What lies on each field tier is on the [[mx-persistent]] page.'),
+      L('Пропущенные токены уходят в инвентарь после того, как исчезнут.', 'Missed tokens go to the inventory after they disappear.')],
+      ['mx-field-tokens', 'mx-ability-tokens', 'mx-sprout-tokens', 'mx-persistent', 'sprouts', 'i-ticket']],
+
+    'mx-field-tokens': ['Field Tokens', 'Полевые токены', L('Токены, которые появляются на поле сами', 'Tokens that appear on a field by themselves'), `<circle cx="50" cy="50" r="34" fill="#8bc34a" ${ink}/><path d="M50 22c10 8 16 16 16 26a16 16 0 0 1-32 0c0-10 6-18 16-26Z" fill="#fff" ${ink}/><circle cx="50" cy="52" r="6" fill="#f7cb3f" ${ink}/>`, [
+      L('Полевые токены лежат на поле и появляются сами, пока пчёлы собирают пыльцу. Наступи, чтобы собрать.', 'Field tokens lie on a field and appear by themselves while bees gather pollen. Step on one to collect it.'),
+      { h: L('Что бывает', 'What there is') }, { t: [[L('Токен', 'Token'), L('Шанс', 'Chance'), L('Где и как', 'Where and how')],
+        ['Honey', L('1 из 10', '1 in 10'), L('Чаще по мокрой траве и в челлендже жука-палочника', 'More often on wet grass and in the Stick Bug Challenge')],
+        ['Ticket', L('1 из 1000', '1 in 1,000'), ''],
+        ['Moon Charm', '100%', L('Там, где садятся светлячки: клубника, паук, бамбук, ананас, кактус, розы', 'Where fireflies land: Strawberry, Spider, Bamboo, Pineapple, Cactus, Rose')],
+        ['Red Extract', '', L('На определённых полях', 'On certain fields')]] }],
+      ['mx-tokens', 'moon-night', 'i-moon', 'i-red-extract', 'i-ticket']],
+
+    'mx-ability-tokens': ['Ability Tokens', 'Токены способностей', L('Монеты с золотым свечением', 'Coins with a golden glow'), `<circle cx="50" cy="50" r="32" fill="#f7cb3f" ${ink}/><circle cx="50" cy="50" r="20" fill="#fff3c4" ${ink}/><path d="M50 40v20M43 50h14" stroke="#c98d12" stroke-width="5" stroke-linecap="round"/>`, [
+      L('Пчёлы бросают токены способностей, когда срабатывает их способность. Это монеты с золотым свечением.', 'Bees drop ability tokens when their ability fires. They look like coins with a golden glow.'),
+      [L('Другие игроки их не видят и собрать не могут.', 'Other players cannot see or collect them.'),
+        L('Если токен не собрать, он исчезает.', 'An uncollected token disappears.'),
+        L('Токены копятся, и тогда каждый следующий усиливает предыдущий.', 'Tokens stack, so each next one strengthens the previous.'),
+        L('Некоторые способности бросают токен только когда пчела «Активна».', 'Some abilities drop a token only while the bee is “Active”.')],
+      L('Какие токены бросает каждая пчела — смотрите на её странице в разделе «Пчёлы».', 'The tokens each bee drops are listed on its page in the “Bees” section.')],
+      ['mx-tokens', 'basic-bee', 'bond']],
+
+    'mx-sprout-tokens': ['Sprout Tokens', 'Токены с ростков', L('Вылетают из лопнувшего ростка', 'Fly out of a popped sprout'), `<path d="M50 90V52" stroke="#1b2a35" stroke-width="5" stroke-linecap="round"/><path d="M50 62C34 62 24 50 22 34c16 0 28 10 28 28Z" fill="#8bc34a" ${ink}/><path d="M50 54c16 0 26-12 28-28-16 0-28 10-28 28Z" fill="#6aa84f" ${ink}/>`, [
+      L('Когда на поле с ростком собирают пыльцу, росток лопается и вылетают токены.', 'When pollen is gathered on a field with a sprout, the sprout pops and tokens fly out.'),
+      [L('Внутри: угощения, мёд, желе, билеты и яйца.', 'Inside: treats, honey, jelly, tickets and eggs.'),
+        L('Каждый токен живёт 7 секунд: собирай быстро.', 'Each token lasts 7 seconds: be quick.')],
+      L('Откуда берутся ростки и что ещё из них выпадает — на странице [[sprouts]].', 'Where sprouts come from and what else drops from them is on the [[sprouts]] page.')],
+      ['sprouts', 'mx-tokens', 'i-magic-bean']],
+
+    'mx-persistent': ['Persistent Tokens', 'Постоянные токены', L('Лежат на карте и собираются один раз', 'They lie on the map and can be collected once'), `<rect x="14" y="26" width="72" height="48" rx="10" fill="#c9a85c" ${ink}/><rect x="14" y="26" width="72" height="14" rx="7" fill="#e8cf94" ${ink}/><circle cx="50" cy="56" r="10" fill="#fff3c4" ${ink}/>`, [
+      L('Постоянные токены лежат на карте постоянно и собираются один раз. Многие спрятаны или труднодоступны.', 'Persistent tokens lie on the map permanently and can be collected once. Many are hidden or hard to reach.'),
+      L('Награда зависит от уровня поля. Ниже — что и с каким шансом выпадает на каждом уровне.', 'The reward depends on the field tier. Below is what drops on each tier and how often.'),
+      { t: [[L('Предмет', 'Item'), L('Уровень', 'Tier'), L('Шанс, %', 'Chance, %')],
+        [L('Мёд', 'Honey'), L('Обычный / Редкий / Эпический / Легендарный / Верховный / Лунный / Мармеладный / Праздничный / Отладочный', 'Common / Rare / Epic / Legendary / Supreme / Moon / Gummy / Festive / Debug'), '60 / 70 / 80 / 90 / 100 / 80 / 80 / 100 / 0'],
+        [L('Желе', 'Jelly'), L('тот же порядок', 'the same order'), '40 / 60 / 80 / 90 / 100 / 0 / 0 / 90 / 0'],
+        [L('Билет', 'Ticket'), '', '15 / 50 / 80 / 90 / 100 / 0 / 0 / 90 / 0'],
+        [L('Печенье, семечка, клубника, ананас, черника', 'Treats: Strawberry, Blueberry, Seeds, Pineapple'), '', '60 / 70 / 80 / 90 / 100 / 0 / 0 / 90 / 0'],
+        [L('Лунное очарование', 'Moon Charm'), L('Лунный / Праздничный', 'Moon / Festive'), '100 / 50'],
+        [L('Мармелад', 'Gumdrops'), L('Мармеладный / Праздничный', 'Gummy / Festive'), '100 / 50'],
+        [L('Праздничное благословение, Приветствие', 'Festive Blessing, Greeting'), L('Праздничный', 'Festive'), '100'],
+        [L('Магический боб', 'Magic Bean'), L('тот же порядок', 'the same order'), '5 / 10 / 15 / 20 / 25 / 15 / 15 / 40 / 0'],
+        [L('Звёздное желе', 'Star Jelly'), L('Верховный / Лунный / Праздничный', 'Supreme / Moon / Festive'), '50 / 5 / 10'],
+        [L('Лунные блёстки', 'Moon Glitter'), L('тот же порядок', 'the same order'), '1 / 5 / 10 / 20 / 25 / 10 / 5 / 20 / 0'],
+        [L('Клей', 'Glue'), L('Мармеладный / Праздничный', 'Gummy / Festive'), '30 / 20'],
+        [L('Ферменты, масло, экстракты', 'Enzymes, Oil, Extracts'), L('тот же порядок', 'the same order'), '5 / 10 / 15 / 30 / 50 / 0 / 0 / 40 / 0'],
+        [L('Обычное яйцо', 'Basic Egg'), L('Обычный', 'Common'), '1'],
+        [L('Серебряное яйцо', 'Silver Egg'), L('Редкий', 'Rare'), '15'],
+        [L('Золотое яйцо', 'Gold Egg'), L('Эпический', 'Epic'), '10'],
+        [L('Алмазное яйцо', 'Diamond Egg'), L('Легендарный / Верховный', 'Legendary / Supreme'), '10 / 100'],
+        [L('Мифическое яйцо', 'Mythic Egg'), L('Верховный', 'Supreme'), '?'],
+        [L('Горячая, Неоновая и Атомная печень', 'Hot, Neon and Atomic Treat'), L('Отладочный', 'Debug'), '100']] },
+      L('Верховный уровень — самый щедрый: мёд, желе и билеты падают всегда.', 'The Supreme tier is the most generous: honey, jelly and tickets always drop.')],
+      ['mx-tokens', 'i-moon', 'i-glue', 'star-jelly', 'i-magic-bean']],
+
+    'mx-gifted': ['Gifted Bees', 'Одарённые пчёлы', L('Звёздные версии и бонусы для всего улья', 'Star versions and bonuses for the whole hive'), `<circle cx="50" cy="50" r="34" fill="#fff1a8" ${ink}/><path d="M50 20l7 17 18 2-13 12 3 18-15-8-15 8 3-18-13-12 18-2Z" fill="#f7cb3f" ${ink}/>`, [
+      L('Одарённая (gifted) пчела в 1,5 раза лучше собирает пыльцу, конвертирует и атакует. А ещё она даёт бонус всему улью.', 'A gifted bee gathers pollen, converts and attacks 1.5 times better. It also gives a bonus to the whole hive.'),
+      [L('Две одинаковые gifted-пчёлы бонус не удваивают, поэтому выгодно собирать разные виды.', 'Two identical gifted bees do not double the bonus, so it pays to collect different types.'),
+        L('В меню пчёл видно, каких gifted ты уже открывал.', 'The bee menu shows which gifted bees you have discovered.'),
+        L('Выйти из gifted-статуса нельзя: [[royal-jelly]] сбрасывает его. [[star-jelly]] сохраняет.', 'You cannot leave the gifted status: [[royal-jelly]] resets it. [[star-jelly]] keeps it.')],
+      { h: L('Как получить', 'How to get one') }, { t: [[L('Способ', 'Way'), L('Шанс', 'Chance')],
+        ['[[star-treat]]', '100%'],
+        [L('[[star-egg]], [[star-jelly]] и gifted-яйца', '[[star-egg]], [[star-jelly]] and gifted eggs'), L('пчела сразу gifted', 'the bee is gifted right away')],
+        [L('[[basic-egg]] или [[royal-jelly]]', '[[basic-egg]] or [[royal-jelly]]'), L('0,4%, то есть 1 из 250', '0.4%, that is 1 in 250')],
+        [L('Любимое угощение', 'Favorite treat'), L('от 1 из 8 000 для редких до 1 из 24 000 для мифических, за каждую штуку', 'from 1 in 8,000 for rare to 1 in 24,000 for mythic, per treat')],
+        [L('Имбирный медвежонок', 'Gingerbread Bear'), '1%']] },
+      L('Ивентовые пчёлы становятся gifted только от [[star-treat]] или с шансом 1% от Gingerbread Bear.', 'Event bees become gifted only from a [[star-treat]] or with a 1% chance from a Gingerbread Bear.')],
+      ['star-treat', 'star-egg', 'star-jelly', 'royal-jelly', 'basic-bee']],
+
+    'mx-radiation': ['Radiation', 'Радиация', L('Пчела светится зелёным и может мутировать', 'A bee glows green and can mutate'), `<circle cx="50" cy="50" r="32" fill="#f7cb3f" ${ink}/><path d="M50 50 36 24a30 30 0 0 1 28 0ZM50 50l24 16a30 30 0 0 1-14 24ZM50 50 26 66a30 30 0 0 1 14 24Z" fill="#1b2a35"/><circle cx="50" cy="50" r="7" fill="#fff"/>`, [
+      L('Радиация — это временный эффект у пчелы, который даёт шанс на мутацию — подробнее в [[mutations]]. Появился в обновлении 23 декабря 2019 года и длится 11 минут.', 'Radiation is a temporary effect on a bee that gives a chance for a mutation — see [[mutations]]. It came in the update of December 23, 2019 and lasts 11 minutes.'),
+      L('Радиоактивная пчела светится зелёным излучением. Яркость зависит от того, сколько времени эффекту осталось.', 'A radioactive bee glows green. The brightness depends on how long the effect has left.'),
+      { h: L('Шанс мутации', 'Mutation chance') }, { t: [[L('Чем кормить', 'What to feed'), L('Шанс', 'Chance')],
+        [L('Печеньец (Oven)', 'Oven'), L('0,0013% (1 из 75 000)', '0.0013% (1 / 75,000)')],
+        [L('Уголёк (Coal)', 'Coal'), L('0,004% (1 из 25 000), нужно любимое угощение: семечка подсолнуха, черника, ананас или клубника', '0.004% (1 / 25,000), needs the bee’s favorite treat: sunflower seed, blueberry, pineapple or strawberry')],
+        ['[[i-moon]]', L('0,04% (1 из 2 500)', '0.04% (1 / 2,500)')],
+        ['[[royal-jelly]]', L('1% (1 из 100)', '1% (1 / 100)')],
+        ['[[star-jelly]]', L('1% (1 из 100)', '1% (1 / 100)')],
+        [L('Горячая ягода (Hot Berry)', 'Hot Berry'), L('1% (1 из 100)', '1% (1 / 100)')]] },
+      { h: L('Как облучить пчелу', 'How to radiate a bee') }, [
+        L('Скормить пчеле [[i-neonberry]] определённого вида.', 'Feed the bee a [[i-neonberry]] of a certain kind.'),
+        L('Мутировавшая пчела иногда заряжает радиацией соседних пчёл и себя.', 'A mutated bee sometimes charges the bees around it and itself with radiation.')],
+      { h: L('Советы', 'Tips') }, [
+        L('Мутировать лучше всего Горячей ягодой, Печеньецом или Королевским желе. Мутацию стоит выбирать только тогда, когда применяешь Королевское желе на нужной пчеле.', 'It is best to mutate with Hot Berry, Oven or Royal Jelly. Choose a mutation only when you use Royal Jelly on the right bee.'),
+        L('Не стоит использовать Королевское желе на одарённых пчёлах, особенно на ивентовых.', 'Do not use Royal Jelly on gifted bees, especially event bees.')]],
+      ['mutations', 'i-neonberry', 'i-moon', 'royal-jelly', 'star-jelly']],
+
+    'mx-crit': ['Crit and Luck', 'Крит и удача', L('Крит ×2, удача влияет на дроп', 'Crit x2, luck affects drops'), `<circle cx="50" cy="50" r="32" fill="#e76aa5" ${ink}/><path d="M36 50l10 10 20-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`, [
+      L('Крит — это удар с двойным уроном. Базовый множитель ×2 (то есть +200%).', 'A crit is a double-damage hit. The base multiplier is x2 (that is +200%).'),
+      [L('Шанс крита: как часто удар становится критическим.', 'Critical Chance: how often a hit becomes a crit.'),
+        L('Сила крита: во сколько раз крит сильнее обычного удара.', 'Critical Power: how much stronger a crit is than a normal hit.'),
+        L('Шанс супер-крита: как часто крит становится супер-критом.', 'Super-Crit Chance: how often a crit becomes a super-crit.')],
+      L('Удача — шанс предмета из токена при убийстве монстра или при генерации цветов.', 'Luck is the chance of an item from a token when killing a mob or when flowers are generated.'),
+      L('Зелёные лепестки с [[mx-blooms]] дают +1–10% к шансу крита, фиолетовые — +5–10% к шансу супер-крита.', 'Green petals from [[mx-blooms]] give +1–10% Critical Chance, violet ones +5–10% Super-Crit Chance.')],
+      ['mx-blooms', 'vicious-bee', 'mx-gifted']],
+
+    'mx-shine': ['Shine', 'Сияние', L('Мокрая трава на клетках с пыльцой', 'Wet grass on cells with pollen'), `<circle cx="50" cy="50" r="32" fill="#cdeff6" ${ink}/><path d="M50 24v52M24 50h52M32 32l36 36M68 32 32 68" stroke="#3aa9c4" stroke-width="5" stroke-linecap="round"/>`, [
+      L('Сияние («мокрая трава») появляется на клетках, где есть пыльца. Наступи, и выпадет случайный токен.', 'Shine (“wet grass”) appears on cells that hold pollen. Step on it and a random token drops.'),
+      [L('Bubble Wand оставляет сияние на Dandelion, Mushroom, Blue Flower и Clover.', 'The Bubble Wand leaves shine on Dandelion, Mushroom, Blue Flower and Clover.'),
+        L('Светлячки оставляют сияние после себя.', 'Fireflies leave shine behind them.')]],
+      ['moon-night', 'bubble-wand']],
+
+    'mx-stats': ['Stats', 'Характеристики', L('Параметры персонажа и пчёл', 'Character and bee parameters'), `<rect x="22" y="26" width="12" height="52" rx="4" fill="#f7cb3f" ${ink}/><rect x="44" y="14" width="12" height="64" rx="4" fill="#3f86e0" ${ink}/><rect x="66" y="38" width="12" height="40" rx="4" fill="#8bc34a" ${ink}/>`, [
+      L('Характеристики — это базовые параметры персонажа и пчёл. Они растут с уровнями и от предметов.', 'Stats are the base parameters of the character and the bees. They grow with levels and items.'),
+      L('Дополнительные модификаторы дают баффы, медведи и предметы.', 'Extra modifiers come from buffs, bears and items.'),
+      { h: L('Опыт и уровень', 'Bond and level') },
+      L('Опыт (Bond) и есть опыт пчелы. Максимальный уровень — 25.', 'Bond is a bee’s experience. The maximum level is 25.'),
+      [L('За каждый уровень выше первого пчела получает +5% к сбору пыльцы, +10% к конвертации, +5% к энергии и +3% к скорости.', 'For every level above the first a bee gets +5% Pollen, +10% Convert, +5% Energy and +3% Speed.'),
+        L('Связь растёт от сбора пыльцы, побед над мобами и угощений. На любимом поле она растёт быстрее, на нелюбимом еле-еле. Любимое угощение даёт вдвое больше связи.', 'Bond grows from gathering pollen, defeating mobs and treats. It grows faster on a favourite field and barely on a disliked one. A favourite treat gives twice the bond.'),
+        L('В бою уровень тоже важен. Если пчела на 1 уровень ниже моба, она попадает в 50% случаев, на 2 уровня ниже — в 25%.', 'Level matters in battle too. A bee one level below a mob hits 50% of the time, two levels below 25%.')] ],
+      ['bond', 'mx-energy', 'star-treat']],
+
+    'mx-energy': ['Energy', 'Энергия', L('Сколько работ пчела делает до отдыха', 'How many actions a bee does before resting'), `<circle cx="50" cy="50" r="32" fill="#f7cb3f" ${ink}/><path d="M54 22 36 56h14l-6 22 20-36H50Z" fill="#fff" ${ink}/>`, [
+      L('Энергия — это число работ, которое пчела делает до отдыха. Способности энергии не тратят.', 'Energy is the number of actions a bee does before resting. Abilities do not spend energy.'),
+      [L('Отдых длится 15 секунд. Измотанная (Tired Bee) и фотонная пчёлы не спят.', 'Rest lasts 15 seconds. Tired and Photon bees do not sleep.'),
+        L('При смерти игрока все пчёлы отдыхают 15 секунд.', 'When the player dies, all bees rest for 15 seconds.'),
+        L('За каждый уровень пчела получает +2 энергии, максимум 42 на 20-м уровне.', 'Each level gives a bee +2 energy, up to 42 at level 20.')]],
+      ['mx-stats', 'photon-bee']],
+
+    'mx-pollen': ['Pollen', 'Пыльца', L('Главная механика игры', 'The main mechanic of the game'), `<circle cx="50" cy="50" r="34" fill="#fff1a8" ${ink}/>${flower}`, [
+      L('Пыльца — главная механика игры. Её собирают с цветков на полях, а потом превращают в мёд.', 'Pollen is the main mechanic of the game. It is gathered from flowers on fields and then turned into honey.'),
+      [L('Каждое поле даёт пыльцу своего цвета: красную, синюю или белую. От цвета зависит, какие бонусы работают.', 'Each field gives pollen of its own colour: red, blue or white. The colour decides which bonuses work.'),
+        L('Собранную пыльцу нужно конвертировать в мёд в улье или инструментами.', 'Collected pollen must be converted into honey at the hive or with tools.'),
+        L('Вместимость пыльцы ограничена рюкзаком и вещами. Когда она заполнится, собирать больше нельзя.', 'Pollen capacity is limited by the bag and items. When it is full, you cannot gather more.')]],
+      ['mx-convert', 'mx-honey-per-pollen', 'sunflower', 'pine']],
+
+    'mx-convert': ['Conversion', 'Преобразование', L('Пыльца превращается в мёд', 'Pollen turns into honey'), `<path d="M30 70V40a20 20 0 0 1 40 0v30Z" fill="#f7cb3f" ${ink}/><path d="M22 70h56v14H22Z" fill="#c98d12" ${ink}/><path d="M50 30v28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`, [
+      L('Преобразование перерабатывает пыльцу в мёд. Ты видишь жёлтые цифры над головой: сколько мёда получилось.', 'Conversion turns pollen into honey. You see yellow numbers above your head: how much honey you got.'),
+      L('Скорость преобразования зависит от инструментов, баффов и улья. Чем она выше, тем быстрее заполняется мёд.', 'Conversion speed depends on tools, buffs and the hive. The higher it is, the faster honey fills up.')],
+      ['mx-instant-convert', 'mx-honey-per-pollen', 'mx-convert']],
+
+    'mx-instant-convert': ['Instant Conversion', 'Мгновенное преобразование', L('Часть пыльцы становится мёдом сразу', 'Part of the pollen becomes honey right away'), `<path d="M20 56h30l-8 30 38-42H50l8-30Z" fill="#f7cb3f" ${ink}/>`, [
+      L('Мгновенное преобразование превращает часть собранной пыльцы в мёд сразу, не дожидаясь улья.', 'Instant conversion turns part of the gathered pollen into honey right away, without waiting for the hive.'),
+      [L('Жёлтые цифры рядом с пыльцой показывают, сколько мёда получилось. Они видны, когда включён «Pollen Text».', 'Yellow numbers next to the pollen show how much honey you got. They are visible when “Pollen Text” is on.'),
+        L('Есть отдельные варианты для синей, красной и белой пыльцы.', 'There are separate versions for blue, red and white pollen.'),
+        L('Уникальное мгновенное преобразование действует независимо: два предмета по +50% дают ×2.', 'Unique instant conversion works independently: two items of +50% give x2.')]],
+      ['mx-convert', 'mx-honey-per-pollen']],
+
+    'mx-honey-per-pollen': ['Honey per Pollen', 'Мёд за пыльцу', L('Сколько мёда даёт каждая пыльца', 'How much honey each pollen gives'), `<circle cx="30" cy="60" r="14" fill="#fff1a8" ${ink}/><path d="M46 60h12M62 44v32M62 44l22 10-22 10" fill="#3f86e0" stroke="#1b2a35" stroke-width="5" stroke-linejoin="round"/>`, [
+      L('Мёд за пыльцу увеличивает мёд, который получается при преобразовании.', 'Honey per Pollen increases the honey you get from conversion.'),
+      [L('Пример: 10% бонуса — из 10 пыльцы получается 11 мёда.', 'Example: with a 10% bonus, 10 pollen makes 11 honey.'),
+        L('Бонус стекается в баффах и начинается со 100%.', 'The bonus stacks in buffs and starts at 100%.')]],
+      ['mx-convert', 'mx-instant-convert']],
+
+    'mx-pollination': ['Pollination', 'Опыление', L('Цветы растут крупнее', 'Flowers grow larger'), flower, [
+      L('Опыление заставляет цветы расти до больших размеров, увеличивая пыльцу и множители. Оно появилось 6 апреля 2020 года.', 'Pollination makes flowers grow to large sizes, increasing pollen and multipliers. It appeared on April 6, 2020.'),
+      L('Цветы более низкого уровня имеют более высокий шанс вырасти.', 'Lower-level flowers have a higher chance to grow.')],
+      ['mx-pollen', 'fuzzy-bee', 'pine']],
+
+    'mx-walk-collect': ['Movement Collection', 'Сбор пыльцы ходьбой', L('Ботинки собирают пыльцу без инструмента', 'Boots gather pollen without a tool'), `<path d="M24 76c0-22 8-40 26-40s26 18 26 40Z" fill="#c98d12" ${ink}/><path d="M20 76h60v10H20Z" fill="#8bc34a" ${ink}/>`, [
+      L('Некоторые ботинки собирают пыльцу просто когда ты идёшь по полю, без сборщика.', 'Some boots gather pollen just from walking on a field, without a collector.'),
+      { t: [[L('Ботинки', 'Boots'), L('Прибавка', 'Bonus')],
+        [L('Обычные', 'Basic'), '+2'], [L('Туристические', 'Hiking Boots'), '+6'], [L('Ботинки пчеловода', 'Beekeeper’s Boots'), '+10'], [L('Кокосовые сабо', 'Coconut Clogs'), '+12'], [L('Мармеладные ботинки', 'Gummy Boots'), '+15']] },
+      L('Прибавка также приходит из Лунного Амулета и бустера «Сбор пыльцы ходьбой» (Motion Booster).', 'The bonus also comes from the Moon Amulet and the Motion Booster.')],
+      ['gummy-boots', 'coconut-clogs', 'moon-amulet', 'mx-pollen']],
+
+    'mx-leaves': ['Leaves', 'Листья', L('Эффект на цветках полей', 'An effect on field flowers'), `<path d="M50 88C30 70 26 44 34 22c22 8 34 30 16 66Z" fill="#6aa84f" ${ink}/><path d="M50 86C66 68 74 50 70 30" fill="none" stroke="#1b2a35" stroke-width="4" stroke-linecap="round"/>`, [
+      L('Листья — это эффект на цветках полей. Они появляются от наступания на цветок или сбора пыльцы с него. Появились 5 апреля 2019 года.', 'Leaves are an effect on field flowers. They appear when you step on a flower or gather pollen from it. They appeared on April 5, 2019.'),
+      L('При сборе листа слышен шелестящий звук.', 'A rustling sound plays when you collect a leaf.'),
+      { h: L('Что выпадает', 'What drops') }, [
+        L('Обычные токены: печенье, семена, клубника, ананас, черника. На Пенёковом поле — мармелад, на Кокосовом — кокос.', 'Common tokens: treats, seeds, strawberry, pineapple, blueberry. Gumdrop on the Stump Field, coconut on the Coconut Field.'),
+        L('Редкие: билет, ферменты, масло, клей, жало, магический боб, красный и синий экстракт, лунные блёстки, королевское желе, звёздное печенье, звёздное желе, горячая и неоновая ягода, тля, наклейки листов.', 'Rare: ticket, enzymes, oil, glue, stinger, magic bean, red and blue extract, moon glitter, royal jelly, star treat, star jelly, hot and neon berry, aphid, leaf stickers.')]],
+      ['mx-field-tokens', 'aphid', 'stump', 'coconut']],
+
+    'mx-inventory': ['Inventory', 'Инвентарь', L('Что лежит в рюкзаке', 'What is in the bag'), `<rect x="16" y="26" width="68" height="54" rx="10" fill="#c98d12" ${ink}/><path d="M16 44h68M38 26v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#1b2a35" stroke-width="5" stroke-linecap="round"/>`, [
+      L('Инвентарь хранит всё, что нельзя надеть на пчелу или использовать сразу.', 'The inventory stores everything you cannot put on a bee or use right away.'),
+      [L('Яйца, угощения, мармелад, королевское желе, билеты, муравьиный билет, жало, магический боб.', 'Eggs, treats, gumdrops, royal jelly, tickets, ant pass, stinger, magic bean.'),
+        L('Экстракты, ферменты, масло, клей, тропический напиток, лунное очарование, лунные блёстки.', 'Extracts, enzymes, oil, glue, tropical drink, moon charm, moon glitter.'),
+        L('Звёздное желе, пурпурное зелье, мягкий, твёрдый и закрученный воск, билеты на конвертацию.', 'Star jelly, purple potion, soft, hard and swirled wax, conversion tickets.')],
+      L('В меню инвентаря есть вкладки «Косметические предметы» и «Экипировка пчёл».', 'The inventory menu has the “Cosmetic Items” and “Bee Equipment” tabs.')],
+      ['i-ticket', 'royal-jelly', 'star-jelly', 'i-magic-bean']],
+
+    'mx-passives': ['Passive Abilities', 'Пассивные способности', L('Умения экипировки и некоторых пчёл', 'Abilities of equipment and some bees'), `<path d="M50 12 86 50 50 88 14 50Z" fill="#7a5cd6" ${ink}/><path d="M50 32v36M32 50h36" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`, [
+      L('Пассивные способности — это умения, которые есть у некоторых предметов экипировки или как дополнительная способность у некоторых пчёл. Их не надо собирать как токен: они срабатывают сами, когда накопится нужное число токенов.', 'Passive abilities are skills that some equipment items have, or an extra ability of some bees. You do not collect them like a token: they fire by themselves once enough tokens have been gathered.'),
+      [L('Если пассивка есть в экипировке, её значок виден в верхней левой части экрана. У пчёл: открой вкладку «Bees», нажми на пчелу, и в её способностях будет строка «Passive: название».', 'If a passive is on your equipment, its icon is in the top left of the screen. For bees: open the “Bees” tab, click a bee, and its abilities list shows “Passive: name”.'),
+        L('У некоторых пассивок есть перезарядка. Пока она идёт, нужные для активации токены не засчитываются. Самая короткая перезарядка — 10 секунд, самая длинная — 5 минут.', 'Some passives have a cooldown. While it runs, the tokens needed for activation do not count. The shortest cooldown is 10 seconds, the longest 5 minutes.'),
+        L('Большинству нужна активация: число зарядов видно в правом нижнем углу значка. Когда пассивка срабатывает, счётчик обнуляется.', 'Most need activation: the number of charges is in the bottom right corner of the icon. When the passive fires, the counter returns to zero.')],
+      { h: L('Пассивки от экипировки', 'Passives from equipment') }, { t: [[L('Пассивка', 'Passive'), L('Когда срабатывает', 'When it fires'), L('Что делает', 'What it does'), L('Кто даёт', 'Given by')],
+        ['Focus Pulser', L('каждый 30-й токен Focus', 'every 30th Focus token'), L('красный импульс прыгает по красным пчёлам и собирает вокруг них пыльцу; мощность растёт с каждым прыжком', 'a red impulse jumps between red bees and gathers pollen around them; power grows with each jump'), ''],
+        ['Haste Pulser', L('каждый 30-й токен Haste', 'every 30th Haste token'), L('синий импульс прыгает по синим пчёлам и собирает вокруг них пыльцу', 'a blue impulse jumps between blue bees and gathers pollen around them'), L('Кобальтовый наплечник', 'Cobalt Guard')],
+        ['Coin Scatter', L('каждый 20-й токен Mark', 'every 20th Mark token'), L('превращает 300% от всего мёда, преобразованного ульем и игроком, в токены мёда и разбрасывает по полю; перезарядка 2 минуты', 'turns 300% of all honey converted by the hive and the player into honey tokens and scatters them over the field; 2 minute cooldown'), L('Медовая маска, Мармеладная маска', 'Honey Mask, Gummy Mask')],
+        ['Ignite', L('каждый 15-й токен красных способностей', 'every 15th red ability token'), L('порождает 5 пламён на 4 секунды; пыльца, собранная пламенем, растёт на +2% за каждую красную пчелу и +4% за одарённую; эффект 10 секунд', 'spawns 5 flames for 4 seconds; pollen gathered by a flame grows by +2% per red bee and +4% per gifted one; the effect lasts 10 seconds'), L('Огненная маска, Демоническая маска', 'Fire Mask, Demon Mask')],
+        ['Bubble Bombs', L('каждый 25-й токен Blue Bomb', 'every 25th Blue Bomb token'), L('25 пузырей на поле на 8 секунд; лопнувший пузырь даёт 4 красной, 6 белой и 8 синей пыльцы, +15% за каждый одарённый вид синей пчелы в улье', '25 bubbles on the field for 8 seconds; a popped bubble gives 4 red, 6 white and 8 blue pollen, +15% per gifted blue bee type in the hive'), L('Пузырная маска, Алмазная маска', 'Bubble Mask, Diamond Mask')]] },
+      L('Иконки всех активных пассивок видны в верхней левой части экрана.', 'The icons of all active passives are visible in the top left of the screen.')],
+      ['mx-ability-tokens', 'mutations', 'honey-mask', 'bubble-mask', 'fire-mask']],
+
+    'mx-bamboo-shoots': ['Bamboo Shoots', 'Побеги бамбука', L('Аномалия на Bamboo Field', 'An anomaly on the Bamboo Field'), `<rect x="38" y="20" width="24" height="60" rx="6" fill="#8bc34a" ${ink}/><path d="M38 40h24M38 58h24" stroke="#1b2a35" stroke-width="4"/><path d="M50 20V10" stroke="#1b2a35" stroke-width="5" stroke-linecap="round"/>`, [
+      L('Побеги бамбука — аномалия на [[bamboo]]. Собирай пыльцу, пока побеги не станут твёрдыми, и прыгай по ним вверх.', 'Bamboo Shoots is an anomaly on the [[bamboo]]. Collect pollen until the shoots turn solid, then jump up them.'),
+      L('На первом уровне дают [[royal-jelly]], выше может попасться [[mythic-egg]].', 'Level 1 gives [[royal-jelly]], higher levels can give a [[mythic-egg]].'),
+      L('Запускается через [[mx-runes]]. Подробности — на странице [[mx-anomalies]].', 'It is started with [[mx-runes]]. Details are on the [[mx-anomalies]] page.')],
+      ['mx-anomalies', 'mx-runes', 'bamboo', 'royal-jelly', 'mythic-egg']],
+
     'up-2612': ['Beesmas 2026', 'Beesmas 2026', L('Вышло 25 декабря 2026 года', 'Released December 25, 2026'), day(25, L('дек', 'Dec'), '#d8453a'), [
       L('Большое зимнее обновление. Игроки видели его в тестовой версии; что из этого есть в игре, разбираем в статье [[bm-2026]].', 'The big winter update. Players saw it in the test version; what made it into the game is covered in the [[bm-2026]] article.'),
       [L('[[mx-combos]]: бонусы за форму, в которой стоят пчёлы.', '[[mx-combos]]: bonuses for the shape your bees stand in.'), L('[[mx-anomalies]] на трёх полях и [[mx-runes]], которые их запускают.', '[[mx-anomalies]] in three fields and the [[mx-runes]] that start them.'), L('Slot Swapper: меняет двух пчёл местами.', 'Slot Swapper: swaps two bees.'), '[[mx-golf]].',
@@ -177,23 +377,23 @@ const ROOT_PAGES = {}, ROOTS = [];
       L('Beesmas 2026 стартовало 25 декабря 2026 года вместе с большим обновлением. Что нового в нём, разбираем по частям: список ниже будет пополняться.', 'Beesmas 2026 started on December 25, 2026 together with a big update. We are going through what is new in it bit by bit: the list below will grow.'),
       { h: L('Праздничная часть', 'The holiday part') }, [L('Квесты 14 персонажей этого года — по порядку и с числами — собраны в статье [[bm-quests]].', 'The quests of this year’s 14 characters, in order and with the numbers, are gathered in the [[bm-quests]] article.'), L('Квесты персонажей включают праздничные автоматы с наградами: таблица в статье [[beesmas]].', 'NPC quests switch on the holiday machines and their rewards: the table is in the [[beesmas]] article.'), L('С неба падает снег — [[snowstorm]].', 'Snow falls from the sky: [[snowstorm]].'), L('У праздничного гостя [[bee-bear]] своя цепочка квестов.', 'The holiday guest [[bee-bear]] has its own questline.')],
       { h: L('Подарки на карте', 'Gift Boxes on the Map') },
-      L('На время Beesmas по карте расставляют подарки. Коробка открывается, когда ты помогаешь нужному числу персонажей с их квестами, — это число и написано на площадке перед ней. Места — по данным вики за прошлый Beesmas: номера в этом году те же.', 'For Beesmas, gift boxes are placed around the map. A box opens once you have helped the right number of NPCs with their quests — that number is written on the pad in front of it. The spots follow the wiki’s list for last Beesmas: this year’s numbers are the same.'),
-      { t: [
-        [L('№', 'No.'), L('Где стоит', 'Where it stands')],
-        ['3', L('Зона 5 пчёл, рядом с [[panda-bear]]', '5 Bee Zone, next to [[panda-bear]]')],
-        ['4', L('За [[black-bear]]', 'Behind [[black-bear]]')],
-        ['5', L('Зона 20 пчёл (Ant Gate), у портала Hive Hub', '20 Bee Zone (Ant Gate), by the Hive Hub portal')],
-        ['6', L('На крыше Noob Shop, рядом со Star Hall', 'On top of the Noob Shop, next to the Star Hall')],
-        ['7', L('Зона 30 пчёл (Bear Gate), под мостом', '30 Bee Zone (Bear Gate), under the bridge')],
-        ['8', L('После обби в Hive Hub', 'After the obby in the Hive Hub')],
-        ['9', L('В пещере у Gummy Bee Egg Claim', 'In a cave near the Gummy Bee Egg Claim')],
-        ['10', L('На крыше выхода из Hive Hub', 'On top of the Hive Hub exit')],
-        ['11', L('На камне у [[brown-bear]]', 'On the stone near [[brown-bear]]')],
-        ['12', L('Над магазином [[dapper-bear]]', 'Above [[dapper-bear]]’s Shop')],
-        ['13', L('За «Крышкой Оннетта» (Onett’s Lid Art)', 'Behind Onett’s Lid Art')],
-        ['14', L('У [[p-wind-shrine]]', 'Near the [[p-wind-shrine]]')],
-        ['16', L('На крыше Mountain Top Shop', 'On top of the Mountain Top Shop')]] },
-      L('Что внутри коробок в этом году — пока неизвестно: добавим, когда проверим в игре.', 'What is inside the boxes this year is not yet known: we will add it once we check in the game.'),
+      L('На время Beesmas по карте расставляют 13 подарков. Коробка открывается, когда ты помогаешь нужному числу персонажей с их квестами, — это число и написано на площадке перед ней.', 'For Beesmas, 13 gift boxes are placed around the map. A box opens once you have helped the right number of NPCs with their quests — that number is written on the pad in front of it.'),
+      L('Коробки и их содержимое — по данным русской вики. Пропущенные токены из подарка уходят в инвентарь после того, как исчезнут.', 'The boxes and their contents follow the Russian wiki. Tokens you miss from a gift go to the inventory after they disappear.'),
+      { t: [[L('Квестов', 'Quests'), L('Подарок', 'Gift'), L('Где стоит', 'Where it stands'), L('Содержимое', 'Contents')],
+        ['3', 'Flamingo', L('Между [[black-bear]] и [[sunflower]]', 'Between [[black-bear]] and the [[sunflower]]'), '30 [[i-snowflake]], 25 [[i-gumdrops]], 5 [[i-neonberry]], 3 [[i-balloons]] (' + L('розовые', 'pink') + ', 1 Slot Swapper'],
+        ['4', 'Pistachio', L('Крыша Blue Shop', 'Roof of the Blue Shop'), '10 [[i-jelly-beans]], 5 [[i-micro]], 3 [[i-magic-bean]], 2 [[i-gingerbread]], 1 Slot Swapper'],
+        ['5', 'Lilac', L('У ворот Cobalt Bee Gate', 'By the Cobalt Bee Gate'), '40 [[i-snowflake]], 10 [[i-neonberry]], 5 Bloom Shakers, 1 [[i-purple-potion]], 1 [[i-rune-shards]]'],
+        ['6', 'Saffron', L('Крыша магазина [[dapper-bear]]', 'Roof of [[dapper-bear]]’s Shop'), '40 [[i-honeysuckle]], 20 [[i-enzymes]], 4 [[i-gingerbread]], 1 Slot Swapper, 1 [[st-ticket-voucher]]'],
+        ['7', 'Azure', L('Сугробы за [[polar-bear]]', 'Snowdrifts behind [[polar-bear]]'), '100 [[i-blueberry]], 50 [[i-snowflake]], 20 [[i-blue-extract]], 1 [[i-swirled-wax]], 1 [[i-vial-comforting]], 1 [[gifted-silver-egg]]'],
+        ['8', 'Puffy', L('Платформа над Ant Challenge', 'Platform above the Ant Challenge'), '25 [[i-coconut]], 5 [[i-gingerbread]], 3 [[i-loaded-dice]], 3 [[i-rune-shards]], 1 Black Balloon, ' + L('стикер Festive Pufferfish', 'Festive Pufferfish sticker') + ''],
+        ['9', 'Pectin', L('За Статуей Мармеладной пчелы', 'Behind the Gummy Bee Statue'), '500 [[i-gumdrops]], 50 [[i-snowflake]], 25 [[i-neonberry]], 10 [[i-glue]], 5 [[i-caustic-wax]], 3 Slot Swapper'],
+        ['10', 'Rainbow', L('У [[p-wind-shrine]]', 'By the [[p-wind-shrine]]'), '50 [[i-snowflake]], 25 [[i-jelly-beans]], 5 [[i-swirled-wax]], 3 Nectar Shower Vials, 3 [[i-rune-shards]], 3 [[pl-sticker]]'],
+        ['11', 'Forest', L('Между Badge Shop и Sticker Stack', 'Between the Badge Shop and the Sticker Stack'), '50 [[i-honeysuckle]], 20 [[i-magic-bean]], 20 Bloom Shakers, 5 [[i-gingerbread]], 3 Slot Swapper, 1 Pinecone'],
+        ['12', 'Mythic', L('Крыша Red Shop', 'Roof of the Red Shop'), '10 [[i-blue-extract]], 10 [[i-red-extract]], 10 [[i-purple-potion]], 5 [[i-gingerbread]], 3 [[i-rune-shards]], 1 Peppermint Antennas, 1 [[mythic-egg]]'],
+        ['13', 'Festive', L('За «Искусством Крышка Онетта» (Onett’s Lid Art)', 'Behind Onett’s Lid Art'), '100 [[i-snowflake]], 10 [[i-enzymes]], 10 [[i-oil]], 1 [[pl-festive]], 1 [[i-festive-bean]], 1 Festive Wreath'],
+        ['14', 'Corrugated', L('Платформа над Центральным ульем, нужен парашют', 'Platform above the Hive Hub, needs a parachute'), '10 [[i-hard-wax]], 5 [[i-gingerbread]], 3 [[pl-ticket]], 3 Slot Swapper, 3 [[i-rune-shards]], 1 [[gifted-gold-egg]], 1 [[st-offline-voucher]]'],
+        ['16', 'Mondo', L('Крыша Mountain Top Shop', 'Roof of the Mountain Top Shop'), L('Стикер Bubble Bee Man и бафф «Медовой день» на 48 часов', 'The Bubble Bee Man sticker and a 48 hour “Honey Day” boost')]], c: 'wide' },
+      L('В подарках встречаются новые предметы: Slot Swapper меняет двух пчёл местами, Bloom Shaker ставит [[mx-blooms]], [[i-rune-shards]] запускает [[mx-anomalies]] без формы.', 'The gifts contain new items: the Slot Swapper swaps two bees, the Bloom Shaker spawns [[mx-blooms]], [[i-rune-shards]] start an [[mx-anomalies]] without a shape.'),
       { h: L('Что ещё ждали от обновления', 'What else was expected') }, L('В тестовой версии игроки видели [[mx-combos]], [[mx-anomalies]] и [[mx-runes]], смену слотов улья (Slot Swapper) и [[mx-golf]]. Проверяем, что из этого вошло в игру, и дополним.', 'In the test version players saw [[mx-combos]], [[mx-anomalies]] and [[mx-runes]], a hive slot swapper and [[mx-golf]]. We are checking which of these made it into the game and will add them.')],
       ['bm-quests', 'beesmas', 'snowstorm', 'bee-bear', 'mx-combos', 'mx-anomalies', 'mx-runes', 'up-2612']],
 
@@ -346,8 +546,10 @@ const ROOT_PAGES = {}, ROOTS = [];
       { id: 'sk-vouch', ru: L('Ваучеры', 'Vouchers'), kind: 'sticker' }, { id: 'sk-stamp', ru: L('Марки полей', 'Field stamps'), kind: 'sticker' }, { id: 'sk-staff', ru: L('Выдают люди', 'Given by people'), kind: 'sticker' },
       ...['sk-bee', 'sk-bear', 'sk-mob', 'sk-animal', 'sk-sign', 'sk-thing', 'sk-nature', 'sk-leaf', 'sk-fungus', 'sk-game', 'sk-tool', 'sk-mas', 'sk-art', 'sk-deco'].map(id => { const k = STICKER_KINDS.find(k => k.id === id), n = k.items.length; return { id, ru: k.ru, kind: 'sticker', text: L(`${n} ${n % 10 === 1 && n % 100 !== 11 ? 'стикер' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'стикера' : 'стикеров'}`, `${n} stickers`) }; }),
       { id: 'sk-star', ru: L('Знаки звёзд', 'Star signs'), kind: 'sticker' }] },
-    { id: 'mechanics', ru: L('Механики', 'Mechanics'), alias: 'обновление обнова новое', text: L('Светлячки, грибы, Blooms и другие механики игры, а также история обновлений.', 'Fireflies, puffshrooms, Blooms and other game mechanics, plus the update history.'), c: ['#5fcdb3', '#1f7f6c', '#d3f3ea'], groups: [
-      { id: 'mx-new', ru: L('Механики игры', 'Game mechanics'), kind: 'root', kinds: { puffshrooms: 'event', 'moon-night': 'event' }, items: ['moon-night', 'puffshrooms', 'mx-blooms', 'mx-combos', 'mx-anomalies', 'mx-runes', 'mx-golf'] }, { id: 'mx-log', ru: L('Обновления', 'Updates'), kind: 'root', text: L('По порядку от дерева: от старых к новым.', 'In order from the tree: oldest to newest.'), items: ['up-2512', 'up-2712', 'up-2601', 'up-2604', 'up-2606', 'up-2611', 'up-2612'] }] },
+    { id: 'mechanics', ru: L('Механики', 'Mechanics'), alias: 'обновление обнова новое', text: L('Основы игры, светлячки, грибы, Blooms и другие механики, а также история обновлений.', 'Game basics, fireflies, puffshrooms, Blooms and other mechanics, plus the update history.'), c: ['#5fcdb3', '#1f7f6c', '#d3f3ea'], groups: [
+      { id: 'mx-new', ru: L('Механики игры', 'Game mechanics'), kind: 'root', kinds: { puffshrooms: 'event', 'moon-night': 'event' }, items: ['moon-night', 'puffshrooms', 'mx-blooms', 'mx-combos', 'mx-anomalies', 'mx-runes', 'mx-bamboo-shoots', 'mx-golf'] },
+      { id: 'mx-base', ru: L('Основы игры', 'Game basics'), kind: 'root', text: L('Токены, пыльца, мёд, крит, энергия и другие правила игры.', 'Tokens, pollen, honey, crits, energy and other rules of the game.'), items: ['mx-tokens', 'mx-field-tokens', 'mx-ability-tokens', 'mx-sprout-tokens', 'mx-persistent', 'mx-gifted', 'mx-radiation', 'mx-crit', 'mx-shine', 'mx-stats', 'mx-energy', 'mx-pollen', 'mx-convert', 'mx-instant-convert', 'mx-honey-per-pollen', 'mx-pollination', 'mx-walk-collect', 'mx-leaves', 'mx-inventory', 'mx-passives'] },
+      { id: 'mx-log', ru: L('Обновления', 'Updates'), kind: 'root', text: L('По порядку от дерева: от старых к новым.', 'In order from the tree: oldest to newest.'), items: ['up-2512', 'up-2712', 'up-2601', 'up-2604', 'up-2606', 'up-2611', 'up-2612'] }] },
     { id: 'helpers', ru: L('Хелпер-акки', 'Helper accounts'), alias: 'альт твинк хелпер помощник alt', text: L('Второй аккаунт, который помогает основе.', 'A second account that helps your main.'), c: ['#ffd447', '#b98305', '#ffeeb0'], groups: [
       { id: 'alt-all', ru: L('Помощь основе', 'Helping the main'), kind: 'root', items: ['alt-why', 'alt-hive', 'alt-grow'] }] },
     { id: 'beesmas', ru: 'Beesmas', alias: 'бисмас бизмас новогодний новый год рождество снег снежинка подарок festive christmas winter', text: L('Новогодний ивент: автоматы, квесты и обновление 2026 года.', 'The Christmas event: machines, quests and the 2026 update.'), c: ['#ff9aa8', '#b0222f', '#ffd9de'], groups: [
